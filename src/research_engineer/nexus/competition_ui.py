@@ -25,23 +25,33 @@ SCENARIOS = {
 }
 
 
-def render_competition(notebook: Notebook, fixture: Path, api_key: str | None) -> None:
+def render_competition(
+    notebook: Notebook, fixture: Path, case_id: str, case_label: str, api_key: str | None,
+) -> None:
     st.header("같은 관측, 다른 판단")
-    st.write("택배 라벨 검사 연구원의 지연시간 목표와 집중 여부를 바꿔 160ms 관측을 재생합니다.")
-    saved = notebook.profile()
-    with st.form("competition-profile"):
+    replays = st.session_state.setdefault("competition_replays", {})
+    if case_id not in replays:
+        initial = replay_competition(fixture)
+        default = ResearchProfile(**initial[0][0]["profile"])
+        saved = notebook.profile(case_id, default_target=default.target_ms)
+        replays[case_id] = initial if saved == default else replay_competition(fixture, saved)
+    rows, notes = replays[case_id]
+    st.write(
+        f"{case_label}에서 목표와 집중 여부를 바꿔 동일한 "
+        f"{rows[0]['event']['latency_ms']}ms 관측에 어떻게 반응하는지 확인합니다."
+    )
+    saved = ResearchProfile(**rows[-1]["profile"])
+    with st.form(f"competition-profile-{case_id}"):
         goal = st.number_input("내 지연시간 목표 (ms)", min_value=1, value=saved.target_ms)
         focus = st.checkbox("집중 시간에는 비긴급 알림 보류", value=saved.focus_mode)
         prepare = st.checkbox("재생 중 필요한 조사 브리핑도 실행", disabled=not api_key)
         replay = st.form_submit_button("프로필 저장 및 사례 재생", type="primary")
         if replay:
             profile = ResearchProfile(goal, focus)
-            notebook.save_profile(profile)
-            st.session_state.competition_replay = replay_competition(fixture, profile)
+            notebook.save_profile(profile, case_id)
+            replays[case_id] = replay_competition(fixture, profile)
 
-    if "competition_replay" not in st.session_state:
-        return
-    rows, notes = st.session_state.competition_replay
+    rows, notes = replays[case_id]
     standard, duplicate, correction, focused, relaxed, personal = rows
     for column, entry in zip(st.columns(3), (standard, focused, relaxed), strict=True):
         with column:
@@ -55,7 +65,7 @@ def render_competition(notebook: Notebook, fixture: Path, api_key: str | None) -
         f"관측 {personal['event']['latency_ms']}ms"
     )
     st.caption(f"중복 재생 → {ACTIONS[duplicate['action']]} · "
-               f"90ms 정정 → {ACTIONS[correction['action']]}")
+               f"{correction['event']['latency_ms']}ms 정정 → {ACTIONS[correction['action']]}")
     if personal["report_status"] != "not_required":
         if personal["report_status"] != "completed":
             if not api_key:
@@ -83,10 +93,10 @@ def render_competition(notebook: Notebook, fixture: Path, api_key: str | None) -
                 f"- {notes[key].title} (`{key}`)" for key in personal["report"]["citations"]
             )
             report = f"# 조사 브리핑\n\n{personal['report']['answer']}\n\n## 근거\n\n{sources}\n"
-            st.download_button("브리핑 다운로드", report, "nexus-investigation.md", mime="text/markdown")
+            st.download_button("브리핑 다운로드", report, f"nexus-{case_id}-investigation.md", mime="text/markdown")
     with st.expander("실행 기록 6건"):
         st.json(rows, expanded=False)
     st.download_button(
         "실행 기록 다운로드", json.dumps(rows, ensure_ascii=False, indent=2),
-        "nexus-replay.json", mime="application/json",
+        f"nexus-{case_id}-replay.json", mime="application/json",
     )

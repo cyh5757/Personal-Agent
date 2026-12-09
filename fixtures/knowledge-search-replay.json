@@ -1,0 +1,184 @@
+[
+  {
+    "event_id": "20261212-0000-4000-8000-000000000001",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "project_registered",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:01:00+09:00",
+    "payload": {
+      "project_name": "사내 도움말 문서 검색 · HelpDesk Search",
+      "goal": "지원 담당자가 문서 후보를 받기까지의 p95 검색 응답 시간을 목표 이내로 유지"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000002",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_target_set",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:02:00+09:00",
+    "payload": {
+      "latency_ms": 700,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      }
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000003",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:03:00+09:00",
+    "payload": {
+      "latency_ms": 980,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      },
+      "experiment_id": "knowledge-search-03",
+      "commit_hash": "synthetic-knowledge-search-build-v1",
+      "observed_at": "2026-12-09T09:03:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000003",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:03:00+09:00",
+    "payload": {
+      "latency_ms": 980,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      },
+      "experiment_id": "knowledge-search-03",
+      "commit_hash": "synthetic-knowledge-search-build-v1",
+      "observed_at": "2026-12-09T09:03:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000004",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 정정 / 클라이언트 재시도 대기시간을 제외하고 재집계",
+    "created_at": "2026-12-09T09:04:00+09:00",
+    "payload": {
+      "latency_ms": 620,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      },
+      "experiment_id": "knowledge-search-03",
+      "commit_hash": "synthetic-knowledge-search-build-v1",
+      "observed_at": "2026-12-09T09:03:00+09:00",
+      "supersedes_id": "20261212-0000-4000-8000-000000000003"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000005",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:05:00+09:00",
+    "payload": {
+      "latency_ms": 980,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      },
+      "experiment_id": "knowledge-search-05",
+      "commit_hash": "synthetic-knowledge-search-build-v1",
+      "observed_at": "2026-12-09T09:05:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000006",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:06:00+09:00",
+    "payload": {
+      "latency_ms": 680,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      },
+      "experiment_id": "knowledge-search-06",
+      "commit_hash": "synthetic-knowledge-search-build-v1",
+      "observed_at": "2026-12-09T09:06:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000007",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:07:00+09:00",
+    "payload": {
+      "latency_ms": 980,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      },
+      "experiment_id": "knowledge-search-07",
+      "commit_hash": "synthetic-knowledge-search-build-v1",
+      "observed_at": "2026-12-09T09:07:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261212-0000-4000-8000-000000000008",
+    "project_id": "20261212-0000-4000-8000-000000000000",
+    "event_type": "latency_target_set",
+    "source": "합성 벤치마크 / 사내 도움말 문서 검색 · HelpDesk Search",
+    "created_at": "2026-12-09T09:08:00+09:00",
+    "payload": {
+      "latency_ms": 1100,
+      "conditions": {
+        "model_version": "helpdesk-hybrid-retrieval-v1.2",
+        "dataset_version": "synthetic-helpdesk-queries-set-b",
+        "hardware": "가상 검색 워커 / 4 vCPU",
+        "batch_size": 1,
+        "input_size": "질의 1개, 합성 문서 10,000개, 상위 10개 반환",
+        "precision": "fp32",
+        "protocol": "워밍업 후 합성 질의 100건, nearest-rank p95, 검색 응답, 클라이언트 재시도 대기 제외"
+      }
+    }
+  }
+]

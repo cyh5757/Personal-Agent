@@ -9,7 +9,12 @@ from research_engineer.nexus.notebook import Note, Notebook
 from research_engineer.nexus.notebook_agent import ask_notebook, openai_model
 
 
-FIXTURE = Path(__file__).resolve().parent / "fixtures" / "parcel-label-replay.json"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+DEMO_CASES = {
+    "parcel": ("택배 라벨 검사", "parcel-label-replay.json"),
+    "captions": ("온라인 강의 실시간 자막", "lecture-captions-replay.json"),
+    "search": ("사내 도움말 문서 검색", "knowledge-search-replay.json"),
+}
 
 
 def open_note(note_id: str) -> None:
@@ -81,14 +86,19 @@ def main() -> None:
         session_key = st.text_input("OpenAI API 키", type="password")
         st.caption("입력한 키는 현재 세션에서 사용합니다. API 사용료는 키 소유 계정에 청구됩니다.")
     api_key = session_key or (os.getenv("OPENAI_API_KEY") if data_directory else None)
+    case_id = st.selectbox(
+        "시연 분야", list(DEMO_CASES), format_func=lambda key: DEMO_CASES[key][0],
+    )
+    case_label, filename = DEMO_CASES[case_id]
+    fixture = FIXTURES / filename
     notebook_tab, competition_tab = st.tabs(["연구 노트", "대회 시연"])
     with notebook_tab:
-        render_notebook(notebook, api_key, editable=bool(data_directory))
+        render_notebook(notebook, fixture, api_key, editable=bool(data_directory))
     with competition_tab:
-        render_competition(notebook, FIXTURE, api_key)
+        render_competition(notebook, fixture, case_id, case_label, api_key)
 
 
-def render_notebook(notebook: Notebook, api_key: str | None, *, editable: bool) -> None:
+def render_notebook(notebook: Notebook, fixture: Path, api_key: str | None, *, editable: bool) -> None:
     notes = notebook.notes()
     navigation, workspace = st.columns([1, 2], gap="large")
 
@@ -96,7 +106,7 @@ def render_notebook(notebook: Notebook, api_key: str | None, *, editable: bool) 
         st.header("노트")
         st.caption("개인 작업 공간 · SQLite에 저장" if editable else "합성 데이터 · 세션 데모")
         if st.button("샘플 연구 불러오기", type="primary"):
-            open_note(notebook.load_sample(FIXTURE))
+            open_note(notebook.load_sample(fixture))
             notes = notebook.notes()
         requested = st.session_state.pop("requested_note", None)
         if requested in notes:
@@ -129,7 +139,7 @@ def render_notebook(notebook: Notebook, api_key: str | None, *, editable: bool) 
             st.caption("질문하려면 왼쪽의 OpenAI 연결을 설정하세요.")
         with st.form("ask"):
             question = st.text_area(
-                "질문", placeholder="160ms 관측을 90ms로 정정한 뒤에는 판단이 어떻게 바뀌었어?",
+                "질문", placeholder="관측을 정정한 뒤에는 판단이 어떻게 바뀌었어?",
                 max_chars=2000,
             )
             submitted = st.form_submit_button("근거 찾아 답하기", disabled=not api_key or not notes)

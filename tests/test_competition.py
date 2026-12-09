@@ -15,6 +15,27 @@ FIXTURE = ROOT / "fixtures" / "parcel-label-replay.json"
 
 
 class CompetitionTests(unittest.TestCase):
+    def test_same_policy_applies_to_each_demo_with_its_own_values(self):
+        cases = [
+            ("parcel-label", 100, 160, 90, 200),
+            ("lecture-captions", 300, 460, 270, 500),
+            ("knowledge-search", 700, 980, 620, 1100),
+        ]
+        projects = set()
+        for name, target, measurement, correction, relaxed in cases:
+            with self.subTest(name=name):
+                rows, notes = replay_competition(FIXTURE.parent / f"{name}-replay.json")
+                self.assertEqual([row["action"] for row in rows],
+                                 ["notify", "silent", "invalidate", "prepare", "record", "notify"])
+                self.assertEqual(rows[0]["profile"]["target_ms"], target)
+                self.assertEqual(rows[0]["event"]["latency_ms"], measurement)
+                self.assertEqual(rows[2]["event"]["latency_ms"], correction)
+                self.assertEqual(rows[4]["profile"]["target_ms"], relaxed)
+                self.assertEqual(rows[4]["event"]["id"], rows[0]["event"]["id"])
+                projects.add(rows[0]["event"]["project_id"])
+                self.assertTrue(notes["Project"].title)
+        self.assertEqual(len(projects), len(cases))
+
     def test_parcel_replay_values_match_synthetic_raw_samples(self):
         events = json.loads(FIXTURE.read_text(encoding="utf-8"))
         with (FIXTURE.parent / "parcel-line-a-03-samples.csv").open(newline="", encoding="utf-8") as file:
@@ -97,4 +118,13 @@ class CompetitionTests(unittest.TestCase):
             run.click().run()
             self.assertFalse(app.exception)
             self.assertIn("기록만", " ".join(item.value for item in app.markdown))
-            self.assertEqual(app.session_state.competition_replay[0][-1]["action"], "record")
+            self.assertEqual(app.session_state.competition_replays["parcel"][0][-1]["action"], "record")
+            case = next(widget for widget in app.selectbox if widget.label == "시연 분야")
+            case.select("captions").run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.number_input[0].value, 300)
+            self.assertEqual(app.session_state.competition_replays["captions"][0][0]["event"]["latency_ms"],
+                             460)
+            case = next(widget for widget in app.selectbox if widget.label == "시연 분야")
+            case.select("parcel").run()
+            self.assertEqual(app.number_input[0].value, 200)

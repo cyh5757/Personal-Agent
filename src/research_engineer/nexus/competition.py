@@ -11,17 +11,21 @@ from .repository import NexusRepository
 from .schema import load_event
 
 
-def replay_competition(fixture: Path, profile: ResearchProfile) -> tuple[list[dict], dict[str, Note]]:
+def replay_competition(
+    fixture: Path, profile: ResearchProfile | None = None,
+) -> tuple[list[dict], dict[str, Note]]:
     """Run the same non-urgent latency event under three profiles and the user's setting."""
     events = [load_event(item) for item in json.loads(fixture.read_text(encoding="utf-8"))]
     project, target, measurement, duplicate, correction = events[:5]
+    default_target = target.payload["latency_ms"]
+    relaxed_target = events[-1].payload["latency_ms"]
     results = []
     with TemporaryDirectory(prefix="nexus-replay-") as directory:
         for name, settings in (
-            ("standard", ResearchProfile()),
-            ("focus", ResearchProfile(focus_mode=True)),
-            ("relaxed", ResearchProfile(target_ms=200)),
-            ("personal", profile),
+            ("standard", ResearchProfile(default_target)),
+            ("focus", ResearchProfile(default_target, focus_mode=True)),
+            ("relaxed", ResearchProfile(relaxed_target)),
+            ("personal", profile or ResearchProfile(default_target)),
         ):
             repository = NexusRepository(Path(directory) / f"{name}.sqlite3")
             repository.apply(project)
@@ -56,6 +60,7 @@ def _entry(name, profile, event, assessment, current: dict) -> dict:
         "profile": asdict(profile),
         "event": {
             "id": str(event.event_id), "latency_ms": event.payload["latency_ms"],
+            "project_id": str(event.project_id),
             "source": event.source, "supersedes_id": event.payload.get("supersedes_id"),
         },
         "assessment": assessment,

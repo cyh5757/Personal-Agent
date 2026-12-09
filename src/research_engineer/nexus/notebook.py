@@ -63,19 +63,32 @@ class Notebook:
                     focus_mode INTEGER NOT NULL
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS notebook_profiles (
+                    case_id TEXT PRIMARY KEY,
+                    target_ms INTEGER NOT NULL,
+                    focus_mode INTEGER NOT NULL
+                )
+            """)
+            db.execute("""
+                INSERT OR IGNORE INTO notebook_profiles
+                SELECT 'parcel', target_ms, focus_mode FROM notebook_profile WHERE id = 1
+            """)
 
-    def profile(self) -> ResearchProfile:
+    def profile(self, case_id: str = "parcel", *, default_target: int = 100) -> ResearchProfile:
         with closing(sqlite3.connect(self.database)) as db:
-            row = db.execute("SELECT target_ms, focus_mode FROM notebook_profile WHERE id = 1").fetchone()
-        return ResearchProfile(row[0], bool(row[1])) if row else ResearchProfile()
+            row = db.execute(
+                "SELECT target_ms, focus_mode FROM notebook_profiles WHERE case_id = ?", (case_id,),
+            ).fetchone()
+        return ResearchProfile(row[0], bool(row[1])) if row else ResearchProfile(default_target)
 
-    def save_profile(self, profile: ResearchProfile) -> None:
+    def save_profile(self, profile: ResearchProfile, case_id: str = "parcel") -> None:
         with closing(sqlite3.connect(self.database)) as db, db:
             db.execute(
-                """INSERT INTO notebook_profile VALUES (1, ?, ?)
-                   ON CONFLICT(id) DO UPDATE SET
+                """INSERT INTO notebook_profiles VALUES (?, ?, ?)
+                   ON CONFLICT(case_id) DO UPDATE SET
                        target_ms=excluded.target_ms, focus_mode=excluded.focus_mode""",
-                (profile.target_ms, profile.focus_mode),
+                (case_id, profile.target_ms, profile.focus_mode),
             )
 
     def notes(self) -> dict[str, Note]:

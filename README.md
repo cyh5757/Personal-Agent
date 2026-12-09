@@ -30,7 +30,11 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 **대회 시연 → 프로필 저장 및 사례 재생**에서 동일한 160ms 관측의 알림 제안, 집중 중 보류, 200ms 목표에서 기록만 하는 차이를 볼 수 있습니다. 내 목표와 집중 여부는 현재 작업 공간에 저장됩니다. OpenAI 연결 후 **Deep Agents로 조사 브리핑 준비**를 실행하면 현재 목표와 관측을 읽은 브리핑을 작성합니다. 결과 6건과 도구 호출 기록은 화면에서 내려받을 수 있습니다. [제출 설명서](submission/overview.md) · [3분 시연 대본](submission/demo-script.md)
 
-시연 분야는 컨베이어의 택배 라벨 검사 모델입니다. 합성 원시 측정 100건에서 대기열 시간을 포함한 최초 집계의 p95는 160ms이고, 순수 추론 기준으로 재집계한 p95는 90ms입니다. 앱은 이벤트 파일을 재생하며 CSV는 원시값을 검증하는 데 사용합니다. [이벤트 데이터](fixtures/parcel-label-replay.json) · [원시 측정 CSV](fixtures/parcel-line-a-03-samples.csv)
+상단의 **시연 분야**를 바꾸면 두 탭이 같은 분야를 사용합니다. 분야마다 목표와 집중 여부를 따로 저장합니다. 데이터는 모두 합성 사례이며, 같은 판단 코드가 다음 세 흐름을 처리합니다.
+
+- **택배 라벨 검사**는 추론 목표 100ms, 최초 관측 160ms, 대기열 시간을 제외한 정정 90ms, 완화 목표 200ms입니다. [이벤트 데이터](fixtures/parcel-label-replay.json) · [원시 측정 100건](fixtures/parcel-line-a-03-samples.csv)
+- **온라인 강의 실시간 자막**은 자막 준비 목표 300ms, 최초 관측 460ms, 재생 버퍼를 제외한 정정 270ms, 완화 목표 500ms입니다. [이벤트 데이터](fixtures/lecture-captions-replay.json)
+- **사내 도움말 문서 검색**은 검색 응답 목표 700ms, 최초 관측 980ms, 클라이언트 재시도 대기를 제외한 정정 620ms, 완화 목표 1,100ms입니다. [이벤트 데이터](fixtures/knowledge-search-replay.json)
 
 ## v3.0 개발 초안 실행
 
