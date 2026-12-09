@@ -8,3 +8,6 @@ __pycache__/
 *.sqlite3
 .streamlit/secrets.toml
 .nexus-data/
+/output/pdf/
+/output/submission/
+/tmp/pdfs/
