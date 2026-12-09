@@ -118,12 +118,13 @@ class Notebook:
         for event in events:
             repository.apply(event)
         notes = notes_from_history(repository.history(events[0].project_id))
+        prefix = f"sample-{events[0].project_id}-"
         with closing(sqlite3.connect(self.database)) as db, db:
             for key, note in notes.items():
-                links = [f"sample-{target}" for target in note.links]
+                links = [prefix + target for target in note.links]
                 db.execute(
                     """INSERT INTO notebook_notes VALUES (?, ?, ?, ?, 1)
                        ON CONFLICT(id) DO NOTHING""",
-                    (f"sample-{key}", note.title, note.body, json.dumps(links)),
+                    (prefix + key, note.title, note.body, json.dumps(links)),
                 )
-        return "sample-Project"
+        return prefix + "Project"

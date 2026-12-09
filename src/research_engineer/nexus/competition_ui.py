@@ -27,7 +27,7 @@ SCENARIOS = {
 
 def render_competition(notebook: Notebook, fixture: Path, api_key: str | None) -> None:
     st.header("같은 관측, 다른 판단")
-    st.write("세그멘테이션 연구원의 지연시간 목표와 집중 여부를 바꿔 160ms 관측을 재생합니다.")
+    st.write("택배 라벨 검사 연구원의 지연시간 목표와 집중 여부를 바꿔 160ms 관측을 재생합니다.")
     saved = notebook.profile()
     with st.form("competition-profile"):
         goal = st.number_input("내 지연시간 목표 (ms)", min_value=1, value=saved.target_ms)

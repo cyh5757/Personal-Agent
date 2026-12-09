@@ -1,0 +1,184 @@
+[
+  {
+    "event_id": "20261210-0000-4000-8000-000000000001",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "project_registered",
+    "source": "합성 벤치마크 / 택배 라벨 검사",
+    "created_at": "2026-12-09T09:01:00+09:00",
+    "payload": {
+      "project_name": "택배 라벨 검사 · ParcelSight",
+      "goal": "컨베이어에서 라벨 검사 모델의 p95 추론 지연시간을 목표 이내로 유지"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000002",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_target_set",
+    "source": "합성 벤치마크 / 택배 라벨 검사",
+    "created_at": "2026-12-09T09:02:00+09:00",
+    "payload": {
+      "latency_ms": 100,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      }
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000003",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 수집기 / parcel-line-A-03 원본 업로드",
+    "created_at": "2026-12-09T09:03:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      },
+      "experiment_id": "parcel-line-A-03",
+      "commit_hash": "synthetic-build-8c4f2a",
+      "observed_at": "2026-12-09T09:03:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000003",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 수집기 / parcel-line-A-03 원본 업로드",
+    "created_at": "2026-12-09T09:03:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      },
+      "experiment_id": "parcel-line-A-03",
+      "commit_hash": "synthetic-build-8c4f2a",
+      "observed_at": "2026-12-09T09:03:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000004",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 재집계 / 대기열 대기시간을 포함한 집계 오류 정정",
+    "created_at": "2026-12-09T09:04:00+09:00",
+    "payload": {
+      "latency_ms": 90,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      },
+      "experiment_id": "parcel-line-A-03",
+      "commit_hash": "synthetic-build-8c4f2a",
+      "observed_at": "2026-12-09T09:03:00+09:00",
+      "supersedes_id": "20261210-0000-4000-8000-000000000003"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000005",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 택배 라벨 검사",
+    "created_at": "2026-12-09T09:05:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      },
+      "experiment_id": "parcel-line-A-05",
+      "commit_hash": "synthetic-build-8c4f2a",
+      "observed_at": "2026-12-09T09:05:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000006",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 택배 라벨 검사",
+    "created_at": "2026-12-09T09:06:00+09:00",
+    "payload": {
+      "latency_ms": 95,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      },
+      "experiment_id": "parcel-line-A-06",
+      "commit_hash": "synthetic-build-8c4f2a",
+      "observed_at": "2026-12-09T09:06:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000007",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "합성 벤치마크 / 택배 라벨 검사",
+    "created_at": "2026-12-09T09:07:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      },
+      "experiment_id": "parcel-line-A-07",
+      "commit_hash": "synthetic-build-8c4f2a",
+      "observed_at": "2026-12-09T09:07:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261210-0000-4000-8000-000000000008",
+    "project_id": "20261210-0000-4000-8000-000000000000",
+    "event_type": "latency_target_set",
+    "source": "합성 벤치마크 / 택배 라벨 검사",
+    "created_at": "2026-12-09T09:08:00+09:00",
+    "payload": {
+      "latency_ms": 200,
+      "conditions": {
+        "model_version": "parcel-label-seg-v1.4",
+        "dataset_version": "synthetic-parcel-labels-val-v3",
+        "hardware": "가상 검사 장비 A / NVIDIA T4",
+        "batch_size": 1,
+        "input_size": "640x640",
+        "precision": "fp16",
+        "protocol": "워밍업 후 100회, nearest-rank p95, 대기열 제외 순수 추론"
+      }
+    }
+  }
+]

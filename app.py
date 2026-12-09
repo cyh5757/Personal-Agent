@@ -9,7 +9,7 @@ from research_engineer.nexus.notebook import Note, Notebook
 from research_engineer.nexus.notebook_agent import ask_notebook, openai_model
 
 
-FIXTURE = Path(__file__).resolve().parent / "fixtures" / "nexus-latency-replay.json"
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "parcel-label-replay.json"
 
 
 def open_note(note_id: str) -> None:

@@ -1,3 +1,5 @@
+import csv
+import json
 import unittest
 from importlib.util import find_spec
 from pathlib import Path
@@ -9,10 +11,24 @@ from research_engineer.nexus.notebook import Notebook, ResearchProfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = ROOT / "fixtures" / "nexus-latency-replay.json"
+FIXTURE = ROOT / "fixtures" / "parcel-label-replay.json"
 
 
 class CompetitionTests(unittest.TestCase):
+    def test_parcel_replay_values_match_synthetic_raw_samples(self):
+        events = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        with (FIXTURE.parent / "parcel-line-a-03-samples.csv").open(newline="", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows), 100)
+        self.assertTrue(all(
+            int(row["inference_ms"]) + int(row["queue_wait_ms"]) == int(row["initial_reported_ms"])
+            for row in rows
+        ))
+        self.assertEqual(sorted(int(row["initial_reported_ms"]) for row in rows)[94],
+                         events[2]["payload"]["latency_ms"])
+        self.assertEqual(sorted(int(row["inference_ms"]) for row in rows)[94],
+                         events[4]["payload"]["latency_ms"])
+
     def test_same_event_changes_action_with_profile(self):
         profile = ResearchProfile(125, focus_mode=True)
         with TemporaryDirectory() as directory:
