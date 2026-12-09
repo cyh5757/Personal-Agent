@@ -8,7 +8,7 @@ def _text(value: str) -> str:
     return escape(" ".join(value.split())).replace("[", "&#91;").replace("]", "&#93;")
 
 
-def export_vault(history: list[dict], destination: Path) -> int:
+def project_notes(history: list[dict]) -> dict[str, list[str]]:
     if not history:
         raise ValueError("No events found for this project")
     snapshot = history[-1]["snapshot"]
@@ -77,7 +77,11 @@ def export_vault(history: list[dict], destination: Path) -> int:
             notes[gap].append(f"- 종료 [[{decision_note}]] · `{closed['status']}`")
             lines.append(f"- 종료한 Gap [[{gap}]] · `{closed['status']}`")
         notes[decision_note] = lines
+    return notes
 
+
+def export_vault(history: list[dict], destination: Path) -> int:
+    notes = project_notes(history)
     if destination.exists():
         raise FileExistsError(f"Vault destination already exists: {destination}")
     with TemporaryDirectory(dir=destination.parent) as temporary:

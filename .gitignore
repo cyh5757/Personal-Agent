@@ -6,3 +6,5 @@
 __pycache__/
 *.egg-info/
 *.sqlite3
+.streamlit/secrets.toml
+.nexus-data/

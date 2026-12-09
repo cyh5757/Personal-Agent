@@ -2,6 +2,30 @@
 
 R&D Nexus는 연구 목표, 프로젝트, 실험 관측, 근거, 판단을 연결하는 로컬 우선 연구 지식 저장소입니다. 개발 기준은 [통합 개발 명세 v3.0](index.html)입니다.
 
+## 웹 작업 공간
+
+앱에서 프로젝트와 실험 노트를 열고, 연결된 노트와 백링크를 따라갈 수 있습니다. 질문을 보내면 Deep Agents가 공유를 허용한 노트만 검색하고 본문을 읽습니다. 답변의 근거 버튼을 누르면 해당 노트를 엽니다.
+
+### 내 PC에서 사용
+
+Python 3.11 이상에서 실행합니다.
+
+```powershell
+python -m pip install -r requirements.txt
+$env:NEXUS_DATA_DIR = "$PWD/.nexus-data"
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+브라우저에서 `http://127.0.0.1:8501`을 엽니다. 개인 노트와 링크는 `.nexus-data/nexus.sqlite3`에 저장합니다. 노트별로 OpenAI 전송을 허용할 수 있습니다. 앱의 OpenAI 연결 메뉴에서 세션 키를 입력하거나 로컬 환경 변수 `OPENAI_API_KEY`를 사용합니다.
+
+### 무료 데모 배포
+
+[Streamlit Community Cloud](https://share.streamlit.io/)에 GitHub 계정으로 로그인한 뒤 **Create app**에서 `cyh5757/Personal-Agent`, 브랜치 `main`, 파일 `app.py`를 선택합니다. Advanced settings에서 Python 3.12를 선택할 수 있습니다. 저장소의 `requirements.txt`가 웹 앱과 Deep Agents 의존성을 설치합니다. [공식 배포 가이드](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+공개 배포에서는 `NEXUS_DATA_DIR`을 구성하지 않습니다. 기본값은 합성 데이터만 불러오는 세션 데모입니다. 방문자가 모델을 사용할 때는 자신의 OpenAI 키를 세션에 입력합니다. 호스팅과 OpenAI API 사용료는 별도입니다.
+
+배포 후 **샘플 연구 불러오기**를 누르고 프로젝트에서 목표와 판단 노트를 엽니다. OpenAI 연결을 설정한 뒤 “160ms 관측을 90ms로 정정한 뒤에는 판단이 어떻게 바뀌었어?”라고 질문하고 답변의 근거 노트를 열어 확인합니다.
+
 ## v3.0 개발 초안 실행
 
 첫 구현 범위는 [Ontology 완료 조건](03_ontology.html)과 [재현 시나리오 T01–T05](07_delivery.html)입니다. 합성 지연시간 이벤트를 SQLite에 재생합니다. 아래는 PowerShell 예시입니다.
