@@ -1,0 +1,56 @@
+{
+  "intents": [
+    {
+      "id": "microscopy-study",
+      "title": "공개 현미경 영상으로 소량 라벨 분할 연구",
+      "original": "CLIP과 VLM을 공부하면서 현미경 영상 분석 경험을 살려 개인 논문을 쓰고 싶다. 회사 자료는 쓸 수 없고, 이미지와 분할 라벨을 함께 쓸 수 있는 공개 자료가 없어 보류했다.",
+      "topic": "microscopy",
+      "blocker": "public_paired_data",
+      "state": "dormant",
+      "origin": "explicit",
+      "shareable": true
+    },
+    {
+      "id": "microscopy-commercial-demo",
+      "title": "현미경 영상 상용 데모",
+      "original": "상용 데모를 만들려던 계획은 폐기했다.",
+      "topic": "microscopy",
+      "blocker": "public_paired_data",
+      "state": "discarded",
+      "origin": "explicit",
+      "shareable": true
+    }
+  ],
+  "events": [
+    {
+      "id": "encoder-only",
+      "title": "현미경 영상 인코더 공개",
+      "topic": "microscopy",
+      "source": "합성 모델 릴리스",
+      "evidence": [
+        {"id": "weights", "kind": "context", "text": "인코더 가중치를 공개했다고 안내한다. 학습이나 평가에 사용할 원본 영상과 분할 라벨은 이 릴리스에 포함되지 않는다."}
+      ]
+    },
+    {
+      "id": "paired-release",
+      "title": "공개 영상과 분할 라벨의 자료 목록 도착",
+      "topic": "microscopy",
+      "source": "합성 릴리스 및 이용조건 문서",
+      "evidence": [
+        {"id": "manifest", "kind": "paired", "text": "합성 자료 목록에 공개 현미경 이미지와 분할 마스크 쌍 120개, 촬영 세션 식별자 6개가 기록돼 있다."},
+        {"id": "rights", "kind": "permission", "text": "합성 이용조건 문서에서 이미지와 분할 마스크를 비상업적 연구 평가에 사용할 수 있다고 명시한다."},
+        {"id": "transfer-risk", "kind": "counter", "text": "자료는 한 종류의 광학 장비로 기록됐다. 모든 이미지의 랜덤 분할은 같은 촬영 세션을 양쪽에 섞어 일반화 성능을 과대평가할 수 있다."}
+      ]
+    },
+    {
+      "id": "rights-correction",
+      "title": "이미지 이용 범위 정정",
+      "topic": "microscopy",
+      "source": "합성 릴리스 정정",
+      "supersedes": "paired-release",
+      "evidence": [
+        {"id": "rights-revoked", "kind": "prohibited", "text": "연구 이용 허용은 분할 마스크에만 적용된다. 원본 이미지의 이용 조건은 확인되지 않았다."}
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from research_engineer.nexus.failure_ui import render_failure_triage
 from research_engineer.nexus.inbox_ui import render_inbox
 from research_engineer.nexus.notebook import Note, Notebook
 from research_engineer.nexus.notebook_agent import ask_notebook, openai_model
+from research_engineer.nexus.opportunity_ui import render_opportunity_home
 
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -90,7 +91,7 @@ def main() -> None:
         }
         </style>
         """, unsafe_allow_html=True)
-    st.title("R&D Nexus")
+    st.title("NEXUS")
 
     data_directory = os.getenv("NEXUS_DATA_DIR")
     if data_directory:
@@ -114,17 +115,20 @@ def main() -> None:
         use_personal_model = st.checkbox("내 프로젝트 근거의 OpenAI 사용을 허용") if case_id == "personal" else True
     api_key = session_key or (os.getenv("OPENAI_API_KEY") if data_directory else None)
     fixture = FIXTURES / DEMO_CASES[case_id][1] if case_id in DEMO_CASES else None
-    pages = ["실험 조사", "작업 공간", "연구 노트"] + (["재현 검증"] if fixture else [])
+    pages = ["새로운 가능성", "실험 조사", "작업 공간", "연구 노트"] + (["재현 검증"] if fixture else [])
     tabs = st.tabs(pages)
     with tabs[0]:
-        render_failure_triage(root / "failure-triage.sqlite3", FIXTURES / "parcel-failure-cases.json", api_key)
+        render_opportunity_home(root / "intent-v5.sqlite3", FIXTURES / "nexus-v5-opportunities.json",
+                                api_key, editable=bool(data_directory))
     with tabs[1]:
+        render_failure_triage(root / "failure-triage.sqlite3", FIXTURES / "parcel-failure-cases.json", api_key)
+    with tabs[2]:
         render_inbox(notebook, fixture, case_id, api_key if use_personal_model else None,
                      local=bool(data_directory))
-    with tabs[2]:
+    with tabs[3]:
         render_notebook(notebook, fixture, api_key, editable=bool(data_directory))
     if fixture:
-        with tabs[3]:
+        with tabs[4]:
             render_competition(notebook, fixture, case_id, project_names[case_id], api_key)
 
 
