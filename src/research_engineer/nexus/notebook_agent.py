@@ -1,4 +1,5 @@
 import json
+import os
 from dataclasses import dataclass
 
 from .notebook import Note
@@ -11,7 +12,18 @@ class NotebookAnswer:
     insufficient_evidence: bool
 
 
-def ask_notebook(model, notes: dict[str, Note], question: str, selected: str | None) -> NotebookAnswer:
+def openai_model(api_key: str):
+    from langchain_openai import ChatOpenAI
+
+    return ChatOpenAI(
+        model=os.getenv("MASTER_MODEL", "gpt-4.1-mini"), api_key=api_key,
+        base_url="https://api.openai.com/v1", timeout=25, max_retries=0, max_tokens=1000,
+    )
+
+
+def ask_notebook(
+    model, notes: dict[str, Note], question: str, selected: str | None, *, trace: dict | None = None,
+) -> NotebookAnswer:
     from deepagents import create_deep_agent
     from deepagents.backends import StateBackend
     from langchain.agents.middleware import ModelCallLimitMiddleware, wrap_model_call, wrap_tool_call
@@ -23,9 +35,13 @@ def ask_notebook(model, notes: dict[str, Note], question: str, selected: str | N
     if not visible:
         raise ValueError("질문에 사용할 수 있도록 설정된 노트가 없습니다.")
     read_ids = set()
+    if trace is not None:
+        trace.update(tool_calls=[], usage=None)
 
     def find_notes(query: str = "") -> list[dict[str, str]]:
         """Find readable notes by words in the title or text. An empty query lists notes."""
+        if trace is not None:
+            trace["tool_calls"].append({"tool": "find_notes"})
         terms = query.casefold().split()
         matches = []
         for note in visible.values():
@@ -39,6 +55,8 @@ def ask_notebook(model, notes: dict[str, Note], question: str, selected: str | N
     def read_note(note_id: str) -> dict:
         """Read an eligible note and find its eligible outgoing links and backlinks by ID."""
         note = visible.get(note_id)
+        if trace is not None:
+            trace["tool_calls"].append({"tool": "read_note", "note_id": note_id, "allowed": note is not None})
         if note is None:
             return {"error": "Note unavailable"}
         read_ids.add(note_id)
@@ -80,6 +98,16 @@ def ask_notebook(model, notes: dict[str, Note], question: str, selected: str | N
             }, ensure_ascii=False)}]},
             config={"recursion_limit": 24},
         )
+    if trace is not None:
+        usages = [
+            message.usage_metadata for message in result["messages"]
+            if getattr(message, "usage_metadata", None) is not None
+        ]
+        if usages:
+            trace["usage"] = {
+                key: sum(item.get(key, 0) for item in usages)
+                for key in ("input_tokens", "output_tokens", "total_tokens")
+            }
     answer = result.get("structured_response")
     if (
         not isinstance(answer, NotebookAnswer)

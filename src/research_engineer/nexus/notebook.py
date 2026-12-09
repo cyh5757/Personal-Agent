@@ -21,6 +21,31 @@ class Note:
     shareable: bool = False
 
 
+@dataclass(frozen=True)
+class ResearchProfile:
+    target_ms: int = 100
+    focus_mode: bool = False
+
+    def __post_init__(self) -> None:
+        if type(self.target_ms) is not int or self.target_ms < 1:
+            raise ValueError("지연시간 목표는 1ms 이상의 정수여야 합니다.")
+        if type(self.focus_mode) is not bool:
+            raise ValueError("집중 여부를 선택하세요.")
+
+
+def notes_from_history(history: list[dict]) -> dict[str, Note]:
+    projected = project_notes(history)
+    titles = {key: unescape(lines[0].removeprefix("# ")) for key, lines in projected.items()}
+    pattern = re.compile(r"\[\[([^\]]+)\]\]")
+    notes = {}
+    for key, lines in projected.items():
+        body = "\n".join(lines[2:])
+        links = tuple(dict.fromkeys(pattern.findall(body)))
+        text = unescape(pattern.sub(lambda match: titles[match[1]], body))
+        notes[key] = Note(key, titles[key], text, links, shareable=True)
+    return notes
+
+
 class Notebook:
     def __init__(self, database: Path):
         self.database = database
@@ -31,6 +56,27 @@ class Notebook:
                     links TEXT NOT NULL, shareable INTEGER NOT NULL
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS notebook_profile (
+                    id INTEGER PRIMARY KEY CHECK (id = 1),
+                    target_ms INTEGER NOT NULL,
+                    focus_mode INTEGER NOT NULL
+                )
+            """)
+
+    def profile(self) -> ResearchProfile:
+        with closing(sqlite3.connect(self.database)) as db:
+            row = db.execute("SELECT target_ms, focus_mode FROM notebook_profile WHERE id = 1").fetchone()
+        return ResearchProfile(row[0], bool(row[1])) if row else ResearchProfile()
+
+    def save_profile(self, profile: ResearchProfile) -> None:
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute(
+                """INSERT INTO notebook_profile VALUES (1, ?, ?)
+                   ON CONFLICT(id) DO UPDATE SET
+                       target_ms=excluded.target_ms, focus_mode=excluded.focus_mode""",
+                (profile.target_ms, profile.focus_mode),
+            )
 
     def notes(self) -> dict[str, Note]:
         with closing(sqlite3.connect(self.database)) as db:
@@ -71,17 +117,13 @@ class Notebook:
         repository = NexusRepository(self.database)
         for event in events:
             repository.apply(event)
-        notes = project_notes(repository.history(events[0].project_id))
-        titles = {key: unescape(lines[0].removeprefix("# ")) for key, lines in notes.items()}
-        link_pattern = re.compile(r"\[\[([^\]]+)\]\]")
+        notes = notes_from_history(repository.history(events[0].project_id))
         with closing(sqlite3.connect(self.database)) as db, db:
-            for key, lines in notes.items():
-                body = unescape("\n".join(lines[2:]))
-                links = [f"sample-{target}" for target in link_pattern.findall(body)]
-                text = link_pattern.sub(lambda match: titles[match[1]], body)
+            for key, note in notes.items():
+                links = [f"sample-{target}" for target in note.links]
                 db.execute(
                     """INSERT INTO notebook_notes VALUES (?, ?, ?, ?, 1)
                        ON CONFLICT(id) DO NOTHING""",
-                    (f"sample-{key}", titles[key], text, json.dumps(list(dict.fromkeys(links)))),
+                    (f"sample-{key}", note.title, note.body, json.dumps(links)),
                 )
         return "sample-Project"

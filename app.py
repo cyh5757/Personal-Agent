@@ -4,8 +4,9 @@ from tempfile import TemporaryDirectory
 
 import streamlit as st
 
+from research_engineer.nexus.competition_ui import render_competition
 from research_engineer.nexus.notebook import Note, Notebook
-from research_engineer.nexus.notebook_agent import ask_notebook
+from research_engineer.nexus.notebook_agent import ask_notebook, openai_model
 
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "nexus-latency-replay.json"
@@ -76,12 +77,24 @@ def main() -> None:
             st.session_state.demo_directory = TemporaryDirectory(prefix="nexus-demo-")
         root = Path(st.session_state.demo_directory.name)
     notebook = Notebook(root / "nexus.sqlite3")
+    with st.sidebar.expander("OpenAI 연결"):
+        session_key = st.text_input("OpenAI API 키", type="password")
+        st.caption("입력한 키는 현재 세션에서 사용합니다. API 사용료는 키 소유 계정에 청구됩니다.")
+    api_key = session_key or (os.getenv("OPENAI_API_KEY") if data_directory else None)
+    notebook_tab, competition_tab = st.tabs(["연구 노트", "대회 시연"])
+    with notebook_tab:
+        render_notebook(notebook, api_key, editable=bool(data_directory))
+    with competition_tab:
+        render_competition(notebook, FIXTURE, api_key)
+
+
+def render_notebook(notebook: Notebook, api_key: str | None, *, editable: bool) -> None:
     notes = notebook.notes()
     navigation, workspace = st.columns([1, 2], gap="large")
 
     with navigation:
         st.header("노트")
-        st.caption("개인 작업 공간 · SQLite에 저장" if data_directory else "합성 데이터 · 세션 데모")
+        st.caption("개인 작업 공간 · SQLite에 저장" if editable else "합성 데이터 · 세션 데모")
         if st.button("샘플 연구 불러오기", type="primary"):
             open_note(notebook.load_sample(FIXTURE))
             notes = notebook.notes()
@@ -92,13 +105,8 @@ def main() -> None:
             "열어 볼 노트", list(notes), format_func=lambda item: notes[item].title,
             key="selected_note", placeholder="샘플 연구를 불러오세요",
         )
-        if data_directory:
+        if editable:
             edit_note(notebook, notes)
-
-        with st.expander("OpenAI 연결"):
-            session_key = st.text_input("OpenAI API 키", type="password")
-            st.caption("입력한 키는 현재 세션에서 사용합니다. API 사용료는 키 소유 계정에 청구됩니다.")
-    api_key = session_key or (os.getenv("OPENAI_API_KEY") if data_directory else None)
 
     with workspace:
         if selected:
@@ -109,7 +117,7 @@ def main() -> None:
             note_links("이 노트를 가리키는 노트", [
                 key for key, other in notes.items() if selected in other.links
             ], notes)
-            if data_directory:
+            if editable:
                 edit_note(notebook, notes, note)
         else:
             st.info("샘플 연구를 불러오면 프로젝트의 목표·측정·판단을 따라갈 수 있습니다.")
@@ -126,16 +134,10 @@ def main() -> None:
             )
             submitted = st.form_submit_button("근거 찾아 답하기", disabled=not api_key or not notes)
         if submitted and question.strip():
-            from langchain_openai import ChatOpenAI
-
             st.session_state.pop("answer", None)
             with st.spinner("관련 노트를 읽고 있습니다."):
                 try:
-                    model = ChatOpenAI(
-                        model=os.getenv("MASTER_MODEL", "gpt-4.1-mini"), api_key=api_key,
-                        base_url="https://api.openai.com/v1", timeout=25, max_retries=0, max_tokens=1000,
-                    )
-                    st.session_state.answer = ask_notebook(model, notes, question, selected)
+                    st.session_state.answer = ask_notebook(openai_model(api_key), notes, question, selected)
                 except ValueError as error:
                     st.error(str(error))
                 except Exception:
