@@ -1,0 +1,8 @@
+{
+  "exercise": "ParcelSight frozen mask segmentation protocol",
+  "source_kind": "synthetic",
+  "development_ids": ["day-dev", "dim-dev"],
+  "test_ids": ["lane-a", "lane-b", "lane-c"],
+  "metric": "macro_dice",
+  "baseline_calibration": "maximize_development_macro_dice"
+}
