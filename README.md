@@ -1,8 +1,28 @@
-# Personal AI Research Engineer
+# R&D Nexus
 
-2026 LangChain Korea Personal Agent Hackathon 개발 초안입니다. 새 논문과 개인 프로젝트의 목표 및 실험 이력을 연결하고, 검증 가능한 후속 실험을 제안하는 에이전트를 목표로 합니다.
+R&D Nexus는 연구 목표, 프로젝트, 실험 관측, 근거, 판단을 연결하는 로컬 우선 연구 지식 저장소입니다. 개발 기준은 [통합 개발 명세 v3.0](index.html)입니다.
 
-## 1단계 개발 범위
+## v3.0 개발 초안 실행
+
+첫 구현 범위는 [Ontology 완료 조건](03_ontology.html)과 [재현 시나리오 T01–T05](07_delivery.html)입니다. 합성 지연시간 이벤트를 SQLite에 재생합니다. 아래는 PowerShell 예시입니다.
+
+```powershell
+$env:PYTHONPATH = "src"
+$project = "20261209-0000-4000-8000-000000000000"
+python -m research_engineer.nexus replay fixtures/nexus-latency-replay.json
+python -m research_engineer.nexus history $project
+python -m research_engineer.nexus export-vault $project nexus-vault
+```
+
+- **목표 위반** — 목표 100ms와 비교 가능한 160ms 측정에서 60ms Gap 및 조사 초안을 만듭니다. 장비, 데이터, 모델 버전 등 측정 조건이 다르면 비교 불가로 기록합니다.
+- **중복·정정·해결** — 동일 이벤트는 침묵으로 응답합니다. 90ms 정정은 원래 관측을 보존하고 이전 Gap과 조사 초안을 무효화합니다. 신규 측정으로 회복하면 Gap을 해결 상태로 기록합니다. 목표를 200ms로 변경하면 같은 160ms 측정을 새 목표로 재평가합니다.
+- **지식 연결** — Obsidian에서 새 `nexus-vault` 폴더를 vault로 열고 `Project.md`에서 목표·요구사항·실험·관측·판단·Gap을 따라갈 수 있습니다. 링크와 백링크는 내부 Markdown 링크로 구성됩니다. 내보내기는 새 폴더에 스냅샷을 생성합니다. SQLite와 Markdown 편집 내용의 동기화는 후속 범위입니다.
+
+재생 파일은 배열 순서대로 이벤트를 적용하고 각 이벤트를 독립 트랜잭션으로 커밋합니다. 중복 이벤트는 다른 이벤트나 스냅샷을 추가하지 않습니다. 처음부터 다시 실행할 때는 명령 이름 앞에 `--database 새로운이름.sqlite3`를 붙이세요. 기존 vault는 유지되므로 새 이름으로 내보내야 합니다.
+
+각 프로젝트의 초안은 지연시간 목표 하나와 가장 최근 관측을 비교합니다. 정정 대상과 과거 판단은 이력에서 조회할 수 있습니다. 조사 초안에는 스냅샷 버전, 근거 ID, 필요한 읽기 도구를 기록합니다. 실행 계약의 권한·예산 검사, Deep Agents 도구 호출, 승인 실행, 이벤트 자동 수집은 v3.0 후속 단계입니다. 아래 논문 제안 데모는 이전 구현으로 별도 실행할 수 있습니다.
+
+## 기존 논문 제안 데모
 
 - 이벤트 계약은 출처, 프로젝트 식별자, 원본 사용자 지시, 시간대가 포함된 시각을 보존합니다.
 - 온톨로지는 객체와 관계의 허용 조합을 검증합니다.

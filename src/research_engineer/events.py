@@ -6,6 +6,9 @@ from uuid import UUID, uuid4
 
 
 class EventType(StrEnum):
+    PROJECT_REGISTERED = auto()
+    LATENCY_TARGET_SET = auto()
+    LATENCY_MEASURED = auto()
     PAPER_PUBLISHED = auto()
     REPOSITORY_UPDATED = auto()
     EXPERIMENT_COMPLETED = auto()

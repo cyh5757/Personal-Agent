@@ -1,0 +1,184 @@
+[
+  {
+    "event_id": "20261209-0000-4000-8000-000000000001",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "project_registered",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:01:00+09:00",
+    "payload": {
+      "project_name": "Segmentation Demo",
+      "goal": "세그멘테이션 추론 지연시간을 목표 이내로 유지"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000002",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_target_set",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:02:00+09:00",
+    "payload": {
+      "latency_ms": 100,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      }
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000003",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:03:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      },
+      "experiment_id": "benchmark-03",
+      "commit_hash": "demo-commit",
+      "observed_at": "2026-12-09T09:03:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000003",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:03:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      },
+      "experiment_id": "benchmark-03",
+      "commit_hash": "demo-commit",
+      "observed_at": "2026-12-09T09:03:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000004",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:04:00+09:00",
+    "payload": {
+      "latency_ms": 90,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      },
+      "experiment_id": "benchmark-03",
+      "commit_hash": "demo-commit",
+      "observed_at": "2026-12-09T09:03:00+09:00",
+      "supersedes_id": "20261209-0000-4000-8000-000000000003"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000005",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:05:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      },
+      "experiment_id": "benchmark-05",
+      "commit_hash": "demo-commit",
+      "observed_at": "2026-12-09T09:05:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000006",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:06:00+09:00",
+    "payload": {
+      "latency_ms": 95,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      },
+      "experiment_id": "benchmark-06",
+      "commit_hash": "demo-commit",
+      "observed_at": "2026-12-09T09:06:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000007",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_measured",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:07:00+09:00",
+    "payload": {
+      "latency_ms": 160,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      },
+      "experiment_id": "benchmark-07",
+      "commit_hash": "demo-commit",
+      "observed_at": "2026-12-09T09:07:00+09:00"
+    }
+  },
+  {
+    "event_id": "20261209-0000-4000-8000-000000000008",
+    "project_id": "20261209-0000-4000-8000-000000000000",
+    "event_type": "latency_target_set",
+    "source": "synthetic_benchmark_fixture",
+    "created_at": "2026-12-09T09:08:00+09:00",
+    "payload": {
+      "latency_ms": 200,
+      "conditions": {
+        "model_version": "segmentation-demo-v1",
+        "dataset_version": "validation-v1",
+        "hardware": "demo-gpu",
+        "batch_size": 1,
+        "input_size": "1024x1024",
+        "precision": "fp16",
+        "protocol": "p95 over 100 runs after warmup"
+      }
+    }
+  }
+]
