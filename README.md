@@ -9,7 +9,7 @@
 - Master와 Verifier는 제안과 독립 검증의 입력 및 출력 계약을 갖습니다.
 - 정책은 우선순위 점수를 계산해 침묵, 묶음 보고, 알림, 승인 요청, 행동 제안, 거절을 결정합니다. 이 결정은 실행 권한을 부여하지 않습니다.
 
-SQLite에 논문 이벤트, 제안, 검증 결과와 승인 결정을 저장하는 로컬 데모가 있습니다. 같은 프로젝트에 동일 논문을 다시 입력하면 침묵으로 기록합니다. 데모는 합성 논문과 고정 제안을 사용하며, 승인 후에는 상태만 저장합니다. Deep Agents 모델 호출과 실험 실행은 후속 통합 범위입니다.
+SQLite에 논문 이벤트, 제안, 검증 결과와 승인 결정을 저장합니다. 같은 프로젝트에 동일 논문을 다시 입력하면 침묵으로 기록합니다. 기본 데모는 합성 논문과 고정 제안을 사용하며, 승인 후에는 상태를 저장합니다.
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -35,3 +35,13 @@ python -m unittest discover -s tests -v
 python -m pip install -e ".[agent]"
 python -m research_engineer.check_sdk
 ```
+
+## Deep Agents 실행
+
+`OPENAI_API_KEY`를 환경 변수로 설정한 뒤 아래 명령을 실행합니다. `MASTER_MODEL`로 모델을 변경할 수 있습니다.
+
+```powershell
+python -m research_engineer.demo --database research-live.sqlite3 ingest --live
+```
+
+이 모드는 [Swin Transformer V2](https://arxiv.org/abs/2111.09883)의 공개 논문 스냅샷과 예시 프로젝트 기록을 모델에 전달합니다. 제안과 함께 토큰 메타데이터와 응답 시간을 기록합니다. 같은 명령을 다시 실행하면 중복으로 기록하고 모델을 재호출하지 않습니다. 검증기는 논문 및 기준 실험의 근거 ID와 평가 지표 존재 여부를 확인합니다. 실험 실행과 논문 자동 수집은 후속 범위입니다.

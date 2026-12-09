@@ -36,6 +36,7 @@ class Proposal:
     steps: tuple[str, ...]
     evaluation_metrics: tuple[str, ...]
     signals: Signals
+    usage: dict[str, int] | None = None
 
 
 @dataclass(frozen=True, slots=True)

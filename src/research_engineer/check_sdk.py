@@ -11,7 +11,7 @@ def main() -> None:
     from deepagents import create_deep_agent
 
     signature(create_deep_agent).bind_partial(
-        model="unused", system_prompt="unused", tools=[], subagents=[],
+        model="unused", system_prompt="unused", tools=[], subagents=[], response_format=None,
     )
     print(f"deepagents {installed}: create_deep_agent keyword contract verified")
 
