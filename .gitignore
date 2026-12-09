@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.venv/
+.phase1-deps/
+__pycache__/
+*.egg-info/
+*.sqlite3
