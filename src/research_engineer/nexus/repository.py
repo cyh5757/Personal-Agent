@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from collections.abc import Callable
 from contextlib import closing
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -39,7 +40,9 @@ class NexusRepository:
                     ON nexus_observations(project_id, observed_at);
             """)
 
-    def apply(self, event: AgentEvent) -> dict:
+    def apply(
+        self, event: AgentEvent, *, record: Callable[[sqlite3.Connection, dict], None] | None = None,
+    ) -> dict:
         payload = parse_payload(event)
         project_id, event_id = str(event.project_id), str(event.event_id)
         event_data = {
@@ -58,8 +61,11 @@ class NexusRepository:
                 if existing[0] != event_json:
                     raise ValueError(f"Event ID {event_id} already has different content")
                 version = json.loads(existing[1])["version"]
-                return {"event_id": event_id, "decision": "silent", "reason": "duplicate_event",
-                        "original_snapshot_version": version}
+                decision = {"event_id": event_id, "decision": "silent", "reason": "duplicate_event",
+                            "original_snapshot_version": version}
+                if record:
+                    record(db, decision)
+                return decision
 
             recorded_at = datetime.now(timezone.utc).isoformat()
             previous = db.execute(
@@ -92,6 +98,8 @@ class NexusRepository:
                 (event_id, project_id, event_json, json.dumps(decision),
                  json.dumps(snapshot), recorded_at),
             )
+            if record:
+                record(db, decision)
         return decision
 
     @staticmethod

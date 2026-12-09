@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import streamlit as st
 
 from research_engineer.nexus.competition_ui import render_competition
+from research_engineer.nexus.inbox_ui import render_inbox
 from research_engineer.nexus.notebook import Note, Notebook
 from research_engineer.nexus.notebook_agent import ask_notebook, openai_model
 
@@ -61,17 +62,34 @@ def main() -> None:
     st.set_page_config(page_title="R&D Nexus", layout="wide")
     st.markdown("""
         <style>
-        .block-container { max-width: 1120px; padding-top: 3.25rem; }
-        h1, h2 { letter-spacing: -.035em; }
+        .block-container { max-width: 1160px; padding-top: 3.1rem; }
+        h1, h2, h3 { letter-spacing: -.035em; }
         [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; }
-        [data-testid="stColumn"]:first-child { border-right: 1px solid #D4DBCF; padding-right: 1rem; }
-        @media (max-width: 700px) {
-          [data-testid="stColumn"]:first-child { border-right: 0; padding-right: 0; }
+        .nexus-project {
+          background: #E6EDDF; border-left: 5px solid #19624B;
+          display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+          align-items: center; gap: 1.7rem; padding: 1.6rem 1.7rem;
+          border-radius: 0 .65rem .65rem 0; margin: .85rem 0 1.45rem;
+        }
+        .nexus-project h2 { color: #17382F; padding: 0; margin: 0 0 .4rem; }
+        .nexus-project p { margin: 0; }
+        .nexus-project-mode {
+          font-weight: 700; font-size: .8rem; color: #19624B; padding-bottom: .6rem;
+        }
+        .nexus-project-goal { color: #43564D; }
+        .nexus-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+        .nexus-metrics div { border-left: 1px solid #B7C8B9; padding-left: .8rem; }
+        .nexus-metrics span { display: block; font-size: .82rem; color: #43564D; }
+        .nexus-metrics strong { display: block; color: #17382F; font-size: 1.65rem; line-height: 1.25; }
+        .nexus-metrics small { font-size: .85rem; }
+        .nexus-metrics .nexus-state { font-size: 1.1rem; padding-top: .3rem; }
+        .st-key-next-action { background: #FFFFFF; border-color: #CBD9CD; }
+        @media (max-width: 820px) {
+          .nexus-project { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
         }
         </style>
         """, unsafe_allow_html=True)
     st.title("R&D Nexus")
-    st.write("연구 노트를 연결하고, Deep Agents에게 그 근거를 물어보세요.")
 
     data_directory = os.getenv("NEXUS_DATA_DIR")
     if data_directory:
@@ -82,30 +100,39 @@ def main() -> None:
             st.session_state.demo_directory = TemporaryDirectory(prefix="nexus-demo-")
         root = Path(st.session_state.demo_directory.name)
     notebook = Notebook(root / "nexus.sqlite3")
-    with st.sidebar.expander("OpenAI 연결"):
-        session_key = st.text_input("OpenAI API 키", type="password")
-        st.caption("입력한 키는 현재 세션에서 사용합니다. API 사용료는 키 소유 계정에 청구됩니다.")
-    api_key = session_key or (os.getenv("OPENAI_API_KEY") if data_directory else None)
-    case_id = st.selectbox(
-        "시연 분야", list(DEMO_CASES), format_func=lambda key: DEMO_CASES[key][0],
+    st.sidebar.caption("개인 작업 공간" if data_directory else "합성 데이터 시연")
+    project_names = {key: value[0] for key, value in DEMO_CASES.items()}
+    if data_directory:
+        project_names["personal"] = "내 프로젝트"
+    case_id = st.sidebar.selectbox(
+        "프로젝트", list(project_names), format_func=project_names.__getitem__,
     )
-    case_label, filename = DEMO_CASES[case_id]
-    fixture = FIXTURES / filename
-    notebook_tab, competition_tab = st.tabs(["연구 노트", "대회 시연"])
-    with notebook_tab:
+    with st.sidebar.expander("Deep Agents 연결"):
+        session_key = st.text_input("OpenAI API 키", type="password")
+        st.caption("연결한 상태에서 측정을 접수하면 근거를 읽어 조사 브리핑을 작성합니다.")
+        use_personal_model = st.checkbox("내 프로젝트 근거의 OpenAI 사용을 허용") if case_id == "personal" else True
+    api_key = session_key or (os.getenv("OPENAI_API_KEY") if data_directory else None)
+    fixture = FIXTURES / DEMO_CASES[case_id][1] if case_id in DEMO_CASES else None
+    pages = ["작업 공간", "연구 노트"] + (["재현 검증"] if fixture else [])
+    tabs = st.tabs(pages)
+    with tabs[0]:
+        render_inbox(notebook, fixture, case_id, api_key if use_personal_model else None,
+                     local=bool(data_directory))
+    with tabs[1]:
         render_notebook(notebook, fixture, api_key, editable=bool(data_directory))
-    with competition_tab:
-        render_competition(notebook, fixture, case_id, case_label, api_key)
+    if fixture:
+        with tabs[2]:
+            render_competition(notebook, fixture, case_id, project_names[case_id], api_key)
 
 
-def render_notebook(notebook: Notebook, fixture: Path, api_key: str | None, *, editable: bool) -> None:
+def render_notebook(notebook: Notebook, fixture: Path | None, api_key: str | None, *, editable: bool) -> None:
     notes = notebook.notes()
     navigation, workspace = st.columns([1, 2], gap="large")
 
     with navigation:
         st.header("노트")
         st.caption("개인 작업 공간 · SQLite에 저장" if editable else "합성 데이터 · 세션 데모")
-        if st.button("샘플 연구 불러오기", type="primary"):
+        if fixture and st.button("샘플 연구 불러오기"):
             open_note(notebook.load_sample(fixture))
             notes = notebook.notes()
         requested = st.session_state.pop("requested_note", None)
@@ -130,13 +157,13 @@ def render_notebook(notebook: Notebook, fixture: Path, api_key: str | None, *, e
             if editable:
                 edit_note(notebook, notes, note)
         else:
-            st.info("샘플 연구를 불러오면 프로젝트의 목표·측정·판단을 따라갈 수 있습니다.")
+            st.info("노트를 선택하면 연결된 목표·실험·판단을 확인할 수 있습니다.")
 
         st.divider()
         st.header("Deep Agents에게 질문")
         st.caption("공유를 허용한 노트의 제목과 본문, 질문을 OpenAI에 전달할 수 있습니다.")
         if not api_key:
-            st.caption("질문하려면 왼쪽의 OpenAI 연결을 설정하세요.")
+            st.caption("질문하려면 왼쪽의 Deep Agents 연결을 설정하세요.")
         with st.form("ask"):
             question = st.text_area(
                 "질문", placeholder="관측을 정정한 뒤에는 판단이 어떻게 바뀌었어?",

@@ -48,7 +48,6 @@ def render_competition(
         replay = st.form_submit_button("프로필 저장 및 사례 재생", type="primary")
         if replay:
             profile = ResearchProfile(goal, focus)
-            notebook.save_profile(profile, case_id)
             replays[case_id] = replay_competition(fixture, profile)
 
     rows, notes = replays[case_id]
@@ -69,7 +68,7 @@ def render_competition(
     if personal["report_status"] != "not_required":
         if personal["report_status"] != "completed":
             if not api_key:
-                st.caption("Deep Agents 조사 브리핑을 작성하려면 왼쪽의 OpenAI 연결을 설정하세요.")
+                st.caption("조사 브리핑을 작성하려면 왼쪽의 Deep Agents 연결을 설정하세요.")
             run_report = st.button("Deep Agents로 조사 브리핑 준비", disabled=not api_key)
             if api_key and (run_report or (replay and prepare)):
                 with st.spinner("현재 목표와 원본 측정을 읽고 있습니다."):

@@ -113,18 +113,20 @@ class CompetitionTests(unittest.TestCase):
 
         with patch.dict("os.environ", {"NEXUS_DATA_DIR": ""}):
             app = AppTest.from_file(str(ROOT / "app.py")).run()
-            app.number_input[0].set_value(200)
+            next(widget for widget in app.number_input if widget.label == "내 지연시간 목표 (ms)").set_value(200)
             run = next(button for button in app.button if button.label == "프로필 저장 및 사례 재생")
             run.click().run()
             self.assertFalse(app.exception)
             self.assertIn("기록만", " ".join(item.value for item in app.markdown))
             self.assertEqual(app.session_state.competition_replays["parcel"][0][-1]["action"], "record")
-            case = next(widget for widget in app.selectbox if widget.label == "시연 분야")
+            case = next(widget for widget in app.selectbox if widget.label == "프로젝트")
             case.select("captions").run()
             self.assertFalse(app.exception)
-            self.assertEqual(app.number_input[0].value, 300)
+            self.assertEqual(next(widget.value for widget in app.number_input if widget.label ==
+                                  "내 지연시간 목표 (ms)"), 300)
             self.assertEqual(app.session_state.competition_replays["captions"][0][0]["event"]["latency_ms"],
                              460)
-            case = next(widget for widget in app.selectbox if widget.label == "시연 분야")
+            case = next(widget for widget in app.selectbox if widget.label == "프로젝트")
             case.select("parcel").run()
-            self.assertEqual(app.number_input[0].value, 200)
+            self.assertEqual(next(widget.value for widget in app.number_input if widget.label ==
+                                  "내 지연시간 목표 (ms)"), 200)

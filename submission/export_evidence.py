@@ -3,11 +3,12 @@
 import argparse
 import json
 import os
-from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from research_engineer.nexus.competition import prepare_report, replay_competition
+from research_engineer.nexus.competition import replay_competition
+from research_engineer.nexus.inbox import ResearchInbox
 from research_engineer.nexus.notebook_agent import openai_model
 
 
@@ -53,17 +54,25 @@ def test_model(entry: dict):
 def export(output: Path, *, api_key: str | None = None) -> None:
     cases = []
     for key, label, filename in CASES:
-        records, notes = replay_competition(ROOT / "fixtures" / filename)
-        entry = records[-1]
-        model = openai_model(api_key) if api_key else test_model(entry)
-        report, trace = prepare_report(model, entry, notes)
-        entry.update(
-            report_status="completed",
-            report=asdict(report),
-            trace=trace,
-            cited_notes={note_id: asdict(notes[note_id]) for note_id in report.citations},
-        )
-        cases.append({"key": key, "label": label, "fixture": f"fixtures/{filename}", "records": records})
+        records, _ = replay_competition(ROOT / "fixtures" / filename)
+        with TemporaryDirectory() as directory:
+            inbox = ResearchInbox(Path(directory) / "inbox.sqlite3")
+            project, events = inbox.bootstrap(ROOT / "fixtures" / filename)
+            model_input = dict(records[-1], evidence_ids=[str(event.event_id) for event in events[1:3]])
+            model = openai_model(api_key) if api_key else test_model(model_input)
+            incoming = inbox.receive(events[2], focus_mode=(key == "captions"), model=model)
+            _, investigation = inbox.current(project)
+            if not investigation or investigation["brief"]["kind"] != "deepagents":
+                raise RuntimeError(f"Unable to produce a grounded Deep Agents report for {key}")
+            workspace_brief = investigation["brief"]
+            inbox.receive(events[3])
+            inbox.review(project, incoming["event_id"], approve=(key != "captions"))
+            inbox.receive(events[4])
+            workspace_activity = list(reversed(inbox.activity(project)))
+        cases.append({
+            "key": key, "label": label, "fixture": f"fixtures/{filename}", "records": records,
+            "workspace_activity": workspace_activity, "workspace_brief": workspace_brief,
+        })
     evidence = {
         "input_kind": "synthetic_fixture",
         "runtime": f"Deep Agents {version('deepagents')}",

@@ -76,7 +76,7 @@ class NotebookTests(unittest.TestCase):
         with patch.dict("os.environ", {"NEXUS_DATA_DIR": ""}):
             app = AppTest.from_file(str(entrypoint)).run()
             self.assertFalse(app.exception)
-            app.button[0].click().run()
+            next(button for button in app.button if button.label == "샘플 연구 불러오기").click().run()
             self.assertFalse(app.exception)
             selector = next(widget for widget in app.selectbox if widget.label == "열어 볼 노트")
             self.assertTrue(selector.value.endswith("-Project"))

@@ -9,7 +9,7 @@ python -m pip install -r requirements.txt
 python submission/export_evidence.py output/submission/nexus-evidence.json
 ```
 
-기본 명령은 분야별 재생 6건씩 총 18건과, 설치된 Deep Agents에서 테스트 모델로 검증한 읽기 도구 실행 3건을 기록합니다. 이 기록을 유료 모델 결과나 실제 사용 비용으로 사용하지 않습니다. API 키를 환경에 설정했다면 `--live`를 추가해 별도 파일로 저장합니다. 실제 모델을 호출하면 키 소유 계정에 비용이 발생할 수 있습니다.
+기본 명령은 비교 재생 18건, 작업 공간 접수부터 검토 및 정정까지 이어지는 이력, 설치된 Deep Agents에서 테스트 모델로 검증한 브리핑 3건을 기록합니다. API 키를 환경에 설정했다면 `--live`를 추가해 실제 응답을 별도 파일로 저장합니다. 모델 호출은 키 소유 계정에 청구될 수 있습니다. LangSmith 원격 전송은 비활성화돼 있으며, SQLite와 JSON에서 입력·근거·도구 호출·결정을 확인할 수 있습니다.
 
 ## 제출 전 확인
 
