@@ -16,6 +16,7 @@ $env:PYTHONPATH = "src"
 python -m research_engineer.demo ingest
 python -m research_engineer.demo review 1 approve
 python -m research_engineer.demo ingest
+python -m research_engineer.demo history --limit 2
 ```
 
 새 데이터베이스의 첫 제안 ID는 1입니다. 기존 데이터베이스에서는 출력된 ID를 사용하세요. 새 실행 기록은 `--database` 옵션으로 별도 파일에 저장할 수 있습니다.

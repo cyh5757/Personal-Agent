@@ -104,3 +104,18 @@ class ResearchWorkflow:
             if updated.rowcount != 1:
                 raise ValueError("Decision has no pending approval")
         return status
+
+    def history(self, *, limit: int = 10) -> list[dict]:
+        if not 1 <= limit <= 100:
+            raise ValueError("History limit must be between 1 and 100")
+        with closing(sqlite3.connect(self.database)) as db:
+            rows = db.execute(
+                """SELECT id, event_id, event_json, decision_json, approval
+                   FROM decisions ORDER BY id DESC LIMIT ?""",
+                (limit,),
+            ).fetchall()
+        return [
+            dict(json.loads(decision), id=decision_id, event_id=event_id,
+                 event=json.loads(event), approval=approval)
+            for decision_id, event_id, event, decision, approval in rows
+        ]

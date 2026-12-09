@@ -76,6 +76,8 @@ def main() -> None:
     review = commands.add_parser("review")
     review.add_argument("id", type=int)
     review.add_argument("decision", choices=["approve", "reject"])
+    history = commands.add_parser("history", help="Show recent decisions and current approval states")
+    history.add_argument("--limit", type=int, default=10)
     args = parser.parse_args()
 
     live = args.command == "ingest" and args.live
@@ -94,8 +96,10 @@ def main() -> None:
     try:
         if args.command == "ingest":
             print(json.dumps(workflow.process(demo_context(public_paper=live)), indent=2))
-        else:
+        elif args.command == "review":
             print(workflow.review(args.id, approve=args.decision == "approve"))
+        else:
+            print(json.dumps(workflow.history(limit=args.limit), indent=2))
     except ValueError as error:
         parser.exit(1, f"{error}\n")
 

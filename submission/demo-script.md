@@ -30,6 +30,13 @@ python -m research_engineer.demo --database submission-demo.sqlite3 review 1 app
 
 같은 파일에 다시 논문을 입력해 `silent` 결과를 보여줍니다. 처음 실행에서 출력된 토큰 수와 지연 시간, 설명서에 기록한 실제 사용량 기반 추정비용을 보여줍니다.
 
+```powershell
+python -m research_engineer.demo --database submission-demo.sqlite3 ingest --live
+python -m research_engineer.demo --database submission-demo.sqlite3 history --limit 2
+```
+
+최근 두 건의 기록에서 중복 판단과 기존 승인 상태를 함께 보여줍니다.
+
 ## 2:45–3:00 · 마무리
 
 “논문에서 검증 가능한 실험 계획까지 한 흐름으로 정리하고, 판단과 사용자 검토 결과를 추적할 수 있습니다.”

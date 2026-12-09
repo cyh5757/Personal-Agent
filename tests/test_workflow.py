@@ -31,6 +31,13 @@ class WorkflowTests(unittest.TestCase):
         duplicate = restarted.process(demo_context())
         self.assertEqual(duplicate["outcome"], Outcome.SILENT)
         self.assertIsNone(duplicate["approval"])
+        recent = restarted.history(limit=2)
+        self.assertEqual([item["id"] for item in recent], [duplicate["id"], first["id"]])
+        self.assertEqual(recent[1]["approval"], "approved")
+        self.assertEqual(recent[1]["event"]["payload"]["paper_id"], "demo:local-attention")
+        self.assertEqual(restarted.history(limit=1), recent[:1])
+        with self.assertRaises(ValueError):
+            restarted.history(limit=0)
         self.master.propose.assert_called_once()
         with self.assertRaises(ValueError):
             restarted.review(first["id"], approve=False)
