@@ -1,0 +1,1032 @@
+[
+  {
+    "at": "2026-12-18T06:08:04.282+00:00",
+    "detail": "첫 쪽의 DOI 또는 arXiv 식별자를 확인합니다.",
+    "label": "arXiv 원문 요청",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 0,
+    "phase": "upload",
+    "seq": 2
+  },
+  {
+    "at": "2026-12-18T06:08:07.518+00:00",
+    "detail": "논문 식별자와 서지 정보를 대조합니다.",
+    "label": "기준 논문 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 0,
+    "phase": "resolve",
+    "seq": 3
+  },
+  {
+    "at": "2026-12-18T06:08:10.403+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "기준 논문 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "resolve",
+    "seq": 4
+  },
+  {
+    "at": "2026-12-18T06:08:10.404+00:00",
+    "detail": "연구 질문을 바탕으로 분류 기준과 공통 개념을 정합니다.",
+    "label": "연구 범주 설계",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 5
+  },
+  {
+    "at": "2026-12-18T06:08:13.617+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 6
+  },
+  {
+    "at": "2026-12-18T06:08:15.510+00:00",
+    "detail": "논문에 공통으로 적용할 범주와 개념을 설정합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 7
+  },
+  {
+    "at": "2026-12-18T06:08:17.729+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 8
+  },
+  {
+    "at": "2026-12-18T06:08:20.903+00:00",
+    "detail": "트랜스포머 계열은 순환 구조와 비교해 어떤 조건에서 병렬성과 번역 성능을 얻으며, 그 한계는 언제 드러나는가?",
+    "label": "개념 체계 확정",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 9
+  },
+  {
+    "at": "2026-12-18T06:08:20.903+00:00",
+    "detail": "각 논문의 식별자와 본문을 대조합니다.",
+    "label": "공개 판본 확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 10
+  },
+  {
+    "at": "2026-12-18T06:08:20.909+00:00",
+    "detail": "Gradient Flow in Recurrent Nets: the Difficulty of Learning Long-Term Dependencies · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 11
+  },
+  {
+    "at": "2026-12-18T06:08:20.916+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 12
+  },
+  {
+    "at": "2026-12-18T06:08:21.377+00:00",
+    "detail": "Neural Machine Translation of Rare Words with Subword Units",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 13
+  },
+  {
+    "at": "2026-12-18T06:08:21.385+00:00",
+    "detail": "End-To-End Memory Networks",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 14
+  },
+  {
+    "at": "2026-12-18T06:08:21.492+00:00",
+    "detail": "Generating Sequences With Recurrent Neural Networks",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 15
+  },
+  {
+    "at": "2026-12-18T06:08:21.742+00:00",
+    "detail": "Grammar as a Foreign Language",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 16
+  },
+  {
+    "at": "2026-12-18T06:08:21.744+00:00",
+    "detail": "Highly accurate protein structure prediction with AlphaFold",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 17
+  },
+  {
+    "at": "2026-12-18T06:08:21.940+00:00",
+    "detail": "High-Resolution Image Synthesis with Latent Diffusion Models · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 18
+  },
+  {
+    "at": "2026-12-18T06:08:22.028+00:00",
+    "detail": "Subpicotesla Diamond Magnetometry · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 19
+  },
+  {
+    "at": "2026-12-18T06:08:22.037+00:00",
+    "detail": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 20
+  },
+  {
+    "at": "2026-12-18T06:08:22.429+00:00",
+    "detail": "Graph Attention Networks · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 21
+  },
+  {
+    "at": "2026-12-18T06:08:22.498+00:00",
+    "detail": "End-to-End Object Detection with Transformers",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 22
+  },
+  {
+    "at": "2026-12-18T06:08:22.811+00:00",
+    "detail": "Parallel Attention Mechanisms in Neural Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 23
+  },
+  {
+    "at": "2026-12-18T06:08:23.209+00:00",
+    "detail": "Weighted Transformer Network for Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 24
+  },
+  {
+    "at": "2026-12-18T06:08:23.642+00:00",
+    "detail": "Transformer-Based MUM-T Situation Awareness: Agent Status Prediction · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 25
+  },
+  {
+    "at": "2026-12-18T06:08:24.149+00:00",
+    "detail": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 26
+  },
+  {
+    "at": "2026-12-18T06:08:25.028+00:00",
+    "detail": "Re-Transformer: A Self-Attention Based Model for Machine Translation · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 27
+  },
+  {
+    "at": "2026-12-18T06:08:27.241+00:00",
+    "detail": "Training Deeper Neural Machine Translation Models with Transparent Attention · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 28
+  },
+  {
+    "at": "2026-12-18T06:08:29.766+00:00",
+    "detail": "Attention Transformer Model for Translation of Similar Languages · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 29
+  },
+  {
+    "at": "2026-12-18T06:08:29.766+00:00",
+    "detail": "확보한 미독 원문 11편에서 연구 질문과 직접 연결되는 논문을 고릅니다.",
+    "label": "독해 후보 비교",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 30
+  },
+  {
+    "at": "2026-12-18T06:08:30.937+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 31
+  },
+  {
+    "at": "2026-12-18T06:08:32.280+00:00",
+    "detail": "확보한 원문 중 연구 질문과 가장 가까운 논문을 고릅니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 32
+  },
+  {
+    "at": "2026-12-18T06:08:34.050+00:00",
+    "detail": "확보한 원문 중 연구 질문과 가장 가까운 논문을 고릅니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 33
+  },
+  {
+    "at": "2026-12-18T06:08:35.372+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 34
+  },
+  {
+    "at": "2026-12-18T06:08:38.606+00:00",
+    "detail": "씨드 자체를 먼저 확인한 뒤, 번역 성능/병렬성의 근거와 조건을 다루는 가장 직접적인 대비 자료를 2편 추가로 읽어야 함. 씨드(W2626778328)는 필수 기준점이고, W2898627924는 트랜스포머 관련 번역 연구를 비교·정리하며 한계를 볼 가능성이 높고, W1816313093은 번역 성능이 어휘/희귀어 조건에 어떻게 달라지는지 확인하는 데 도움이 됨.",
+    "label": "독해 순서 선정",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 35
+  },
+  {
+    "at": "2026-12-18T06:08:38.606+00:00",
+    "detail": "판본 11편 확보 · 독해 대상 3편",
+    "label": "범주별 원문 독해",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 36
+  },
+  {
+    "at": "2026-12-18T06:08:42.043+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "독해 노트 추가",
+    "notes": 1,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 37
+  },
+  {
+    "at": "2026-12-18T06:08:45.165+00:00",
+    "detail": "Parallel Attention Mechanisms in Neural Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 2,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 38
+  },
+  {
+    "at": "2026-12-18T06:08:45.504+00:00",
+    "detail": "Neural Machine Translation of Rare Words with Subword Units",
+    "label": "독해 노트 추가",
+    "notes": 3,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "read",
+    "seq": 39
+  },
+  {
+    "at": "2026-12-18T06:08:45.504+00:00",
+    "detail": "전체 3쌍 중 3쌍을 독립 검토합니다.",
+    "label": "논증 비교 대상 선정",
+    "notes": 3,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 40
+  },
+  {
+    "at": "2026-12-18T06:08:49.260+00:00",
+    "detail": "두 문단은 모두 기계번역에서 순차 연산을 줄이고 학습 병렬성을 높이려는 attention 기반 구조를 다룬다. 왼쪽 문단은 기존 attention 중심 인코더-디코더에서 더 많은 순차 연산을 제거해 학습 시간을 줄이겠다는 제안이고, 오른쪽 문단은 recurrence와 convolution을 완전히 배제한 Transformer가 더 병렬화 가능하고 학습 시간이 크게 줄었다고 보고한다. 따라서 왼쪽의 제안은 오른쪽의 핵심 결과에 대한 같은 방향의 독립적 근거로 볼 수 있다.",
+    "label": "독립 검토 동의",
+    "notes": 3,
+    "pairs": 1,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 41
+  },
+  {
+    "at": "2026-12-18T06:08:49.420+00:00",
+    "detail": "두 인용문은 모두 기계번역 성능 향상을 다루지만, 하나는 어텐션만으로 된 트랜스포머가 순환/합성곱을 제거해 더 병렬화 가능하고 학습 시간이 줄어든다고 보고하고, 다른 하나는 희귀·미지 단어를 서브워드로 인코딩해 개방 어휘 번역을 가능하게 하고 성능을 개선한다고 말합니다. 이는 같은 정확한 주장에 대한 독립적 증거가 아니라 서로 다른 문제를 다루는 별개의 개선이므로 supports로는 성립하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 3,
+    "pairs": 2,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 42
+  },
+  {
+    "at": "2026-12-18T06:08:50.098+00:00",
+    "detail": "두 발췌문은 서로 다른 연구 질문을 다룹니다. 좌측은 주의(attention) 기반 구조를 병렬로 실행해 순차 연산을 줄이고 학습 시간을 낮추자는 제안이며, 우측은 희귀·미지 단어를 서브워드 단위로 인코딩해 개방 어휘 번역을 가능하게 하고 WMT15에서 백오프 사전 기준선보다 개선된다는 보고입니다. 따라서 좌측이 우측의 후속 연구로서 같은 구체적 주장에 대한 독립적 근거를 제공한다고 볼 수 없습니다.",
+    "label": "판단 유보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 43
+  },
+  {
+    "at": "2026-12-18T06:08:50.098+00:00",
+    "detail": "추가 검토 대상 1쌍",
+    "label": "인용 문맥 재검토",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 44
+  },
+  {
+    "at": "2026-12-18T06:08:54.493+00:00",
+    "detail": "한쪽은 자기주의를 국소 윈도우로 제한하면 장거리 처리의 계산 특성과 최대 경로 길이 변화가 생기고 후속 검토를 예고한다고 직접 말하고, 다른 쪽은 subword 표현이 희귀·미지 단어 번역을 개선해 WMT 15에서 baseline보다 BLEU가 올라간다고 보고해 서로 보완적이다.",
+    "label": "인용 문맥 재검토",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 45
+  },
+  {
+    "at": "2026-12-18T06:08:54.493+00:00",
+    "detail": "추가 검토 대상 0쌍",
+    "label": "발화 주체 독립 판독",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 46
+  },
+  {
+    "at": "2026-12-18T06:08:54.495+00:00",
+    "detail": "추가 검토 대상 0쌍",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 47
+  },
+  {
+    "at": "2026-12-18T06:08:54.495+00:00",
+    "detail": "추가 검토 대상 0쌍",
+    "label": "독립 근거 대조",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 48
+  },
+  {
+    "at": "2026-12-18T06:08:54.496+00:00",
+    "detail": "문헌고찰에서 재인용한 결과를 독립 근거로 세지 않았는지 확인합니다.",
+    "label": "최종 근거 검토",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "verify",
+    "seq": 49
+  },
+  {
+    "at": "2026-12-18T06:08:54.496+00:00",
+    "detail": "독해 3편 · 검토 동의 2건 · 판단 유보 1건 · 미완료 비교 0건",
+    "label": "위키 작성 및 검증",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "publish",
+    "seq": 50
+  },
+  {
+    "at": "2026-12-18T06:08:54.841+00:00",
+    "detail": "보관한 본문과 근거 위치, 위키 파일을 검사합니다.",
+    "label": "원문 대조",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "verify",
+    "seq": 51
+  },
+  {
+    "at": "2026-12-18T06:08:55.706+00:00",
+    "detail": "독해 3편 · 검토 동의 2건 · 판단 유보 1건 · 미완료 비교 0건",
+    "label": "위키 검증 완료",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "publish",
+    "seq": 52
+  },
+  {
+    "at": "2026-12-18T06:09:08.761+00:00",
+    "detail": "이전 판본의 원문과 근거를 다시 확인합니다.",
+    "label": "다음 독해 준비",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 53
+  },
+  {
+    "at": "2026-12-18T06:09:09.113+00:00",
+    "detail": "논문 식별자와 서지 정보를 대조합니다.",
+    "label": "기준 논문 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "resolve",
+    "seq": 54
+  },
+  {
+    "at": "2026-12-18T06:09:09.113+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "기준 논문 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "resolve",
+    "seq": 55
+  },
+  {
+    "at": "2026-12-18T06:09:09.114+00:00",
+    "detail": "연구 질문을 바탕으로 분류 기준과 공통 개념을 정합니다.",
+    "label": "연구 범주 설계",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 56
+  },
+  {
+    "at": "2026-12-18T06:09:09.114+00:00",
+    "detail": "트랜스포머 계열은 순환 구조와 비교해 어떤 조건에서 병렬성과 번역 성능을 얻으며, 그 한계는 언제 드러나는가?",
+    "label": "개념 체계 확정",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "classify",
+    "seq": 57
+  },
+  {
+    "at": "2026-12-18T06:09:09.114+00:00",
+    "detail": "각 논문의 식별자와 본문을 대조합니다.",
+    "label": "공개 판본 확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 58
+  },
+  {
+    "at": "2026-12-18T06:09:09.115+00:00",
+    "detail": "Gradient Flow in Recurrent Nets: the Difficulty of Learning Long-Term Dependencies · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 59
+  },
+  {
+    "at": "2026-12-18T06:09:09.124+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 60
+  },
+  {
+    "at": "2026-12-18T06:09:09.615+00:00",
+    "detail": "End-To-End Memory Networks",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 61
+  },
+  {
+    "at": "2026-12-18T06:09:09.615+00:00",
+    "detail": "Subpicotesla Diamond Magnetometry · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 62
+  },
+  {
+    "at": "2026-12-18T06:09:09.615+00:00",
+    "detail": "Neural Machine Translation of Rare Words with Subword Units",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 63
+  },
+  {
+    "at": "2026-12-18T06:09:09.714+00:00",
+    "detail": "Generating Sequences With Recurrent Neural Networks",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 64
+  },
+  {
+    "at": "2026-12-18T06:09:09.717+00:00",
+    "detail": "Highly accurate protein structure prediction with AlphaFold",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 65
+  },
+  {
+    "at": "2026-12-18T06:09:09.717+00:00",
+    "detail": "High-Resolution Image Synthesis with Latent Diffusion Models · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 66
+  },
+  {
+    "at": "2026-12-18T06:09:09.990+00:00",
+    "detail": "Grammar as a Foreign Language",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 67
+  },
+  {
+    "at": "2026-12-18T06:09:09.990+00:00",
+    "detail": "Graph Attention Networks · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 68
+  },
+  {
+    "at": "2026-12-18T06:09:10.185+00:00",
+    "detail": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 69
+  },
+  {
+    "at": "2026-12-18T06:09:10.185+00:00",
+    "detail": "Transformer-Based MUM-T Situation Awareness: Agent Status Prediction · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 70
+  },
+  {
+    "at": "2026-12-18T06:09:10.277+00:00",
+    "detail": "End-to-End Object Detection with Transformers",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 71
+  },
+  {
+    "at": "2026-12-18T06:09:10.501+00:00",
+    "detail": "Parallel Attention Mechanisms in Neural Machine Translation",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 72
+  },
+  {
+    "at": "2026-12-18T06:09:10.501+00:00",
+    "detail": "Training Deeper Neural Machine Translation Models with Transparent Attention · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 73
+  },
+  {
+    "at": "2026-12-18T06:09:10.501+00:00",
+    "detail": "Re-Transformer: A Self-Attention Based Model for Machine Translation · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 74
+  },
+  {
+    "at": "2026-12-18T06:09:10.501+00:00",
+    "detail": "Attention Transformer Model for Translation of Similar Languages · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 75
+  },
+  {
+    "at": "2026-12-18T06:09:10.676+00:00",
+    "detail": "Weighted Transformer Network for Machine Translation",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 76
+  },
+  {
+    "at": "2026-12-18T06:09:12.087+00:00",
+    "detail": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "label": "판본 확인",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "harvest",
+    "seq": 77
+  },
+  {
+    "at": "2026-12-18T06:09:12.091+00:00",
+    "detail": "사용자가 선택한 W2767989436 논문 한 편을 추가로 읽고 기존 근거와 대조합니다.",
+    "label": "독해 순서 선정",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 78
+  },
+  {
+    "at": "2026-12-18T06:09:12.091+00:00",
+    "detail": "판본 11편 확보 · 독해 대상 4편",
+    "label": "범주별 원문 독해",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 79
+  },
+  {
+    "at": "2026-12-18T06:09:12.091+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "이전 독해 검증",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 80
+  },
+  {
+    "at": "2026-12-18T06:09:12.091+00:00",
+    "detail": "Neural Machine Translation of Rare Words with Subword Units",
+    "label": "이전 독해 검증",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 81
+  },
+  {
+    "at": "2026-12-18T06:09:12.091+00:00",
+    "detail": "Parallel Attention Mechanisms in Neural Machine Translation",
+    "label": "이전 독해 검증",
+    "notes": 3,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 82
+  },
+  {
+    "at": "2026-12-18T06:09:15.270+00:00",
+    "detail": "Weighted Transformer Network for Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 4,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "read",
+    "seq": 83
+  },
+  {
+    "at": "2026-12-18T06:09:15.271+00:00",
+    "detail": "전체 6쌍 중 6쌍을 독립 검토합니다.",
+    "label": "논증 비교 대상 선정",
+    "notes": 4,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 84
+  },
+  {
+    "at": "2026-12-18T06:09:15.285+00:00",
+    "detail": "두 문단은 모두 기계번역에서 순차 연산을 줄이고 학습 병렬성을 높이려는 attention 기반 구조를 다룬다. 왼쪽 문단은 기존 attention 중심 인코더-디코더에서 더 많은 순차 연산을 제거해 학습 시간을 줄이겠다는 제안이고, 오른쪽 문단은 recurrence와 convolution을 완전히 배제한 Transformer가 더 병렬화 가능하고 학습 시간이 크게 줄었다고 보고한다. 따라서 왼쪽의 제안은 오른쪽의 핵심 결과에 대한 같은 방향의 독립적 근거로 볼 수 있다.",
+    "label": "독립 검토 동의",
+    "notes": 4,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 85
+  },
+  {
+    "at": "2026-12-18T06:09:15.285+00:00",
+    "detail": "두 발췌문은 서로 다른 연구 질문을 다룹니다. 좌측은 주의(attention) 기반 구조를 병렬로 실행해 순차 연산을 줄이고 학습 시간을 낮추자는 제안이며, 우측은 희귀·미지 단어를 서브워드 단위로 인코딩해 개방 어휘 번역을 가능하게 하고 WMT15에서 백오프 사전 기준선보다 개선된다는 보고입니다. 따라서 좌측이 우측의 후속 연구로서 같은 구체적 주장에 대한 독립적 근거를 제공한다고 볼 수 없습니다.",
+    "label": "판단 유보",
+    "notes": 4,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 86
+  },
+  {
+    "at": "2026-12-18T06:09:15.285+00:00",
+    "detail": "한쪽은 자기주의를 국소 윈도우로 제한하면 장거리 처리의 계산 특성과 최대 경로 길이 변화가 생기고 후속 검토를 예고한다고 직접 말하고, 다른 쪽은 subword 표현이 희귀·미지 단어 번역을 개선해 WMT 15에서 baseline보다 BLEU가 올라간다고 보고해 서로 보완적이다.",
+    "label": "독립 검토 동의",
+    "notes": 4,
+    "pairs": 3,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 87
+  },
+  {
+    "at": "2026-12-18T06:09:15.294+00:00",
+    "detail": "두 인용문은 모두 기계번역을 다루지만, 왼쪽은 수정된 주의 층을 가진 트랜스포머의 BLEU 향상과 수렴 속도 개선을 말하고, 오른쪽은 희귀·미지어를 서브워드로 인코딩해 개방 어휘 번역을 가능하게 하는 방법과 백오프 사전 대비 성능을 말한다. 따라서 동일한 정확한 주장에 대한 직접 대응이 아니라 주제만 유사한 별개 결과이다.",
+    "label": "판단 유보",
+    "notes": 4,
+    "pairs": 4,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 88
+  },
+  {
+    "at": "2026-12-18T06:09:19.591+00:00",
+    "detail": "두 문헌은 모두 주의 메커니즘을 통해 순차 연산을 줄이고 번역 성능을 높이려는 점은 보이지만, 왼쪽 문헌은 ‘병렬로 인코딩 브랜치를 돌려 순차 연산을 더 줄인다’는 일반 제안만 하고, 오른쪽 문헌은 ‘가중치가 있는 트랜스포머’의 자기주의 분기 결합과 15~40% 빠른 수렴을 제안합니다. 전자가 후자의 구체적 후속 일반화라고 단정할 직접 연결은 없으므로 extends로 보기 어렵고, 동일 질문에 대한 방법적 일반화라는 해석도 근거가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 4,
+    "pairs": 5,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 89
+  },
+  {
+    "at": "2026-12-18T06:09:19.609+00:00",
+    "detail": "두 문헌은 모두 WMT 번역 실험을 다루지만, 왼쪽은 제안된 가중치/분기형 모델이 기존 최첨단 및 Transformer보다 성능이 좋고 정규화 성향이 더 낫다는 보고이며, 오른쪽은 Transformer가 순환·합성곱을 배제한 attention-only 구조로 더 병렬화 가능하고 학습 시간이 줄었다는 자기 설명입니다. 따라서 한쪽이 다른 쪽의 동일한 주장에 독립 증거를 제공한다고 보기보다, 서로 다른 모델의 별도 결과를 제시하는 수준입니다.",
+    "label": "판단 유보",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "compare",
+    "seq": 90
+  },
+  {
+    "at": "2026-12-18T06:09:19.609+00:00",
+    "detail": "추가 검토 대상 3쌍",
+    "label": "인용 문맥 재검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 91
+  },
+  {
+    "at": "2026-12-18T06:09:23.025+00:00",
+    "detail": "양쪽 모두 순환과 합성곱을 제거한 Transformer의 병렬화 이점과 더 짧은 학습 관련 근거를 제시한다.",
+    "label": "인용 문맥 재검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 92
+  },
+  {
+    "at": "2026-12-18T06:09:23.072+00:00",
+    "detail": "두 passage 모두 Transformer가 recurrence와 convolution을 제거하고 self-attention 중심으로 번역 성능을 내며, 후속 연구가 병렬/분기형 attention으로 BLEU와 학습 효율을 개선한다고 직접 말한다.",
+    "label": "인용 문맥 재검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 93
+  },
+  {
+    "at": "2026-12-18T06:09:23.088+00:00",
+    "detail": "두 발췌는 각각 self-attention 기반 Transformer의 병렬화·수렴 한계와 subword를 통한 open-vocabulary 번역을 다뤄, 같은 시험 가능한 명제를 직접 비교할 근거가 부족합니다.",
+    "label": "인용 문맥 재검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 94
+  },
+  {
+    "at": "2026-12-18T06:09:23.090+00:00",
+    "detail": "추가 검토 대상 0쌍",
+    "label": "발화 주체 독립 판독",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 95
+  },
+  {
+    "at": "2026-12-18T06:09:23.095+00:00",
+    "detail": "추가 검토 대상 2쌍",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 96
+  },
+  {
+    "at": "2026-12-18T06:09:26.848+00:00",
+    "detail": "SOURCE는 가중치가 큰 다중 분기 합성보다 희소 게이팅이 더 나쁠 수 있다는 점을 실험했다는 내용이라, TARGET 1의 ‘게이팅 구조가 제안된 결합 방식보다 성능이 크게 떨어졌다’는 약한 주장과 대응합니다. 다만 SOURCE는 자체 실험의 음성 결과를 보고할 뿐, TARGET의 주장에 반박하거나 독립적으로 지지하는 새 증거를 제시하지는 않습니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 97
+  },
+  {
+    "at": "2026-12-18T06:09:27.124+00:00",
+    "detail": "TARGET 0의 핵심은 트랜스포머가 재귀/합성곱이 아닌 어텐션만으로 구성되고, 병렬화가 쉽고 학습 시간이 짧다는 성능 주장이다. SOURCE는 자기 모델의 ‘효율적 훈련’과 ‘표현력 활용’ 개선을 말할 뿐, 이 동일한 트랜스포머의 전면 어텐션 단순화 주장에 대한 반대나 수정이 아니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 98
+  },
+  {
+    "at": "2026-12-18T06:09:27.124+00:00",
+    "detail": "추가 검토 대상 1쌍",
+    "label": "독립 근거 대조",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 99
+  },
+  {
+    "at": "2026-12-18T06:09:31.310+00:00",
+    "detail": "SOURCE는 가중치가 큰 다중 분기 합성보다 희소 게이팅이 더 나쁠 수 있다는 점을 실험했다는 내용이라, TARGET 1의 ‘게이팅 구조가 제안된 결합 방식보다 성능이 크게 떨어졌다’는 약한 주장과 대응합니다. 다만 SOURCE는 자체 실험의 음성 결과를 보고할 뿐, TARGET의 주장에 반박하거나 독립적으로 지지하는 새 증거를 제시하지는 않습니다.",
+    "label": "독립 근거 대조",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "recheck",
+    "seq": 100
+  },
+  {
+    "at": "2026-12-18T06:09:31.311+00:00",
+    "detail": "문헌고찰에서 재인용한 결과를 독립 근거로 세지 않았는지 확인합니다.",
+    "label": "최종 근거 검토",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "verify",
+    "seq": 101
+  },
+  {
+    "at": "2026-12-18T06:09:31.311+00:00",
+    "detail": "독해 4편 · 검토 동의 3건 · 판단 유보 3건 · 미완료 비교 0건",
+    "label": "위키 작성 및 검증",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "publish",
+    "seq": 102
+  },
+  {
+    "at": "2026-12-18T06:09:31.550+00:00",
+    "detail": "보관한 본문과 근거 위치, 위키 파일을 검사합니다.",
+    "label": "원문 대조",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "verify",
+    "seq": 103
+  },
+  {
+    "at": "2026-12-18T06:09:32.633+00:00",
+    "detail": "독해 4편 · 검토 동의 3건 · 판단 유보 3건 · 미완료 비교 0건",
+    "label": "위키 검증 완료",
+    "notes": 4,
+    "pairs": 6,
+    "papers": 19,
+    "phase": "publish",
+    "seq": 104
+  }
+]

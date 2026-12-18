@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-18T06:14:34.436+00:00",
+  "challenge": "표준 Transformer의 깊이 확장 성능일 뿐, 질문의 핵심인 순환 없는 병렬화 근거와는 다른 주장이다.",
+  "limits": [
+    "학습 병렬성 자체를 실험하지 않음",
+    "순차 모듈 병렬화나 추론 지연 감소를 다루지 않음"
+  ],
+  "linked_work": "W3066373881",
+  "pdf_sha256": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+  "reason": "순환 없이 Transformer가 번역 성능을 낸다는 후속 근거다. 다만 병렬성보다 깊이와 최적화 조건에 초점이 있다.",
+  "receipts": [
+    "7f19d042e85bc49591dddc9d1cc783a2a20aa6601f0171eab583529f1a3c953a",
+    "28111e69d0de71b6d45292403c9c8a2eeb310f88ef3ac287710bad0d51bf97cc"
+  ],
+  "sources": [
+    {
+      "claim": "표준 Transformer를 훨씬 깊게 쌓아도 학습 가능하며, 깊은 모델이 6층 기준선보다 낫다고 말한다.",
+      "id": "W3066373881",
+      "label": "첨부 PDF 1쪽",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "url": "https://arxiv.org/pdf/2008.07772#page=1"
+    },
+    {
+      "claim": "초록에서 저자는 encoder-decoder attention 기반 Transformer의 순차 모듈을 병렬화해 학습 시간을 줄이고 BLEU를 크게 높이며, English-German과 English-French 번역에서 새 state of the art를 얻었다고 요약한다.",
+      "id": "W2898627924",
+      "label": "1쪽",
+      "title": "Parallel Attention Mechanisms in Neural Machine Translation",
+      "url": "https://arxiv.org/pdf/1810.12427#page=1"
+    }
+  ],
+  "study_sha256": "c1a94195affe010b2f9b5a89b190766f23909d7c5b6bfe09986426b7c0c50eb6",
+  "title": "Very Deep Transformers for Neural Machine Translation",
+  "topic": "트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다는 근거는 무엇이며, 후속 연구에서 어떤 조건과 한계가 드러났는가?",
+  "uses": [
+    "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+    "WMT14 EN-DE/EN-FR 성능 향상 예시로 활용"
+  ],
+  "verdict": "partial",
+  "events": [
+    {
+      "at": "2026-12-18T06:14:27.898+00:00",
+      "detail": "PDF 식별자를 공개 색인과 대조합니다.",
+      "label": "새 논문 확인",
+      "notes": 4,
+      "pairs": 6,
+      "papers": 19,
+      "phase": "fit",
+      "seq": 2
+    },
+    {
+      "at": "2026-12-18T06:14:30.069+00:00",
+      "detail": "7쪽 전체를 1개 구간으로 나누어 연구 질문과 대조합니다.",
+      "label": "첨부 원문 독해",
+      "notes": 4,
+      "pairs": 6,
+      "papers": 19,
+      "phase": "fit",
+      "seq": 3
+    },
+    {
+      "at": "2026-12-18T06:14:32.369+00:00",
+      "detail": "1번째 구간에서 근거 위치 2건을 확인했습니다.",
+      "label": "첨부 근거 확인",
+      "notes": 4,
+      "pairs": 6,
+      "papers": 19,
+      "phase": "fit",
+      "seq": 4
+    },
+    {
+      "at": "2026-12-18T06:14:32.369+00:00",
+      "detail": "다른 검토자가 첫 판단을 보지 않고 두 문헌의 적용 범위와 반례를 확인합니다.",
+      "label": "독립 검토",
+      "notes": 4,
+      "pairs": 6,
+      "papers": 19,
+      "phase": "fit",
+      "seq": 5
+    },
+    {
+      "at": "2026-12-18T06:14:34.436+00:00",
+      "detail": "7쪽 독해 · 첨부 PDF 1쪽과 기존 독해 근거를 대조했습니다.",
+      "label": "첨부 원문 대조 완료",
+      "notes": 4,
+      "pairs": 6,
+      "papers": 19,
+      "phase": "fit",
+      "seq": 6
+    },
+    {
+      "at": "2026-12-18T06:14:34.438+00:00",
+      "detail": "순환 없이 Transformer가 번역 성능을 낸다는 후속 근거다. 다만 병렬성보다 깊이와 최적화 조건에 초점이 있다.",
+      "label": "새 논문 대조 완료",
+      "notes": 4,
+      "pairs": 6,
+      "papers": 19,
+      "phase": "fit",
+      "seq": 7
+    }
+  ]
+}

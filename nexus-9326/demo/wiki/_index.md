@@ -1,0 +1,350 @@
+# Attention 가중치가 모델 예측의 설명이 될 수 있는가? Jain과 Wallace의 주장, Wiegreffe와 Pinter가 그 전제에 제기한 직접 반박, 후속 연구가 조건을 바꿔 검증한 근거를 추적해 줘. 각 주장의 범위와 한계를 구별해 줘.
+
+- [[relation-1]] — 문헌 소개 · 판단 유보 · 색인 #1 → #2
+- [[relation-2]] — 반박 · 판단 유보 · 색인 #1 → #3
+- [[relation-3]] — 반박 · 판단 유보 · 색인 #1 → #4
+- [[relation-4]] — 반박 · 판단 유보 · 색인 #1 → #5
+- [[relation-5]] — 판단 유보 · 판단 유보 · 색인 #1 → #6
+- [[relation-6]] — 판단 유보 · 판단 유보 · 색인 #1 → #7
+- [[relation-7]] — 판단 유보 · 판단 유보 · 색인 #8 → #1
+- [[relation-8]] — 판단 유보 · 판단 유보 · 색인 #10 → #1
+- [[relation-9]] — 문헌 소개 · 검토 동의 · 색인 #11 → #1
+- [[relation-10]] — 반박 · 판단 유보 · 색인 #12 → #1
+- [[relation-11]] — 판단 유보 · 판단 유보 · 색인 #13 → #1
+- [[relation-12]] — 반박 · 검토 동의 · 색인 #1 → #14
+- [[relation-13]] — 문헌 소개 · 검토 동의 · 색인 #15 → #1
+- [[relation-14]] — 판단 유보 · 판단 유보 · 색인 #17 → #1
+- [[relation-15]] — 판단 유보 · 판단 유보 · 색인 #18 → #1
+- [[relation-16]] — 판단 유보 · 판단 유보 · 색인 #25 → #1
+- [[relation-17]] — 반박 · 판단 유보 · 색인 #26 → #1
+- [[relation-18]] — 반박 · 판단 유보 · 색인 #33 → #1
+- [[relation-19]] — 판단 유보 · 판단 유보 · 색인 #37 → #1
+- [[relation-20]] — 판단 유보 · 판단 유보 · 색인 #2 → #3
+- [[relation-21]] — 보완 · 검토 동의 · 색인 #5 → #2
+- [[relation-22]] — 확장 · 검토 동의 · 색인 #2 → #6
+- [[relation-23]] — 지지 · 판단 유보 · 색인 #8 → #2
+- [[relation-24]] — 보완 · 검토 동의 · 색인 #12 → #2
+- [[relation-25]] — 문헌 소개 · 판단 유보 · 색인 #14 → #2
+- [[relation-26]] — 지지 · 판단 유보 · 색인 #15 → #2
+- [[relation-27]] — 판단 유보 · 판단 유보 · 색인 #18 → #2
+- [[relation-28]] — 지지 · 판단 유보 · 색인 #26 → #2
+- [[relation-29]] — 판단 유보 · 판단 유보 · 색인 #29 → #2
+- [[relation-30]] — 판단 유보 · 판단 유보 · 색인 #2 → #30
+- [[relation-31]] — 판단 유보 · 판단 유보 · 색인 #31 → #2
+- [[relation-32]] — 판단 유보 · 판단 유보 · 색인 #5 → #3
+- [[relation-33]] — 문헌 소개 · 검토 동의 · 색인 #6 → #3
+- [[relation-34]] — 판단 유보 · 판단 유보 · 색인 #8 → #3
+- [[relation-35]] — 판단 유보 · 판단 유보 · 색인 #18 → #3
+- [[relation-36]] — 판단 유보 · 판단 유보 · 색인 #14 → #4
+- [[relation-37]] — 판단 유보 · 판단 유보 · 색인 #25 → #4
+- [[relation-38]] — 판단 유보 · 판단 유보 · 색인 #5 → #6
+- [[relation-39]] — 판단 유보 · 판단 유보 · 색인 #12 → #5
+- [[relation-40]] — 지지 · 판단 유보 · 색인 #18 → #5
+- [[relation-41]] — 지지 · 판단 유보 · 색인 #8 → #6
+- [[relation-42]] — 지지 · 판단 유보 · 색인 #12 → #6
+- [[relation-43]] — 판단 유보 · 판단 유보 · 색인 #14 → #6
+- [[relation-44]] — 문헌 소개 · 판단 유보 · 색인 #15 → #6
+- [[relation-45]] — 문헌 소개 · 판단 유보 · 색인 #18 → #6
+- [[relation-46]] — 판단 유보 · 판단 유보 · 색인 #20 → #6
+- [[relation-47]] — 판단 유보 · 판단 유보 · 색인 #23 → #6
+- [[relation-48]] — 판단 유보 · 판단 유보 · 색인 #25 → #6
+- [[relation-49]] — 판단 유보 · 판단 유보 · 색인 #29 → #6
+- [[relation-50]] — 판단 유보 · 판단 유보 · 색인 #31 → #6
+- [[relation-51]] — 판단 유보 · 판단 유보 · 색인 #14 → #7
+- [[relation-52]] — 문헌 소개 · 검토 동의 · 색인 #10 → #14
+- [[relation-53]] — 판단 유보 · 판단 유보 · 색인 #10 → #21
+- [[relation-54]] — 판단 유보 · 판단 유보 · 색인 #23 → #10
+- [[relation-55]] — 판단 유보 · 판단 유보 · 색인 #11 → #14
+- [[relation-56]] — 문헌 소개 · 판단 유보 · 색인 #23 → #11
+- [[relation-57]] — 보완 · 검토 동의 · 색인 #12 → #14
+- [[relation-58]] — 판단 유보 · 판단 유보 · 색인 #15 → #12
+- [[relation-59]] — 판단 유보 · 판단 유보 · 색인 #15 → #14
+- [[relation-60]] — 판단 유보 · 판단 유보 · 색인 #18 → #14
+- [[relation-61]] — 문헌 소개 · 검토 동의 · 색인 #14 → #19
+- [[relation-62]] — 문헌 소개 · 검토 동의 · 색인 #14 → #20
+- [[relation-63]] — 판단 유보 · 판단 유보 · 색인 #14 → #21
+- [[relation-64]] — 문헌 소개 · 판단 유보 · 색인 #22 → #14
+- [[relation-65]] — 판단 유보 · 판단 유보 · 색인 #23 → #14
+- [[relation-66]] — 반박 · 판단 유보 · 색인 #24 → #14
+- [[relation-67]] — 반박 · 판단 유보 · 색인 #25 → #14
+- [[relation-68]] — 조건 한정 · 검토 동의 · 색인 #26 → #14
+- [[relation-69]] — 판단 유보 · 판단 유보 · 색인 #27 → #14
+- [[relation-70]] — 지지 · 검토 동의 · 색인 #28 → #14
+- [[relation-71]] — 판단 유보 · 판단 유보 · 색인 #14 → #31
+- [[relation-72]] — 판단 유보 · 판단 유보 · 색인 #33 → #14
+- [[relation-73]] — 문헌 소개 · 검토 동의 · 색인 #34 → #14
+- [[relation-74]] — 문헌 소개 · 검토 동의 · 색인 #37 → #14
+- [[relation-75]] — 문헌 소개 · 검토 동의 · 색인 #15 → #25
+- [[relation-76]] — 반박 · 판단 유보 · 색인 #26 → #15
+- [[relation-77]] — 문헌 소개 · 판단 유보 · 색인 #27 → #15
+- [[relation-78]] — 문헌 소개 · 검토 동의 · 색인 #15 → #28
+- [[relation-79]] — 문헌 소개 · 판단 유보 · 색인 #15 → #29
+- [[relation-80]] — 문헌 소개 · 검토 동의 · 색인 #15 → #30
+- [[relation-81]] — 판단 유보 · 판단 유보 · 색인 #15 → #31
+- [[relation-82]] — 문헌 소개 · 판단 유보 · 색인 #15 → #32
+- [[relation-83]] — 판단 유보 · 판단 유보 · 색인 #33 → #15
+- [[relation-84]] — 문헌 소개 · 검토 동의 · 색인 #34 → #15
+- [[relation-85]] — 문헌 소개 · 판단 유보 · 색인 #35 → #15
+- [[relation-86]] — 판단 유보 · 판단 유보 · 색인 #36 → #15
+- [[relation-87]] — 문헌 소개 · 판단 유보 · 색인 #37 → #15
+- [[relation-88]] — 문헌 소개 · 판단 유보 · 색인 #38 → #15
+- [[relation-89]] — 문헌 소개 · 검토 동의 · 색인 #39 → #15
+- [[relation-90]] — 문헌 소개 · 판단 유보 · 색인 #15 → #49
+- [[relation-91]] — 조건 한정 · 검토 동의 · 색인 #15 → #54
+- [[relation-92]] — 보완 · 검토 동의 · 색인 #19 → #20
+- [[relation-93]] — 보완 · 검토 동의 · 색인 #21 → #19
+- [[relation-94]] — 문헌 소개 · 판단 유보 · 색인 #25 → #19
+- [[relation-95]] — 판단 유보 · 판단 유보 · 색인 #25 → #20
+- [[relation-96]] — 판단 유보 · 판단 유보 · 색인 #25 → #21
+- [[relation-97]] — 문헌 소개 · 검토 동의 · 색인 #26 → #21
+- [[relation-98]] — 관점 차이 · 검토 동의 · 색인 #26 → #25
+- [[relation-99]] — 판단 유보 · 판단 유보 · 색인 #25 → #31
+- [[relation-100]] — 문헌 소개 · 검토 동의 · 색인 #28 → #41
+- [[relation-101]] — 판단 유보 · 판단 유보 · 색인 #28 → #43
+- [[relation-102]] — 판단 유보 · 판단 유보 · 색인 #28 → #44
+- [[relation-103]] — 문헌 소개 · 검토 동의 · 색인 #28 → #46
+- [[relation-104]] — 판단 유보 · 판단 유보 · 색인 #47 → #28
+- [[relation-105]] — 문헌 소개 · 검토 동의 · 색인 #48 → #28
+- [[relation-106]] — 문헌 소개 · 검토 동의 · 색인 #49 → #28
+- [[relation-107]] — 문헌 소개 · 판단 유보 · 색인 #50 → #28
+- [[relation-108]] — 반박 · 판단 유보 · 색인 #51 → #28
+- [[relation-109]] — 반박 · 판단 유보 · 색인 #52 → #28
+- [[relation-110]] — 판단 유보 · 판단 유보 · 색인 #53 → #28
+- [[relation-111]] — 판단 유보 · 판단 유보 · 색인 #28 → #54
+- [[relation-112]] — 판단 유보 · 판단 유보 · 색인 #34 → #32
+- [[relation-113]] — 문헌 소개 · 판단 유보 · 색인 #38 → #32
+- [[relation-114]] — 판단 유보 · 판단 유보 · 색인 #34 → #36
+- [[relation-115]] — 문헌 소개 · 판단 유보 · 색인 #48 → #54
+- [[relation-116]] — 판단 유보 · 판단 유보 · 색인 #49 → #54
+- [[relation-117]] — 문헌 소개 · 판단 유보 · 색인 #51 → #1
+- [[relation-118]] — 판단 유보 · 판단 유보 · 색인 #34 → #1
+- [[relation-119]] — 판단 유보 · 판단 유보 · 색인 #1 → #54
+- [[relation-120]] — 판단 유보 · 판단 유보 · 색인 #10 → #19
+- [[relation-121]] — 판단 유보 · 판단 유보 · 색인 #19 → #44
+- [[relation-122]] — 판단 유보 · 판단 유보 · 색인 #19 → #3
+- [[relation-123]] — 지지 · 검토 동의 · 색인 #2 → #20
+- [[relation-124]] — 판단 유보 · 판단 유보 · 색인 #20 → #29
+- [[relation-125]] — 판단 유보 · 판단 유보 · 색인 #5 → #20
+- [[relation-126]] — 판단 유보 · 판단 유보 · 색인 #53 → #21
+- [[relation-127]] — 판단 유보 · 판단 유보 · 색인 #21 → #44
+- [[relation-128]] — 판단 유보 · 판단 유보 · 색인 #21 → #3
+- [[relation-129]] — 판단 유보 · 판단 유보 · 색인 #22 → #47
+- [[relation-130]] — 판단 유보 · 판단 유보 · 색인 #22 → #50
+- [[relation-131]] — 판단 유보 · 판단 유보 · 색인 #22 → #30
+- [[relation-132]] — 판단 유보 · 판단 유보 · 색인 #13 → #23
+- [[relation-133]] — 판단 유보 · 판단 유보 · 색인 #24 → #23
+- [[relation-134]] — 판단 유보 · 판단 유보 · 색인 #23 → #48
+- [[relation-135]] — 판단 유보 · 판단 유보 · 색인 #24 → #25
+- [[relation-136]] — 판단 유보 · 판단 유보 · 색인 #24 → #3
+- [[relation-137]] — 문헌 소개 · 판단 유보 · 색인 #27 → #48
+- [[relation-138]] — 판단 유보 · 판단 유보 · 색인 #27 → #33
+- [[relation-139]] — 판단 유보 · 판단 유보 · 색인 #27 → #28
+- [[relation-140]] — 관점 차이 · 판단 유보 · 색인 #33 → #28
+- [[relation-141]] — 판단 유보 · 판단 유보 · 색인 #36 → #28
+- [[relation-142]] — 판단 유보 · 판단 유보 · 색인 #12 → #29
+- [[relation-143]] — 지지 · 검토 동의 · 색인 #5 → #29
+- [[relation-144]] — 판단 유보 · 판단 유보 · 색인 #32 → #30
+- [[relation-145]] — 판단 유보 · 판단 유보 · 색인 #24 → #30
+- [[relation-146]] — 판단 유보 · 판단 유보 · 색인 #31 → #29
+- [[relation-147]] — 판단 유보 · 판단 유보 · 색인 #17 → #31
+- [[relation-148]] — 판단 유보 · 판단 유보 · 색인 #31 → #20
+- [[relation-149]] — 판단 유보 · 판단 유보 · 색인 #39 → #32
+- [[relation-150]] — 판단 유보 · 판단 유보 · 색인 #25 → #32
+- [[relation-151]] — 판단 유보 · 판단 유보 · 색인 #34 → #51
+- [[relation-152]] — 판단 유보 · 판단 유보 · 색인 #34 → #11
+- [[relation-153]] — 판단 유보 · 판단 유보 · 색인 #34 → #8
+- [[relation-154]] — 판단 유보 · 판단 유보 · 색인 #35 → #25
+- [[relation-155]] — 판단 유보 · 판단 유보 · 색인 #35 → #24
+- [[relation-156]] — 판단 유보 · 판단 유보 · 색인 #35 → #28
+- [[relation-157]] — 판단 유보 · 판단 유보 · 색인 #36 → #47
+- [[relation-158]] — 판단 유보 · 판단 유보 · 색인 #33 → #36
+- [[relation-159]] — 판단 유보 · 판단 유보 · 색인 #38 → #51
+- [[relation-160]] — 판단 유보 · 판단 유보 · 색인 #38 → #11
+- [[relation-161]] — 문헌 소개 · 판단 유보 · 색인 #38 → #54
+- [[relation-162]] — 판단 유보 · 판단 유보 · 색인 #39 → #20
+- [[relation-163]] — 판단 유보 · 판단 유보 · 색인 #39 → #5
+- [[relation-164]] — 판단 유보 · 판단 유보 · 색인 #41 → #44
+- [[relation-165]] — 판단 유보 · 판단 유보 · 색인 #10 → #41
+- [[relation-166]] — 판단 유보 · 판단 유보 · 색인 #34 → #41
+- [[relation-167]] — 판단 유보 · 판단 유보 · 색인 #43 → #44
+- [[relation-168]] — 판단 유보 · 판단 유보 · 색인 #14 → #43
+- [[relation-169]] — 판단 유보 · 판단 유보 · 색인 #34 → #43
+- [[relation-170]] — 판단 유보 · 판단 유보 · 색인 #51 → #44
+- [[relation-171]] — 판단 유보 · 판단 유보 · 색인 #1 → #44
+- [[relation-172]] — 판단 유보 · 판단 유보 · 색인 #52 → #46
+- [[relation-173]] — 판단 유보 · 판단 유보 · 색인 #27 → #46
+- [[relation-174]] — 판단 유보 · 판단 유보 · 색인 #46 → #44
+- [[relation-175]] — 판단 유보 · 판단 유보 · 색인 #33 → #47
+- [[relation-176]] — 판단 유보 · 판단 유보 · 색인 #27 → #47
+- [[relation-177]] — 판단 유보 · 판단 유보 · 색인 #48 → #5
+- [[relation-178]] — 판단 유보 · 판단 유보 · 색인 #48 → #20
+- [[relation-179]] — 문헌 소개 · 판단 유보 · 색인 #34 → #49
+- [[relation-180]] — 문헌 소개 · 판단 유보 · 색인 #25 → #49
+- [[relation-181]] — 판단 유보 · 판단 유보 · 색인 #12 → #49
+- [[relation-182]] — 판단 유보 · 판단 유보 · 색인 #50 → #7
+- [[relation-183]] — 판단 유보 · 판단 유보 · 색인 #50 → #4
+- [[relation-184]] — 판단 유보 · 판단 유보 · 색인 #51 → #11
+- [[relation-185]] — 판단 유보 · 판단 유보 · 색인 #52 → #53
+- [[relation-186]] — 판단 유보 · 판단 유보 · 색인 #52 → #33
+- [[relation-187]] — 판단 유보 · 판단 유보 · 색인 #47 → #53
+- [[relation-188]] — 조건 한정 · 검토 동의 · 색인 #11 → #54
+- [[relation-189]] — 관점 차이 · 검토 동의 · 색인 #51 → #54
+- [[relation-190]] — 판단 유보 · 판단 유보 · 색인 #48 → #2
+- [[relation-191]] — 판단 유보 · 판단 유보 · 색인 #39 → #2
+- [[relation-192]] — 판단 유보 · 판단 유보 · 색인 #7 → #4
+- [[relation-193]] — 판단 유보 · 판단 유보 · 색인 #31 → #4
+- [[relation-194]] — 판단 유보 · 판단 유보 · 색인 #22 → #7
+- [[relation-195]] — 판단 유보 · 판단 유보 · 색인 #34 → #10
+- [[relation-196]] — 판단 유보 · 판단 유보 · 색인 #27 → #13
+- [[relation-197]] — 판단 유보 · 판단 유보 · 색인 #22 → #13
+- [[relation-198]] — 판단 유보 · 판단 유보 · 색인 #17 → #12
+- [[relation-199]] — 판단 유보 · 판단 유보 · 색인 #39 → #17
+- [[relation-200]] — 판단 유보 · 판단 유보 · 색인 #34 → #25
+- [[relation-201]] — 판단 유보 · 판단 유보 · 색인 #25 → #48
+- [[relation-202]] — 판단 유보 · 판단 유보 · 색인 #34 → #37
+- [[relation-203]] — 판단 유보 · 판단 유보 · 색인 #37 → #51
+- [[relation-204]] — 조건 한정 · 검토 동의 · 색인 #37 → #25
+- [[relation-205]] — 판단 유보 · 판단 유보 · 색인 #27 → #3
+- [[relation-206]] — 판단 유보 · 판단 유보 · 색인 #12 → #20
+- [[relation-207]] — 판단 유보 · 판단 유보 · 색인 #8 → #14
+- [[relation-208]] — 판단 유보 · 판단 유보 · 색인 #14 → #54
+- [[relation-209]] — 문헌 소개 · 판단 유보 · 색인 #51 → #14
+- [[relation-210]] — 보완 · 판단 유보 · 색인 #15 → #18
+- [[relation-211]] — 판단 유보 · 판단 유보 · 색인 #15 → #51
+- [[relation-212]] — 문헌 소개 · 판단 유보 · 색인 #8 → #15
+- [[relation-213]] — 판단 유보 · 판단 유보 · 색인 #26 → #34
+- [[relation-214]] — 판단 유보 · 판단 유보 · 색인 #26 → #20
+- [[relation-215]] — 판단 유보 · 판단 유보 · 색인 #26 → #29
+- [[relation-216]] — 판단 유보 · 판단 유보 · 색인 #39 → #6
+- [[relation-217]] — 판단 유보 · 판단 유보 · 색인 #48 → #6
+- [[relation-218]] — 판단 유보 · 판단 유보 · 색인 #17 → #6
+- [[relation-219]] — 판단 유보 · 판단 유보 · 색인 #8 → #11
+- [[relation-220]] — 판단 유보 · 판단 유보 · 색인 #18 → #54
+- [[relation-221]] — 판단 유보 · 판단 유보 · 색인 #34 → #18
+- [[argument]] — 논증과 반례
+- [[category-1]] — 연구 범주 · 모델 해석가능성
+- [[category-2]] — 연구 범주 · 설명 가능성 논쟁
+- [[category-3]] — 연구 범주 · 언어모델 내부구조
+- [[category-4]] — 연구 범주 · 검증 방법론
+- [[category-5]] — 연구 범주 · 인과·개입 분석
+- [[concept-1]] — 공통 개념 · attention 가중치
+- [[concept-2]] — 공통 개념 · 설명성
+- [[concept-3]] — 공통 개념 · 충실성
+- [[concept-4]] — 공통 개념 · 개연성
+- [[concept-5]] — 공통 개념 · 인과성
+- [[concept-6]] — 공통 개념 · 개입
+- [[concept-7]] — 공통 개념 · 반박
+- [[concept-8]] — 공통 개념 · 조건부 검증
+- [[concept-9]] — 공통 개념 · 정당화
+- [[concept-10]] — 공통 개념 · 해석가능성
+- [[concept-11]] — 공통 개념 · 신뢰성
+- [[concept-12]] — 공통 개념 · 어텐션 시각화
+- [[concept-13]] — 공통 개념 · 특징 추출
+- [[concept-14]] — 공통 개념 · 내부표상
+- [[ontology]] — 연구 범주와 개념
+- [[exploration]] — 탐색 이력과 남은 작업
+- [[escalations]] — 검토가 필요한 주장
+- [[next-question]] — 남은 연구 질문
+- [[reading-1]] — Attention is not not Explanation
+- [[reading-2]] — Show, Attend and Tell: Neural Image Caption Generation with Visual Attention
+- [[reading-3]] — Long Short-Term Memory
+- [[reading-4]] — Learning Word Vectors for Sentiment Analysis
+- [[reading-5]] — Reasoning about Entailment with Neural Attention
+- [[reading-6]] — Neural Machine Translation by Jointly Learning to Align and Translate
+- [[reading-7]] — Pharmacovigilance from social media: mining adverse drug reaction mentions using sequence labeling with word embedding cluster features
+- [[reading-8]] — A Survey on Vision Transformer
+- [[reading-9]] — AutoPrompt: Eliciting Knowledge from Language Models with Automatically Generated Prompts
+- [[reading-10]] — A Primer in BERTology: What We Know About How BERT Works
+- [[reading-11]] — Quantifying Attention Flow in Transformers
+- [[reading-12]] — Transformer Feed-Forward Layers Are Key-Value Memories
+- [[reading-13]] — Attention is not Explanation
+- [[reading-14]] — Is Attention Explanation? An Introduction to the Debate
+- [[reading-15]] — Attention is Not Only a Weight: Analyzing Transformers with Vector Norms
+- [[reading-16]] — Attention Can Reflect Syntactic Structure (If You Let It)
+- [[reading-17]] — Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks
+- [[reading-18]] — Teaching Machines to Read and Comprehend
+- [[reading-19]] — A large annotated corpus for learning natural language inference
+- [[reading-20]] — Representation Engineering: A Top-Down Approach to AI Transparency
+- [[reading-21]] — Pre-trained models for natural language processing: A survey
+- [[reading-22]] — Improving language models by retrieving from trillions of tokens
+- [[reading-23]] — Towards Transparent and Explainable Attention Models
+- [[reading-24]] — Making AI Understandable for Humans : the Plausibility of Attention-Based Explanations in Natural Language Processing
+- [[reading-25]] — Pinpointing Attention-Causal Communication in Language Models
+- [[reading-26]] — Why Attention is Not Explanation: Surgical Intervention and Causal Reasoning about Neural Models.
+- [[reading-27]] — Effective Approaches to Attention-based Neural Machine Translation
+- [[reading-28]] — The Dynamic Representation of Scenes
+- [[reading-29]] — From Softmax to Sparsemax: A Sparse Model of Attention and Multi-Label Classification
+- [[reading-30]] — "Why Should I Trust You?": Explaining the Predictions of Any Classifier
+- [[reading-31]] — Function Vectors in Large Language Models
+- [[reading-32]] — A Primer on the Inner Workings of Transformer-based Language Models
+- [[reading-33]] — Round and Round We Go! What makes Rotary Positional Encodings useful?
+- [[reading-34]] — Sudden Drops in the Loss: Syntax Acquisition, Phase Transitions, and Simplicity Bias in MLMs
+- [[reading-35]] — The state of human-centered NLP technology for fact-checking
+- [[reading-36]] — Explainable Information Retrieval: A Survey
+- [[reading-37]] — Explaining Explanations: Interpretability Methods for Discourse Analysis of Transformer Attention Maps
+- [[reading-38]] — Explanation and Scientific Understanding
+- [[reading-39]] — Problems in Current Text Simplification Research: New Data Can Help
+- [[reading-40]] — Studies in the Logic of Explanation
+- [[reading-41]] — Explanation, Invariance, and Intervention
+- [[reading-42]] — LEACE: Perfect linear concept erasure in closed form
+- [[reading-43]] — BERTology Meets Biology: Interpreting Attention in Protein Language Models
+- [[reading-44]] — The elephant in the interpretability room: Why use attention as explanation when we have saliency methods?
+- [[reading-45]] — Interpretability and fairness evaluation of deep learning models on MIMIC-IV dataset
+- [[reading-46]] — Confronting Abusive Language Online: A Survey from the Ethical and Human Rights Perspective
+- [[reading-47]] — Causally Grounded Mechanistic Interpretability for LLMs with Faithful Natural-Language Explanations
+- [[reading-48]] — Rigorously Assessing Natural Language Explanations of Neurons
+- [[reading-49]] — Attention Interpretability Across NLP Tasks
+- [[work-w2968210605]] — Attention is not not Explanation
+- [[work-w1514535095]] — Show, Attend and Tell: Neural Image Caption Generation with Visual Attention
+- [[work-w2064675550]] — Long Short-Term Memory
+- [[work-w2113459411]] — Learning Word Vectors for Sentiment Analysis
+- [[work-w2118463056]] — Reasoning about Entailment with Neural Attention
+- [[work-w2133564696]] — Neural Machine Translation by Jointly Learning to Align and Translate
+- [[work-w2171469118]] — Pharmacovigilance from social media: mining adverse drug reaction mentions using sequence labeling with word embedding cluster features
+- [[work-w3187418919]] — A Survey on Vision Transformer
+- [[work-w3146366485]] — A review on the attention mechanism of deep learning
+- [[work-w3098267758]] — AutoPrompt: Eliciting Knowledge from Language Models with Automatically Generated Prompts
+- [[work-w3006881356]] — A Primer in BERTology: What We Know About How BERT Works
+- [[work-w3022265721]] — Quantifying Attention Flow in Transformers
+- [[work-w3117576675]] — Transformer Feed-Forward Layers Are Key-Value Memories
+- [[work-w2934842096]] — Attention is not Explanation
+- [[work-w4285175926]] — Is Attention Explanation? An Introduction to the Debate
+- [[work-w3176701039]] — Interpreting Attention-Based Models for Natural Language Processing
+- [[work-w3138698537]] — Attention is Not Only a Weight: Analyzing Transformers with Vector Norms
+- [[work-w3125508822]] — Attention Can Reflect Syntactic Structure (If You Let It)
+- [[work-w1525961042]] — Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks
+- [[work-w1544827683]] — Teaching Machines to Read and Comprehend
+- [[work-w1840435438]] — A large annotated corpus for learning natural language inference
+- [[work-w4387355345]] — Representation Engineering: A Top-Down Approach to AI Transparency
+- [[work-w3011574394]] — Pre-trained models for natural language processing: A survey
+- [[work-w4226082499]] — Improving language models by retrieving from trillions of tokens
+- [[work-w3021385998]] — Towards Transparent and Explainable Attention Models
+- [[work-w7152006522]] — Making AI Understandable for Humans : the Plausibility of Attention-Based Explanations in Natural Language Processing
+- [[work-w7197046484]] — Pinpointing Attention-Causal Communication in Language Models
+- [[work-w3030406438]] — Why Attention is Not Explanation: Surgical Intervention and Causal Reasoning about Neural Models.
+- [[work-w1902237438]] — Effective Approaches to Attention-based Neural Machine Translation
+- [[work-w2122710056]] — The Dynamic Representation of Scenes
+- [[work-w2253795368]] — From Softmax to Sparsemax: A Sparse Model of Attention and Multi-Label Classification
+- [[work-w2282821441]] — "Why Should I Trust You?": Explaining the Predictions of Any Classifier
+- [[work-w4387946951]] — Function Vectors in Large Language Models
+- [[work-w4396648991]] — A Primer on the Inner Workings of Transformer-based Language Models
+- [[work-w4403344704]] — Round and Round We Go! What makes Rotary Positional Encodings useful?
+- [[work-w4386794314]] — Sudden Drops in the Loss: Syntax Acquisition, Phase Transitions, and Simplicity Bias in MLMs
+- [[work-w4312158082]] — The state of human-centered NLP technology for fact-checking
+- [[work-w4308504405]] — Explainable Information Retrieval: A Survey
+- [[work-w7160133748]] — Explaining Explanations: Interpretability Methods for Discourse Analysis of Transformer Attention Maps
+- [[work-w179992386]] — Expert Evaluation of Probabilistic Explanations.
+- [[work-w243674950]] — Explanation and Scientific Understanding
+- [[work-w1562333460]] — Moving Beyond Causes: Optimality Models and Scientific Explanation
+- [[work-w1746111881]] — Problems in Current Text Simplification Research: New Data Can Help
+- [[work-w1983870751]] — Studies in the Logic of Explanation
+- [[work-w1986919454]] — Minimal Model Explanations
+- [[work-w1988541692]] — Explanation, Invariance, and Intervention
+- [[work-w7133241667]] — LEACE: Perfect linear concept erasure in closed form
+- [[work-w3037620288]] — BERTology Meets Biology: Interpreting Attention in Protein Language Models
+- [[work-w3092292656]] — The elephant in the interpretability room: Why use attention as explanation when we have saliency methods?
+- [[work-w4225323865]] — Interpretability and fairness evaluation of deep learning models on MIMIC-IV dataset
+- [[work-w3115320986]] — Confronting Abusive Language Online: A Survey from the Ethical and Human Rights Perspective
+- [[work-w7135020037]] — Causally Grounded Mechanistic Interpretability for LLMs with Faithful Natural-Language Explanations
+- [[work-w4389518250]] — Rigorously Assessing Natural Language Explanations of Neurons
+- [[work-w2977162702]] — Attention Interpretability Across NLP Tasks

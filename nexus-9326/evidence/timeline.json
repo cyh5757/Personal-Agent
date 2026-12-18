@@ -1,0 +1,1942 @@
+[
+  {
+    "at": "2026-12-18T05:58:01.678+00:00",
+    "detail": "첫 쪽의 DOI 또는 arXiv 식별자를 확인합니다.",
+    "label": "PDF 접수",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 0,
+    "phase": "upload",
+    "seq": 1
+  },
+  {
+    "at": "2026-12-18T05:58:04.329+00:00",
+    "detail": "논문 식별자와 서지 정보를 대조합니다.",
+    "label": "기준 논문 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 0,
+    "phase": "resolve",
+    "seq": 2
+  },
+  {
+    "at": "2026-12-18T05:58:06.926+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "기준 논문 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "resolve",
+    "seq": 3
+  },
+  {
+    "at": "2026-12-18T05:58:06.926+00:00",
+    "detail": "관련 논문 18편에서 다음 탐색 대상을 선정합니다.",
+    "label": "탐색 경로 계획",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "discover",
+    "seq": 4
+  },
+  {
+    "at": "2026-12-18T05:58:08.824+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "discover",
+    "seq": 5
+  },
+  {
+    "at": "2026-12-18T05:58:09.812+00:00",
+    "detail": "다음에 추적할 인용 경로를 선택합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "discover",
+    "seq": 6
+  },
+  {
+    "at": "2026-12-18T05:58:10.787+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "discover",
+    "seq": 7
+  },
+  {
+    "at": "2026-12-18T05:58:12.920+00:00",
+    "detail": "트랜스포머의 병렬성·번역 성능을 직접 비교하며 후속 한계(깊은 NMT, 투명 attention)를 드러내는 대표 후속 연구라 인용망 확장에 가장 적합함.",
+    "label": "후속 문헌 탐색",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 19,
+    "phase": "discover",
+    "seq": 8
+  },
+  {
+    "at": "2026-12-18T05:58:14.757+00:00",
+    "detail": "W2888520903에서 15편 추가 · 누적 34편",
+    "label": "인용망 확장",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "discover",
+    "seq": 9
+  },
+  {
+    "at": "2026-12-18T05:58:14.758+00:00",
+    "detail": "연구 질문을 바탕으로 분류 기준과 공통 개념을 정합니다.",
+    "label": "연구 범주 설계",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "classify",
+    "seq": 10
+  },
+  {
+    "at": "2026-12-18T05:58:16.489+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "classify",
+    "seq": 11
+  },
+  {
+    "at": "2026-12-18T05:58:18.066+00:00",
+    "detail": "논문에 공통으로 적용할 범주와 개념을 설정합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "classify",
+    "seq": 12
+  },
+  {
+    "at": "2026-12-18T05:58:19.578+00:00",
+    "detail": "연구 계획과 진행 상태를 갱신합니다.",
+    "label": "마스터 에이전트",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "classify",
+    "seq": 13
+  },
+  {
+    "at": "2026-12-18T05:58:22.198+00:00",
+    "detail": "순환 구조와 비교할 때 트랜스포머 계열이 번역 성능과 학습 병렬성에서 우위를 보이는 조건은 무엇이며, 후속 연구는 어떤 한계와 대안 구조를 제시하는가?",
+    "label": "개념 체계 확정",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "classify",
+    "seq": 14
+  },
+  {
+    "at": "2026-12-18T05:58:22.198+00:00",
+    "detail": "각 논문의 식별자와 본문을 대조합니다.",
+    "label": "공개 판본 확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 15
+  },
+  {
+    "at": "2026-12-18T05:58:22.202+00:00",
+    "detail": "Gradient Flow in Recurrent Nets: the Difficulty of Learning Long-Term Dependencies · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 16
+  },
+  {
+    "at": "2026-12-18T05:58:22.208+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 17
+  },
+  {
+    "at": "2026-12-18T05:58:22.644+00:00",
+    "detail": "Neural Machine Translation of Rare Words with Subword Units",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 18
+  },
+  {
+    "at": "2026-12-18T05:58:22.649+00:00",
+    "detail": "End-To-End Memory Networks",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 19
+  },
+  {
+    "at": "2026-12-18T05:58:22.747+00:00",
+    "detail": "Generating Sequences With Recurrent Neural Networks",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 20
+  },
+  {
+    "at": "2026-12-18T05:58:23.022+00:00",
+    "detail": "Grammar as a Foreign Language",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 21
+  },
+  {
+    "at": "2026-12-18T05:58:23.030+00:00",
+    "detail": "Highly accurate protein structure prediction with AlphaFold",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 22
+  },
+  {
+    "at": "2026-12-18T05:58:23.159+00:00",
+    "detail": "High-Resolution Image Synthesis with Latent Diffusion Models · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 23
+  },
+  {
+    "at": "2026-12-18T05:58:23.244+00:00",
+    "detail": "Subpicotesla Diamond Magnetometry · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 24
+  },
+  {
+    "at": "2026-12-18T05:58:23.267+00:00",
+    "detail": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 25
+  },
+  {
+    "at": "2026-12-18T05:58:23.627+00:00",
+    "detail": "Graph Attention Networks · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 26
+  },
+  {
+    "at": "2026-12-18T05:58:23.683+00:00",
+    "detail": "End-to-End Object Detection with Transformers",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 27
+  },
+  {
+    "at": "2026-12-18T05:58:24.099+00:00",
+    "detail": "Parallel Attention Mechanisms in Neural Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 28
+  },
+  {
+    "at": "2026-12-18T05:58:24.517+00:00",
+    "detail": "Weighted Transformer Network for Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 29
+  },
+  {
+    "at": "2026-12-18T05:58:24.523+00:00",
+    "detail": "Transformer-Based MUM-T Situation Awareness: Agent Status Prediction · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 30
+  },
+  {
+    "at": "2026-12-18T05:58:24.938+00:00",
+    "detail": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 31
+  },
+  {
+    "at": "2026-12-18T05:58:25.947+00:00",
+    "detail": "Re-Transformer: A Self-Attention Based Model for Machine Translation · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 32
+  },
+  {
+    "at": "2026-12-18T05:58:26.557+00:00",
+    "detail": "On the difficulty of training Recurrent Neural Networks",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 33
+  },
+  {
+    "at": "2026-12-18T05:58:27.679+00:00",
+    "detail": "Learning long-term dependencies with gradient descent is difficult · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 34
+  },
+  {
+    "at": "2026-12-18T05:58:28.250+00:00",
+    "detail": "Training Deeper Neural Machine Translation Models with Transparent Attention · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 35
+  },
+  {
+    "at": "2026-12-18T05:58:28.308+00:00",
+    "detail": "Sequence to Sequence Learning with Neural Networks",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 36
+  },
+  {
+    "at": "2026-12-18T05:58:28.742+00:00",
+    "detail": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 37
+  },
+  {
+    "at": "2026-12-18T05:58:29.036+00:00",
+    "detail": "Transformers in Time Series: A Survey",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 38
+  },
+  {
+    "at": "2026-12-18T05:58:29.837+00:00",
+    "detail": "A survey of transformers",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 39
+  },
+  {
+    "at": "2026-12-18T05:58:29.961+00:00",
+    "detail": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 40
+  },
+  {
+    "at": "2026-12-18T05:58:30.095+00:00",
+    "detail": "Attention Transformer Model for Translation of Similar Languages · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 41
+  },
+  {
+    "at": "2026-12-18T05:58:31.613+00:00",
+    "detail": "Attention in Natural Language Processing · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 42
+  },
+  {
+    "at": "2026-12-18T05:58:32.049+00:00",
+    "detail": "Deep Modular Co-Attention Networks for Visual Question Answering",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 43
+  },
+  {
+    "at": "2026-12-18T05:58:32.182+00:00",
+    "detail": "Learning Deep Transformer Models for Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 44
+  },
+  {
+    "at": "2026-12-18T05:58:32.806+00:00",
+    "detail": "Very Deep Transformers for Neural Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 45
+  },
+  {
+    "at": "2026-12-18T05:58:33.258+00:00",
+    "detail": "Neural Machine Translation with Deep Attention · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 46
+  },
+  {
+    "at": "2026-12-18T05:58:33.913+00:00",
+    "detail": "Shallow-to-Deep Training for Neural Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 47
+  },
+  {
+    "at": "2026-12-18T05:58:34.117+00:00",
+    "detail": "Deep Transformer modeling via grouping skip connection for neural machine translation · 지원하는 출처에서 판본·본문 일치를 확인하지 못했습니다.",
+    "label": "원문 미확보",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 48
+  },
+  {
+    "at": "2026-12-18T05:58:35.407+00:00",
+    "detail": "Depth Growing for Neural Machine Translation",
+    "label": "판본 확인",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "harvest",
+    "seq": 49
+  },
+  {
+    "at": "2026-12-18T05:58:35.407+00:00",
+    "detail": "판본 22편 확보 · 독해 대상 22편",
+    "label": "범주별 원문 독해",
+    "notes": 0,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 50
+  },
+  {
+    "at": "2026-12-18T05:58:38.435+00:00",
+    "detail": "End-To-End Memory Networks",
+    "label": "독해 노트 추가",
+    "notes": 1,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 51
+  },
+  {
+    "at": "2026-12-18T05:58:38.524+00:00",
+    "detail": "Attention Is All You Need",
+    "label": "독해 노트 추가",
+    "notes": 2,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 52
+  },
+  {
+    "at": "2026-12-18T05:58:38.767+00:00",
+    "detail": "Generating Sequences With Recurrent Neural Networks",
+    "label": "독해 노트 추가",
+    "notes": 3,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 53
+  },
+  {
+    "at": "2026-12-18T05:58:39.057+00:00",
+    "detail": "Neural Machine Translation of Rare Words with Subword Units",
+    "label": "독해 노트 추가",
+    "notes": 4,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 54
+  },
+  {
+    "at": "2026-12-18T05:58:41.437+00:00",
+    "detail": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "label": "독해 노트 추가",
+    "notes": 5,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 55
+  },
+  {
+    "at": "2026-12-18T05:58:41.499+00:00",
+    "detail": "Grammar as a Foreign Language",
+    "label": "독해 노트 추가",
+    "notes": 6,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 56
+  },
+  {
+    "at": "2026-12-18T05:58:41.769+00:00",
+    "detail": "Highly accurate protein structure prediction with AlphaFold",
+    "label": "독해 노트 추가",
+    "notes": 7,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 57
+  },
+  {
+    "at": "2026-12-18T05:58:42.019+00:00",
+    "detail": "End-to-End Object Detection with Transformers",
+    "label": "독해 노트 추가",
+    "notes": 8,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 58
+  },
+  {
+    "at": "2026-12-18T05:58:44.817+00:00",
+    "detail": "Parallel Attention Mechanisms in Neural Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 9,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 59
+  },
+  {
+    "at": "2026-12-18T05:58:44.858+00:00",
+    "detail": "Weighted Transformer Network for Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 10,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 60
+  },
+  {
+    "at": "2026-12-18T05:58:45.103+00:00",
+    "detail": "On the difficulty of training Recurrent Neural Networks",
+    "label": "독해 노트 추가",
+    "notes": 11,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 61
+  },
+  {
+    "at": "2026-12-18T05:58:47.740+00:00",
+    "detail": "Transformers in Time Series: A Survey",
+    "label": "독해 노트 추가",
+    "notes": 12,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 62
+  },
+  {
+    "at": "2026-12-18T05:58:47.964+00:00",
+    "detail": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "label": "독해 노트 추가",
+    "notes": 13,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 63
+  },
+  {
+    "at": "2026-12-18T05:58:48.004+00:00",
+    "detail": "Sequence to Sequence Learning with Neural Networks",
+    "label": "독해 노트 추가",
+    "notes": 14,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 64
+  },
+  {
+    "at": "2026-12-18T05:58:53.238+00:00",
+    "detail": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "label": "독해 노트 추가",
+    "notes": 15,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 65
+  },
+  {
+    "at": "2026-12-18T05:58:53.539+00:00",
+    "detail": "A survey of transformers",
+    "label": "독해 노트 추가",
+    "notes": 16,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 66
+  },
+  {
+    "at": "2026-12-18T05:58:56.523+00:00",
+    "detail": "Learning Deep Transformer Models for Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 17,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 67
+  },
+  {
+    "at": "2026-12-18T05:58:56.764+00:00",
+    "detail": "Shallow-to-Deep Training for Neural Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 18,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 68
+  },
+  {
+    "at": "2026-12-18T05:58:56.774+00:00",
+    "detail": "Deep Modular Co-Attention Networks for Visual Question Answering",
+    "label": "독해 노트 추가",
+    "notes": 19,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 69
+  },
+  {
+    "at": "2026-12-18T05:58:58.913+00:00",
+    "detail": "Very Deep Transformers for Neural Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 20,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 70
+  },
+  {
+    "at": "2026-12-18T05:58:59.471+00:00",
+    "detail": "Depth Growing for Neural Machine Translation",
+    "label": "독해 노트 추가",
+    "notes": 21,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 71
+  },
+  {
+    "at": "2026-12-18T05:59:00.546+00:00",
+    "detail": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+    "label": "독해 노트 추가",
+    "notes": 22,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "read",
+    "seq": 72
+  },
+  {
+    "at": "2026-12-18T05:59:00.548+00:00",
+    "detail": "전체 231쌍 중 72쌍을 독립 검토합니다.",
+    "label": "논증 비교 대상 선정",
+    "notes": 22,
+    "pairs": 0,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 73
+  },
+  {
+    "at": "2026-12-18T05:59:04.220+00:00",
+    "detail": "두 문헌은 동일한 질문에 대한 직접 대응 관계로 정렬되지 않습니다. 첫 문헌은 순환·합성곱을 제거한 자기주의 기반 트랜스포머가 두 번역 과제에서 품질과 병렬성을 개선했다고 보고하지만, 둘째 문헌은 희귀/미지 단어를 하위 단어로 분해해 개방 어휘 번역을 가능하게 하는 세그멘테이션과 그 성능 향상을 다룹니다. 따라서 후속 연구로서 ‘트랜스포머의 조건과 한계’를 드러냈다고 연결할 근거가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 1,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 74
+  },
+  {
+    "at": "2026-12-18T05:59:04.315+00:00",
+    "detail": "제시된 연결은 ‘supports’로 보기 어렵습니다. 목표 문헌은 순환·합성곱을 배제한 attention 기반 Transformer와 기계번역 성능/병렬성 향상을 직접 주장하지만, 출처 문헌은 비전용 Swin Transformer의 shifted windows가 self-attention을 창 내부로 제한해 효율을 높인다는 내용일 뿐, 번역이나 ‘순환 구조 없이 attention만으로 구성된 Transformer’에 대한 독립적 근거를 제공하지 않습니다. 따라서 두 문헌은 같은 정밀 주장에 대한 독립 증거로 정렬되지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 2,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 75
+  },
+  {
+    "at": "2026-12-18T05:59:04.547+00:00",
+    "detail": "두 문단은 모두 어텐션을 쓰는 시퀀스 모델을 다루지만, 첫 문단은 순환·합성곱을 제거한 트랜스포머가 두 번역 과제에서 더 높은 품질, 더 높은 병렬화, 더 짧은 학습 시간을 보였다는 실험 결과를 말하고 있고, 둘째 문단은 외부 메모리를 반복적으로 조회하는 메모리 नेटवर्क을 end-to-end로 학습해 감독이 덜 필요하고 여러 과제에 적용 가능하다는 점을 주장합니다. 서로 같은 정확한 주장에 대한 직접적인 독립 증거나, 한계 조건을 명시적으로 연결하는 내용은 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 3,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 76
+  },
+  {
+    "at": "2026-12-18T05:59:04.809+00:00",
+    "detail": "두 발췌문은 각각 트랜스포머의 비순환·병렬성 장점과 순환 신경망의 장기 구조 시퀀스 생성 능력을 설명하지만, 동일한 정밀 주장에 대한 직접적 지지 관계로 정렬되지 않습니다. 첫 문헌은 자기주의의 계산 복잡도와 순차 연산 수가 낮다는 근거를 제시하고, 둘째 문헌은 RNN이 복잡한 장기 구조 시퀀스를 다음 단계 예측으로 생성할 수 있음을 보고합니다. 따라서 제안된 관계는 ‘같은 질문의 상보적 배경’ 수준을 넘지 않으며, 후속 연구 조건·한계에 대한 직접 대응도 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 4,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 77
+  },
+  {
+    "at": "2026-12-18T05:59:04.843+00:00",
+    "detail": "첫 번째 문장은 MSA 깊이가 약 30개 미만일 때 정확도가 크게 떨어지고, 100개 이상에서는 개선 폭이 작아지며, 이는 초기 단계에서 구조를 찾는 데 MSA 정보가 주로 필요하다는 해석을 제시한다. 두 번째 문장은 순환·합성곱을 제거하고 주의만으로 번역 모델을 구성했으며, 번역 품질 향상과 더 높은 병렬성, 더 짧은 학습 시간을 보고한다. 두 인용은 같은 ‘번역’ 명제를 직접 뒷받침하지는 않지만, 각각 모델 성능이 특정 입력 정보나 구조적 설계에 의해 어떻게 좌우되는지를 설명하는 보완적 근거로 묶을 수 있다.",
+    "label": "독립 검토 동의",
+    "notes": 22,
+    "pairs": 5,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 78
+  },
+  {
+    "at": "2026-12-18T05:59:05.250+00:00",
+    "detail": "제안된 관계는 ‘complements’로 보기 어렵습니다. 소스는 어텐션만으로 순환·합성곱을 제거한 번역 모델이 더 나은 품질, 더 큰 병렬화 가능성, 더 짧은 학습 시간을 보였다고 말합니다. 타깃은 어텐션 포함 시퀀스-투-시퀀스 파서가 대규모 합성 코퍼스에서 SOTA를 달성하고 소규모 인간 주석 데이터에서도 표준 파서를 따라가며 빠르다고 보고합니다. 두 문헌 모두 어텐션의 장점을 말하지만, 하나는 기계번역의 아키텍처와 학습 효율, 다른 하나는 구문 분석의 데이터 효율성과 처리 속도에 관한 것으로, 같은 질문에 대한 상보적 근거라는 연결고리가 본문에서 직접 제시되지 않습니다. 따라서 정밀한 보완 관계로 단정하기보다 단순한 유사성에 가깝습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 6,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 79
+  },
+  {
+    "at": "2026-12-18T05:59:08.314+00:00",
+    "detail": "제시된 두 인용은 직접적인 보완 관계로 묶기 어렵습니다. TARGET는 순환·합성곱을 배제한 Transformer가 두 번역 과제에서 더 높은 품질, 더 큰 병렬성, 더 짧은 학습 시간을 보였다고 말하지만, SOURCE는 DETR의 객체 탐지 설정과 Transformer encoder-decoder, set prediction을 설명할 뿐 번역 성능이나 학습 병렬성에 대한 근거를 제공하지 않습니다. 따라서 동일 질문에 대한 상보적 증거라고 보기에는 주제와 주장 범위가 맞지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 7,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 80
+  },
+  {
+    "at": "2026-12-18T05:59:08.415+00:00",
+    "detail": "좌측 인용은 표준 트랜스포머를 채택했고, Llama 1과의 주요 차이가 문맥 길이 확대와 GQA이며 각 차이를 절제실험으로 검증했다는 내용이다. 우측 인용은 어텐션만으로 순환·합성곱을 배제한 새 아키텍처가 번역 품질, 병렬화, 학습 시간에서 개선되었다고 주장한다. 다만 좌측은 후속 모델의 설계·절제실험 설명일 뿐, 우측의 번역 성능 향상에 대한 독립적 근거를 제공하지 않으므로 supports로 연결할 수 없다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 8,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 81
+  },
+  {
+    "at": "2026-12-18T05:59:08.557+00:00",
+    "detail": "두 문서는 모두 순차 모델 성능을 다루지만, 제시된 연결은 같은 정확한 주장에 대한 독립적 증거나 보완 관계로 정렬되지 않습니다. 소스는 메모리 홉 증가, 감독 유무, 1k QA 실패, 언어모델에서 RNN/LSTM과의 비교를 말할 뿐이고, 타깃은 LSTM이 긴 범위 구조를 생성할 수 있으며 예측 네트워크가 언어 모델과 경쟁적이라고 말합니다. 서로 다른 모델과 서로 다른 과제를 다루어, 상호 보강되는 동일 질문으로 좁혀지지 않으므로 unresolved가 타당합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 9,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 82
+  },
+  {
+    "at": "2026-12-18T05:59:08.772+00:00",
+    "detail": "근거 관계는 ‘qualifies’가 아니라 사실상 후속 연구의 수정·확장에 가깝지만, 제시된 본문만으로는 원 논문의 일반적 주장에 조건을 붙이는 형태로 직접 연결하기 어렵습니다. 원 논문은 순환/합성곱을 배제한 어텐션 기반 구조가 두 번역 과제에서 더 우수하고 더 병렬화 가능하며 학습 시간이 크게 줄었다고 말합니다. 후속 연구는 Transformer를 ‘수정’하여 순차 어텐션 모듈을 병렬로 바꾸면 학습 시간이 줄고 BLEU가 향상된다고 보고할 뿐, 원 논문의 성능·병렬성 주장을 어떤 조건 하에서만 성립한다고 제한하거나 반박하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 10,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 83
+  },
+  {
+    "at": "2026-12-18T05:59:08.782+00:00",
+    "detail": "왼쪽 문서는 Weighted Transformer가 기존 Transformer의 attention 층(멀티헤드 attention과 FFN)을 분기형 attention으로 수정해 더 효율적으로 학습되고 표현력을 더 잘 활용한다고 설명할 뿐, 번역 성능 향상이나 ‘순환 구조 없이 attention만으로 구성’된다는 주장을 직접 제시하지 않습니다. 오른쪽 문서는 모델에 recurrence와 convolution이 없고 self-attention의 순차 연산 수가 적어 병렬화에 유리하다고 말하지만, ‘학습 시간이 크게 줄어든다’는 직접 진술은 없습니다. 따라서 두 문헌을 동일한 핵심 주장에 대한 상보적 근거로 묶기에는 연결고리가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 11,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 84
+  },
+  {
+    "at": "2026-12-18T05:59:09.201+00:00",
+    "detail": "왼쪽 발췌는 주로 attention-enhanced seq2seq 문법 파싱 모델의 정확도, 데이터 효율성, 처리 속도를 말하며, 순환 구조 제거된 트랜스포머의 번역 성능이나 학습 병렬성에 대한 근거를 직접 제시하지 않습니다. 오른쪽 발췌는 LSTM이 기억을 통해 장거리 구조를 가진 복잡한 시퀀스를 생성할 수 있고 다음 단계 예측으로 학습된다는 점을 설명하지만, 이 역시 왼쪽 주장과 같은 질문에 대한 정밀한 대응으로 정렬되지 않습니다. 따라서 두 진술 사이에 명시적 지지나 보완 관계를 확인할 수 없어 unresolved가 타당합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 12,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 85
+  },
+  {
+    "at": "2026-12-18T05:59:11.915+00:00",
+    "detail": "두 인용문은 직접 대응되지 않습니다. 소스는 가중 트랜스포머에서 여러 분기 결합 방식과 희소 게이팅의 성능 저하를 보고하며, 타깃은 서브워드 분할로 개방 어휘 번역을 가능하게 했다고 결론짓습니다. 서로 다른 방법·문제 설정에 대한 기술일 뿐, 한쪽이 다른 쪽의 주장에 독립적 근거를 제공하거나 반례를 제시한다고 볼 만한 직접적 연결이 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 13,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 86
+  },
+  {
+    "at": "2026-12-18T05:59:12.226+00:00",
+    "detail": "두 인용은 서로 다른 논문을 가리키며, 하나는 서브워드 기반 개방 어휘 기계번역과 BPE/문자 bigram의 성능 향상을, 다른 하나는 RNN 학습의 소실·폭주 기울기 문제와 기울기 노름 클리핑/소실 기울기 완화 제안을 말한다. 따라서 동일한 정확한 주장으로 정렬되지 않으며, 제시된 연결은 원문 근거상 성립하지 않는다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 14,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 87
+  },
+  {
+    "at": "2026-12-18T05:59:12.482+00:00",
+    "detail": "두 문헌은 같은 ‘번역/언어모델링’ 범주 안에서 서로 다른 보완적 메커니즘을 제시한다. 전자는 더 긴 컨텍스트 창이 더 긴 문서·대화 맥락을 처리하는 데 유리하고, 장문 벤치마크에서 개선과 일반 과제에서의 성능 유지가 있음을 보고한다. 후자는 희귀·미지 단어를 서브워드로 표현해 NMT가 개방 어휘 번역을 수행할 수 있으며, BPE가 기준선보다 성능을 높인다고 결론짓는다. 따라서 동일 주장이라기보다, 하나는 긴 입력 문맥의 이점, 다른 하나는 희귀어 처리 방식의 이점을 보여 주어 상호 보완 관계로 볼 수 있다.",
+    "label": "독립 검토 동의",
+    "notes": 22,
+    "pairs": 15,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 88
+  },
+  {
+    "at": "2026-12-18T05:59:12.640+00:00",
+    "detail": "제시된 두 인용문은 모두 기계번역에서 신경망이 성능을 낼 수 있음을 보여 주지만, 하나는 부분단어/BPE를 통한 공개 어휘 번역이고 다른 하나는 고정 차원 벡터에 인코딩한 뒤 LSTM으로 목표 시퀀스를 복원하는 seq2seq입니다. 따라서 공통의 상위 주제는 있으나, 제안된 ‘supports’처럼 정확히 같은 주장에 대한 독립 증거로 맞물린다고 보기는 어렵고, 특히 트랜스포머의 ‘순환 구조 없이 병렬성을 확보’라는 쟁점은 두 문헌 어디에도 직접 제시되지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 16,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 89
+  },
+  {
+    "at": "2026-12-18T05:59:12.648+00:00",
+    "detail": "제시된 두 단락은 모두 번역용 Transformer 변형을 다루지만, 한쪽은 병렬 스택/분기 수를 조정한 모델이 더 낮은 손실·더 높은 BLEU를 보였고 순차 연산 제거 목표를 이어갔다고 보고할 뿐이며, 다른 쪽은 가중 Transformer가 제안한 결합 방식보다 게이팅 기반 대안이 더 나빴다고만 말합니다. 따라서 ‘병렬 주의 메커니즘이 BLEU와 수렴 속도를 개선한다’는 동일한 구체적 주장에 대한 독립적 지지로 직접 대응하지는 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 17,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 90
+  },
+  {
+    "at": "2026-12-18T05:59:12.877+00:00",
+    "detail": "두 문헌은 모두 기계번역을 다루지만, 제시된 문구만으로는 동일한 정확한 주장에 대한 직접적 관계가 확인되지 않습니다. 첫 번째는 깊은 Transformer가 layer normalization과 이전 층 결합 전달 방식으로 Transformer-Big보다 우수할 수 있다는 자기 주장이고, 두 번째는 희귀·미지 단어를 서브워드로 인코딩해 개방 어휘 번역을 가능하게 하는 방법론 소개입니다. 따라서 한쪽이 다른 쪽을 지지·반박·보완한다고 볼 근거가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 18,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 91
+  },
+  {
+    "at": "2026-12-18T05:59:12.981+00:00",
+    "detail": "두 문헌은 각각 희귀·미지 단어의 개방 어휘 번역을 위한 서브워드/BPE 방법과, 고정 길이 벡터 압축이 긴 문장에서 초래하는 인코더-디코더 한계를 완화하기 위한 정렬-번역 공동학습을 다룹니다. 하지만 본문상 두 주장 사이에 동일한 정확한 명제에 대한 독립적 지지나, 한 연구가 다른 연구의 조건·한계를 직접 보완하는 연결은 제시되지 않습니다. 따라서 질문의 ‘트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다’는 근거와 후속 한계를 이 두 인용만으로는 정당화할 수 없으며, 제안된 대응은 unresolved가 맞습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 19,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 92
+  },
+  {
+    "at": "2026-12-18T05:59:15.010+00:00",
+    "detail": "두 문단은 서로 다른 주장을 다루며 직접적인 정렬 근거가 없습니다. 원문은 깊은 인코더에서 층을 늘릴수록 표현 유사성이 감소하고, 얕은 모델은 더 많은 층이 필요하며, 깊은 모델에서는 유사성이 수렴한다는 관찰을 제시합니다. 반면 대상 문단은 희귀·미지 단어를 서브워드로 표현해 개방 어휘 번역을 가능하게 하고, 기존 백오프 방식보다 단순·효과적이며 성능 향상을 보였다고 설명합니다. 따라서 동일한 주장으로 연결할 수 없고, 두 연구의 초점도 다릅니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 20,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 93
+  },
+  {
+    "at": "2026-12-18T05:59:16.107+00:00",
+    "detail": "두 문단은 모두 순환 신경망 계열의 학습 문제를 다루지만, 첫 문단은 LSTM 기반 seq2seq의 번역 성능과 긴 문장 처리 결과를 보고하고, 둘째 문단은 RNN의 기울기 소실/폭주 문제와 이를 위한 gradient norm clipping 및 soft constraint를 제안한다. 따라서 같은 정밀 주장으로 대응되는 직접 증거가 아니며, 후속 연구의 조건·한계를 이 쌍만으로 특정할 수도 없다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 21,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 94
+  },
+  {
+    "at": "2026-12-18T05:59:16.138+00:00",
+    "detail": "제시된 대응은 두 문헌이 모두 트랜스포머를 사용한다는 수준의 공통점만 보일 뿐, 동일한 정확한 주장으로 정렬되지 않습니다. 왼쪽은 이동된 윈도우 자가어텐션의 지연·모델링 성능 특성을 말하고, 오른쪽은 객체 탐지를 직접 집합 예측으로 재구성해 수작업 구성요소를 줄이는 프레임워크를 설명합니다. 따라서 ‘같은 질문의 상보적 증거’나 ‘정확한 주장 일치’로 보기 어렵고, 더더욱 하나가 다른 하나의 조건이나 한계를 직접 제시한다고도 볼 수 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 22,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 95
+  },
+  {
+    "at": "2026-12-18T05:59:16.240+00:00",
+    "detail": "두 문서는 모두 순환 구조 관련 문제를 다루지만, 제시된 소스는 번역 모델의 고정 길이 압축 한계와 소프트 정렬/번역 확장을 설명할 뿐이며, 타깃은 RNN 학습의 기울기 소실·폭주와 그 대응을 다룬다. 따라서 같은 정밀 주장에 대한 독립 근거로는 정렬되지 않고, 단지 넓은 분야 유사성만 확인된다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 23,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 96
+  },
+  {
+    "at": "2026-12-18T05:59:16.255+00:00",
+    "detail": "두 인용문은 모두 NMT 개선을 다루지만, 첫째는 더 깊은 NMT를 구성해 강한 Transformer 기준선보다 번역 품질을 높였다는 내용이고, 둘째는 희귀·미지 단어를 서브워드로 인코딩해 개방어휘 번역을 가능하게 하는 방법입니다. 서로의 방법이나 결론이 같은 질문의 다른 측면을 직접 다루는 것으로 연결되지 않으며, 특히 첫 논문이 후속 연구로서 둘째의 서브워드 개방어휘 처리에 대해 확장한다고 볼 근거도 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 24,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 97
+  },
+  {
+    "at": "2026-12-18T05:59:16.335+00:00",
+    "detail": "두 문단은 각각 깊은 Transformer의 인코더 깊이, 추론 속도, beam size 비의존성에 관한 결과와 RNN 학습의 기울기 소실/폭주 문제를 다룰 뿐, 동일한 정밀 주장으로 연결되지 않습니다. 특히 대상 문단은 시간 지연 연결이 과거 입력을 유지해 장기 상관을 찾는다는 설명을 포함하지 않으며, 출처 문단도 이를 비판하거나 비교하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 25,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 98
+  },
+  {
+    "at": "2026-12-18T05:59:18.562+00:00",
+    "detail": "소스는 인코더–디코더 계열의 신경망이 문장을 읽고 번역을 출력한다고 소개할 뿐, 대상의 핵심 주장인 ‘입력 시퀀스를 고정 차원 벡터로 매핑한 뒤 또 다른 LSTM이 그 벡터에서 목표 시퀀스를 디코딩한다’는 구체적 방법을 직접 보고하지 않습니다. 따라서 주어진 연결은 보고(reports)로 확정할 근거가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 26,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 99
+  },
+  {
+    "at": "2026-12-18T05:59:20.023+00:00",
+    "detail": "해당 대목에서 인용 대상과 인용 방향을 함께 확인하지 못했습니다. 좌측은 트랜스포머가 여러 분야에서 성공했다는 개괄적 서술일 뿐, 순환 구조가 없다는 점이나 번역 성능·학습 병렬성의 근거를 직접 제시하지 않습니다. 우측은 입력을 고정 차원 벡터로 인코딩한 뒤 별도 LSTM으로 디코딩하는 seq2seq 방법과 번역 성능을 설명하지만, 트랜스포머에 대한 언급이 전혀 없어 좌측 주장과는 보고 관계로도 정렬되지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 27,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 100
+  },
+  {
+    "at": "2026-12-18T05:59:20.038+00:00",
+    "detail": "제시된 두 단락은 모두 WMT14 번역 성능을 언급하지만, 하나는 더 깊은 NMT를 만드는 두 단계 접근이 강한 Transformer 기준선보다 개선을 보였다고만 말하고, 다른 하나는 멀티레이어 LSTM 인코더-디코더의 BLEU 34.8과 긴 문장에서도 어려움이 없었다고 보고합니다. 전자는 Transformer의 순환 구조 부재나 학습 병렬성의 근거를 직접 제시하지 않고, 후자도 Transformer와의 직접 비교가 아닙니다. 따라서 질문의 핵심 주장과 정확히 정렬되는 관계는 확인되지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 28,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 101
+  },
+  {
+    "at": "2026-12-18T05:59:20.062+00:00",
+    "detail": "두 발췌는 모두 기계번역을 다루지만, 하나는 딥 Transformer의 심화 방법과 성능 비교를 말하고 다른 하나는 LSTM 기반 seq2seq의 WMT’14 영어-프랑스 번역 성능을 보고합니다. 따라서 제시된 대응은 서로 다른 모델·과제를 단순 병치한 수준이며, 트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다는 근거 또는 후속 연구의 조건·한계를 직접 뒷받침하지 못합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 29,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 102
+  },
+  {
+    "at": "2026-12-18T05:59:20.348+00:00",
+    "detail": "두 출처는 같은 번역 성능이나 트랜스포머의 병렬성에 관한 직접적인 연결을 제공하지 않습니다. 왼쪽은 SPMD 파티셔너가 계산 그래프를 모든 장치에서 병렬 실행되는 단일 프로그램으로 바꾸고, 파티션 수와 무관하게 컴파일 시간을 거의 일정하게 만들어 대규모 병렬 학습을 가능하게 한다고 설명할 뿐입니다. 오른쪽은 LSTM 기반 순차 변환 모델이 WMT’14 영어-프랑스 번역에서 34.8 BLEU를 달성했고 긴 문장에서도 어려움이 없었다고 보고합니다. 따라서 제시된 관계는 동일 질문의 상보적 근거로 정렬되지 않으며, 특히 왼쪽은 병렬 학습 인프라, 오른쪽은 순차 LSTM의 성능 보고라서 ‘트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다’는 명제를 뒷받침하지 못합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 30,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 103
+  },
+  {
+    "at": "2026-12-18T05:59:20.705+00:00",
+    "detail": "두 발췌문은 같은 기계번역 문제를 다루지만, 오른쪽은 다층 LSTM 순차-순차 번역 모델의 성능과 긴 문장 처리에 대한 결과이고, 왼쪽은 48층 RPR/SDT-RPR 모델을 재시작 학습률·초기화·희소 연결로 학습해 속도를 높였다는 후속 연구입니다. 왼쪽이 오른쪽의 ‘최소한의 순서 구조 가정’ 또는 ‘비순환 구조로 번역 성능과 병렬성을 확보’라는 핵심 주장을 독립적으로 지지한다고 볼 직접 근거는 없고, 서로 다른 아키텍처와 서로 다른 질문(학습 안정화/가속 vs 번역 성능)입니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 31,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 104
+  },
+  {
+    "at": "2026-12-18T05:59:23.264+00:00",
+    "detail": "두 문헌은 같은 정확한 주장으로 연결되지 않습니다. 인용된 GShard 문헌은 샤딩 주석과 XLA SPMD 파티셔너가 계산 그래프를 여러 장치에서 병렬로 실행하도록 만들어 분할 수와 무관하게 컴파일 시간을 거의 일정하게 유지하고, 수천 개 분할까지 확장 가능하다고 설명합니다. 반면 번역 문헌은 기존 접근이 입력을 고정 길이 벡터로 압축하는 병목을 완화하고, 각 출력 시점마다 입력 전체에 대한 정렬 가중치를 계산해 번역과 정렬을 함께 학습한다고 말하며, 긴 거리 재배열이 필요한 기계번역에서 단방향 정렬의 한계를 지적합니다. 따라서 하나는 대규모 분산 학습/컴파일, 다른 하나는 시퀀스 정렬 기반 번역의 한계를 다루므로 서로 같은 명제의 직접 근거로 볼 수 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 32,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 105
+  },
+  {
+    "at": "2026-12-18T05:59:24.150+00:00",
+    "detail": "두 문서는 모두 기계번역의 인코더-디코더 계열을 다루지만, 제시된 source_claim은 ‘30층 인코더가 Transformer-Big보다 더 빠르다’는 학습·추론 효율 주장이고, target_claim은 ‘고정 길이 벡터 압축의 한계로 긴 문장에서 기본 인코더-디코더 성능이 급격히 나빠져 정렬을 함께 학습하는 확장 모델을 도입했다’는 구조적 한계와 대응책 설명이다. 후자는 전자의 속도/병렬성 근거를 직접 지지하거나 반박하지 않으며, 전자는 후자의 고정 벡터 압축 한계도 다루지 않는다. 따라서 동일한 정밀 주장으로 정렬되지 않아 unresolved가 타당하다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 33,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 106
+  },
+  {
+    "at": "2026-12-18T05:59:24.240+00:00",
+    "detail": "두 문서는 모두 어텐션을 사용하지만, 질문에서 요구하는 ‘트랜스포머가 순환 구조 없이 번역 성능과 병렬성을 확보한다’는 근거는 제시되지 않습니다. 목표 문서는 고정 길이 벡터의 한계를 보완하기 위해 소스 문장 위치를 부드럽게 탐색하며 정렬과 번역을 공동학습하는 NMT 확장을 설명할 뿐, 트랜스포머나 순환 구조 제거, 학습 병렬성에 대한 내용은 없습니다. 제안된 관계도 번역-정렬 공동학습과 VQA의 심층 모듈식 co-attention은 질문과 과제가 달라 같은 질문의 서로 다른 측면을 보완한다고 보기 어렵습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 34,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 107
+  },
+  {
+    "at": "2026-12-18T05:59:24.378+00:00",
+    "detail": "제시된 대응은 supports로 성립하지 않습니다. 소스는 고정 길이 벡터에 정보를 압축해야 하는 기존 인코더-디코더의 한계와, 이를 완화하기 위해 각 출력 생성 시 소스의 관련 위치를 소프트하게 정렬·탐색하는 모형을 제안한다는 점을 말합니다. 반면 타깃은 층을 더 쌓을수록 출력 표현 유사도가 감소하고, 얕은/깊은 모델에서 표현이 새로 학습되는 관찰을 보고할 뿐이며, 길이 제한 문제나 정렬 메커니즘과 같은 정확한 주장에 대한 직접적 근거를 제공하지 않습니다. 따라서 두 문장은 같은 질문의 서로 다른 보완 증거로도 정렬되지 않고, 서로 다른 연구 문제를 다룹니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 35,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 108
+  },
+  {
+    "at": "2026-12-18T05:59:25.101+00:00",
+    "detail": "제시된 두 문헌은 모두 기계번역의 성능 한계를 다루지만, SOURCE는 ‘깊은 NMT를 단순히 더 쌓으면 성능이 떨어지므로 두 단계 접근과 특수 설계가 필요하다’는 주장이고, TARGET는 ‘고정 길이 벡터로 인한 긴 문장 처리의 어려움과 이를 위한 정렬·번역 공동학습’에 관한 설명입니다. 둘은 같은 정확한 주장에 대한 독립 증거가 아니며, SOURCE가 TARGET의 조건(긴 문장, 고정 길이 병목)을 직접 다루거나 TARGET의 해결책을 검증한다고도 볼 수 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 36,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 109
+  },
+  {
+    "at": "2026-12-18T05:59:28.787+00:00",
+    "detail": "두 문헌의 핵심 초점이 다릅니다. 첫 문헌은 인코더 깊이에 따라 층 표현 유사도가 어떻게 변하는지 관찰하며, 얕은 모델은 더 많은 층이 필요하고 깊은 모델은 유사도가 수렴한다는 현상을 보고합니다. 둘째 문헌은 깊은 Transformer를 위해 층정규화와 이전 층 결합 전달 방식을 제안하고, Transformer-Big를 능가할 수 있다고 주장합니다. 따라서 전자는 후자의 정당화 근거가 아니라 서로 다른 질문(표현 동역학 vs 설계·성능 주장)을 다루는 관계로, 정밀한 동일 명제에 대한 직접 지지나 제한으로 연결되지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 37,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 110
+  },
+  {
+    "at": "2026-12-18T05:59:29.034+00:00",
+    "detail": "두 문헌은 모두 NMT의 깊이 증가 문제를 다루지만, 제시된 source_claim과 target_claim은 같은 정확한 주장으로 정렬되지 않습니다. 첫 문헌은 층을 쌓을수록 표현 유사도가 감소하고 얕은 모델은 아직 수렴하지 않아 더 많은 층이 필요할 수 있음을 관찰한 분석이며, 둘째 문헌은 단순히 블록을 더 쌓는 방식이 개선이 없거나 성능을 떨어뜨려 두 단계 접근이 필요하다고 보고합니다. 따라서 서로 같은 질문의 서로 다른 조건을 다루는 ‘대조’라기보다, 한쪽은 표현 변화의 관찰, 다른 쪽은 단순 증분의 실패와 대안 제안으로 초점이 달라 정확한 상호 대비가 아닙니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 38,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 111
+  },
+  {
+    "at": "2026-12-18T05:59:29.044+00:00",
+    "detail": "두 발췌문은 같은 질문의 서로 다른 측면을 뒷받침하는 수준까지는 연결되지 않습니다. 전자는 트랜스포머의 장점으로 전역 의존성 모델링과 데이터 구조에 대한 유연성을 말하고, 후자는 깊은 트랜스포머가 층 정규화와 이전 층 결합 정보를 다음 층으로 넘기는 방식으로 Transformer-Big을 능가할 수 있다고 주장합니다. 그러나 전자에는 번역 성능이나 학습 병렬성, 순환 구조 부재의 근거가 직접 제시되지 않고, 후자에도 순환 구조 없이 번역 성능과 병렬성을 확보한다는 일반 주장이나 후속 연구의 조건·한계에 대한 언급이 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 39,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 112
+  },
+  {
+    "at": "2026-12-18T05:59:29.065+00:00",
+    "detail": "두 인용문은 같은 ‘병렬성’이라는 단어를 공유하지만, 왼쪽은 그래프 파티셔닝과 컴파일 시간에 관한 인프라 설명이고 오른쪽은 인코더 추론이 빔 크기와 무관하게 한 번만 수행된다는 추론 속도 설명입니다. 따라서 ‘SPMD 병렬화가 순환 구조 없이 번역 성능/학습 병렬성을 보장한다’는 식의 직접적 근거 관계는 성립하지 않으며, 제시된 연결은 서로 다른 문제를 다루는 느슨한 유사성에 그칩니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 40,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 113
+  },
+  {
+    "at": "2026-12-18T05:59:29.091+00:00",
+    "detail": "두 문서는 같은 ‘트랜스포머’ 주제를 다루지만, 제시된 정밀 주장끼리 직접 대응하지 않습니다. 왼쪽 문서는 어텐션이 전역 의존성을 모델링하는 핵심 메커니즘이며 전역 상호작용을 더 효율적으로 다룰 여지가 있고 이론적 이유는 불명확하다고 말할 뿐입니다. 오른쪽 문서는 샤딩 주석과 XLA 확장을 통해 대규모 트랜스포머를 효율적으로 학습했다는 시스템/병렬화 방법을 설명합니다. 따라서 한쪽이 다른 쪽의 ‘근거’ 또는 같은 조건에서의 후속 한계로 정렬된다고 볼 수는 없고, 제안된 관계는 불일치로 남습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 41,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 114
+  },
+  {
+    "at": "2026-12-18T05:59:29.543+00:00",
+    "detail": "두 문서는 모두 트랜스포머 기반 NMT의 심층화가 번역 성능을 높일 수 있다는 점을 다룬다. 전자는 초기화로 학습을 안정화해 매우 깊은 표준 트랜스포머(최대 60/12층)가 6층 기준선보다 향상되고 새 최고 성능을 냈다고 보고하고, 후자는 적절한 레이어 정규화와 이전 층 결합 전달 방식으로 깊은 트랜스포머가 Transformer-Big보다 더 나을 수 있다고 주장한다. 따라서 같은 질문에 대해 서로 다른 구체적 메커니즘과 실증을 보완적으로 제시한다고 볼 수 있다.",
+    "label": "독립 검토 동의",
+    "notes": 22,
+    "pairs": 42,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 115
+  },
+  {
+    "at": "2026-12-18T05:59:32.239+00:00",
+    "detail": "두 절은 같은 분야의 논의를 담지만, 좌측은 깊은 인코더의 추론 속도와 빔 크기 독립성(인코딩은 한 번만 수행됨)을 말하고, 우측은 Transformer가 순환·합성곱을 배제하고 attention만으로 구성되며 병렬화와 학습 시간에서 유리하다고 소개합니다. 좌측은 우측의 ‘순환/합성곱 배제’에 대한 독립적 근거가 아니며, 속도 개선의 구체 원인도 인코딩이 한 번만 수행된다는 구현적 설명에 국한됩니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 43,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 116
+  },
+  {
+    "at": "2026-12-18T05:59:32.435+00:00",
+    "detail": "두 문헌은 같은 ‘순환/재귀 구조’라는 넓은 주제만 공유할 뿐, 첫 문헌은 외부 메모리를 읽는 재귀적 주의 메커니즘과 메모리 홉 수 증가에 따른 성능 개선을 보고하고 있고, 둘째 문헌은 RNN의 폭주·소실 기울기 문제에 대한 노름 클리핑과 부드러운 제약을 제안·검증한다. 따라서 제시된 정밀 주장들 사이에는 직접 대응되는 동일 명제나 지지/반박 관계가 없다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 44,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 117
+  },
+  {
+    "at": "2026-12-18T05:59:32.583+00:00",
+    "detail": "제시된 두 문헌은 모두 NMT에서 표준 Transformer의 깊이를 늘리는 문제를 다루지만, SOURCE는 후속 연구의 특정 조건이나 한계를 직접 검토하거나 승인하지 않습니다. SOURCE는 ‘추가 아키텍처 수정 없이 표준 Transformer를 학습하고 싶다’는 동기와 ADMIN 초기화를 적용한다는 사실을 말할 뿐이며, TARGET의 ‘직접 블록을 더 쌓으면 개선이 없거나 성능이 떨어진다’는 주장과의 관계를 명시적으로 한정하지 않습니다. 따라서 두 발췌문만으로는 SOURCE가 TARGET의 결론을 범위 제한(qualify)한다고 보기 어렵습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 45,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 118
+  },
+  {
+    "at": "2026-12-18T05:59:32.720+00:00",
+    "detail": "두 발췌문은 모두 순환 신경망(RNN)을 다루지만, 하나는 보조 주석 시퀀스로 조건화하는 생성·합성 응용과 향후 확장 과제를 말하고, 다른 하나는 RNN 학습의 기울기 소실/폭주 문제와 그 해결책(클리핑, 소프트 제약)을 제안합니다. 같은 정확한 주장으로 정렬되지 않으며, 후자는 전자의 주장에 대한 직접적인 지지·반박도 아닙니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 46,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 119
+  },
+  {
+    "at": "2026-12-18T05:59:32.903+00:00",
+    "detail": "제시된 대상은 순환·합성곱을 배제한 어텐션 전용 번역 모델이 병렬성과 성능을 높였다는 주장이다. 그러나 좌측 출처는 VQA용 MCAN으로, 질문·이미지에 대한 self-attention/guided-attention을 다루며 번역, 순환 제거, 병렬화, 학습시간에 대한 독립적 근거를 제공하지 않는다. 따라서 두 발췌문은 같은 정확한 주장에 대한 지원 관계로 정렬되지 않는다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 47,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 120
+  },
+  {
+    "at": "2026-12-18T05:59:33.321+00:00",
+    "detail": "제시된 두 문헌은 모두 LSTM 기반 순차모형의 성능을 다루지만, 하나는 기계번역에서의 인코더-디코더 구조와 BLEU, 다른 하나는 다음-step 예측을 통한 텍스트 생성과 장기 의존성 모델링을 설명한다. 따라서 동일한 정확한 주장으로 정렬되기 어렵고, 주어진 인용문만으로는 두 주장 사이의 직접적 대응이나 트랜스포머의 비순환 구조·학습 병렬성에 대한 근거를 도출할 수 없다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 48,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 121
+  },
+  {
+    "at": "2026-12-18T05:59:35.798+00:00",
+    "detail": "두 문헌은 모두 번역용 Transformer 계열 모델을 다루지만, 제시된 근거로는 동일한 정확한 주장에 대한 독립적 증거라고 보기 어렵습니다. 소스는 GShard의 자동 샤딩과 MoE Transformer의 대규모 다국어 학습 효율/성능을 말할 뿐, 순환 구조 제거 또는 attention 모듈의 병렬화에 대한 후속 한계 조건을 제시하지 않습니다. 타깃은 순차적 attention 모듈을 병렬 모듈로 바꾸어 학습 시간을 줄이고 BLEU를 개선했다는 별도 방법론을 설명하므로, 주장의 초점과 근거가 다릅니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 49,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 122
+  },
+  {
+    "at": "2026-12-18T05:59:36.247+00:00",
+    "detail": "두 문서는 모두 트랜스포머의 성능 한계와 개선 방식을 다루지만, 제시된 대응은 같은 정확한 주장으로 정렬되지 않습니다. 왼쪽은 시계열 예측에서 분해 구조가 성능을 크게 높인다는 실험 관찰이고, 오른쪽은 긴 시퀀스에서 자기어텐션의 이차 복잡도 문제를 완화하기 위해 입력을 더 작은 구간으로 나누는 분할-정복 전략을 설명합니다. 따라서 한쪽의 분해 효과를 다른 쪽의 긴 시퀀스 처리 일반론으로 직접 등치시킬 근거가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 50,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 123
+  },
+  {
+    "at": "2026-12-18T05:59:36.310+00:00",
+    "detail": "두 발췌는 모두 Transformer를 다루지만, 한쪽은 시계열용 Transformer의 장점·한계와 구조적 수정, 다른 쪽은 기계번역에서의 가중치형 Transformer의 BLEU 향상과 수렴 속도를 보고한다. 따라서 전자는 후자의 번역 성능·학습 병렬성에 대한 근거를 직접 뒷받침하지 않고, 후자는 전자의 시계열 서베이 주장과 동일한 정밀 주장으로 정렬되지 않는다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 51,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 124
+  },
+  {
+    "at": "2026-12-18T05:59:36.369+00:00",
+    "detail": "제시된 두 발췌는 모두 순차 모델의 성능을 다루지만, 하나는 주의집중이 있는 파서의 데이터 효율성과 처리 속도, 다른 하나는 LSTM 번역기의 WMT’14 BLEU와 긴 문장 처리 가능성을 보고할 뿐입니다. 따라서 두 문헌 사이에 트랜스포머의 ‘순환 구조 없이 번역 성능과 학습 병렬성 확보’라는 핵심 근거를 직접 지지하거나 후속 조건·한계를 특정하는 정렬은 성립하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 52,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 125
+  },
+  {
+    "at": "2026-12-18T05:59:36.718+00:00",
+    "detail": "두 문헌은 모두 Transformer 기반 번역을 다루지만, 첫 문헌은 셔딩 주석에 따른 SPMD 분할기를 통해 그래프를 모든 장치에서 병렬 실행하고 분할 수에 거의 무관한 컴파일 시간으로 수천 개 분할까지 확장된다는 컴파일/병렬화 주장이다. 반면 둘째 문헌은 초기화 기법으로 매우 깊은 표준 Transformer를 안정적으로 학습해 WMT14 번역 성능을 높였다는 모델 깊이/성능 주장이다. 따라서 같은 정확한 주장으로 정렬되지 않으며, 제시된 상호관계는 불충분하다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 53,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 126
+  },
+  {
+    "at": "2026-12-18T05:59:36.808+00:00",
+    "detail": "두 문헌은 같은 질문에 대한 보완 관계로 정렬되지 않습니다. 왼쪽은 트랜스포머의 긴 시퀀스 처리를 위해 입력을 더 작은 세그먼트로 분해해 재사용하는 분할-정복 전략을 설명하고, 오른쪽은 고정 길이 벡터 압축 한계를 완화하기 위해 각 출력 단어마다 소스 위치를 부드럽게 탐색하는 정렬-번역 공동학습을 제시합니다. 제안된 상호관계는 동일한 문제의 서로 다른 측면을 다룬다는 수준을 넘지 못해 supports로는 부족하며, 명시적 동일 주장도 아닙니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 54,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 127
+  },
+  {
+    "at": "2026-12-18T05:59:39.312+00:00",
+    "detail": "두 인용문은 모두 어텐션 기반 모델을 다루지만, 첫 번째는 VQA용 코어텐션의 깊이 증가에 따른 성능 포화와 L>6에서의 불안정한 기울기를 말하고, 두 번째는 기계번역용 Weighted Transformer가 기준선보다 BLEU를 높이고 15–40% 더 빠르게 수렴한다고 보고합니다. 서로 같은 정확한 주장이나 동일한 조건의 한계로 직접 대응된다고 볼 근거가 없으므로 연결은 성립하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 55,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 128
+  },
+  {
+    "at": "2026-12-18T05:59:39.590+00:00",
+    "detail": "두 인용문은 서로 다른 문제를 다룹니다. 전자는 비전 트랜스포머에서 shifted window가 self-attention 범위를 조절해 효율을 높인다는 설명이고, 후자는 VQA에서 질문·이미지 간 self-attention과 guided-attention을 깊게 적층한 공동 주의 네트워크의 효과를 설명합니다. 두 문장 사이에는 동일한 정확한 주장이나 직접적인 대응 관계가 제시되지 않아 정렬 근거가 부족합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 56,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 129
+  },
+  {
+    "at": "2026-12-18T05:59:40.111+00:00",
+    "detail": "두 문단은 모두 번역 NMT에서 ‘더 깊은 모델’의 효과와 제약을 다룬다. 왼쪽 문단은 30층 수준의 인코더가 빔 크기와 무관하게 인코딩을 한 번만 수행하므로 Transformer-Big보다 빠를 수 있지만, 30층을 넘으면 추가 이득이 없고 메모리 소모가 커져 효율적 학습이 어렵다고 명시한다. 오른쪽 문단은 직접 블록을 더 쌓는 방식이 성능 향상이 없거나 오히려 성능을 떨어뜨리므로, 더 깊은 NMT를 위해서는 두 단계 접근과 특수 설계가 필요하다고 말한다. 따라서 같은 질문(깊은 번역 모델을 어떻게 만들고, 어떤 조건에서 한계가 드러나는가)에 대해, 한쪽은 실행 효율과 깊이 증가의 한계를, 다른 쪽은 단순 적층의 실패와 대안적 설계를 제시해 상보적으로 대응한다.",
+    "label": "독립 검토 동의",
+    "notes": 22,
+    "pairs": 57,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 130
+  },
+  {
+    "at": "2026-12-18T05:59:40.184+00:00",
+    "detail": "두 문단은 모두 번역용 트랜스포머 변형을 다루지만, 좌측은 깊은 인코더의 병렬 추론 이점과 깊이 증가의 한계(30층 이상 이득 없음, 메모리 부담, 인코더는 beam size와 무관하게 한 번만 인코딩)를 말하고, 우측은 가중 트랜스포머의 분기 결합 방식이 기존 전략보다 낫다는 결과와 저자들의 추정(분기 수가 적어 sparsely-gated가 성능 저하)만 제시합니다. 따라서 동일한 정확한 주장으로 정렬할 근거가 없고, 우측이 좌측의 근거를 뒷받침하거나 후속 조건/한계를 직접 다룬다고 볼 수 없습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 58,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 131
+  },
+  {
+    "at": "2026-12-18T05:59:40.436+00:00",
+    "detail": "두 인용문은 모두 ‘깊이 증가가 성능/표현에 미치는 영향’이라는 큰 틀은 공유하지만, 정확히 같은 주장으로 맞물리지는 않습니다. 첫 문장은 AlphaFold에서 MSA 깊이의 조건과 한계(30개 미만이면 정확도 저하, 100개 이상에서는 개선 폭이 작음)를 말하고, 둘째 문장은 번역 모델에서 인코더 깊이가 늘수록 표현 유사도가 낮아지고 18층 이상에서 수렴하는 현상을 설명합니다. 따라서 한쪽을 다른 쪽의 직접 근거로 연결할 수 없고, 독립적인 동일 주장도 아닙니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 59,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 132
+  },
+  {
+    "at": "2026-12-18T05:59:40.469+00:00",
+    "detail": "두 출처는 모두 번역용 Transformer의 깊이와 표현/성능을 다루지만, 소스는 층을 더 쌓을수록 표현 유사도가 감소하고 얕은 모델은 더 많은 층을 원한다는 분석이며, 타깃은 초기화 기법으로 매우 깊은 Transformer를 학습 가능하게 하고 6층 기준선 대비 BLEU 향상을 보였다는 성능·안정화 결과입니다. 서로 같은 정밀 주장에 대한 독립적 증거로 맞물리지는 않고, 소스가 타깃의 학습 안정화 방법이나 최대 깊이, BLEU 향상을 뒷받침한다고도 말하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 60,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 133
+  },
+  {
+    "at": "2026-12-18T05:59:43.131+00:00",
+    "detail": "해당 대목에서 인용 대상과 인용 방향을 함께 확인하지 못했습니다. 제안은 ‘reports’로서도 성립하지 않습니다. 왼쪽 문헌은 번역 품질 향상을 위해 NMT의 깊이를 늘리는 문제를 다루며, ‘직접 더 쌓는 방식은 성능이 향상되지 않고 오히려 저하될 수 있다’고 보고합니다. 오른쪽 문헌은 Transformer의 순차적 attention 모듈을 병렬 모듈로 바꿔 학습 시간을 줄이고 BLEU를 높인다고 기술합니다. 두 문헌은 같은 번역 과제를 다루지만, 하나는 깊이 확장의 한계와 두 단계 접근을, 다른 하나는 주의 모듈의 병렬화라는 다른 구조적 변경을 제시할 뿐 서로의 특정 주장이나 입장을 직접 보고하는 관계가 아닙니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 61,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 134
+  },
+  {
+    "at": "2026-12-18T05:59:43.491+00:00",
+    "detail": "두 문헌은 모두 기계번역 성능 향상을 다루지만, 첫 번째는 트랜스포머의 순차 연산 제거와 학습 시간 단축·BLEU 향상에 관한 변형 제안이고, 두 번째는 희귀/미등록 단어를 서브워드 단위로 표현해 개방어휘 번역을 가능하게 하는 방법과 그 성능 향상에 관한 내용입니다. 서로 동일한 정확한 주장에 대한 독립적 근거도 아니고, 한쪽이 다른 쪽의 전제를 직접 지지·반박한다고도 볼 수 없어 정렬은 불충분합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 62,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 135
+  },
+  {
+    "at": "2026-12-18T05:59:43.564+00:00",
+    "detail": "두 출처는 모두 NMT 성능 향상에 관한 것이지만, 한쪽은 매우 깊은 Transformer의 안정적 학습과 BLEU 향상을, 다른 쪽은 서브워드 단위 표현으로 개방 어휘 번역이 가능하고 BPE/문자 bigram 분할이 기준선보다 낫다는 점을 말합니다. 그러나 둘 사이에 동일한 정밀 주장(‘순환 구조 없이 학습 병렬성 확보’ 또는 동일 성능 메커니즘)에 대한 직접 대응이 없고, 후자는 Transformer의 구조적 장점이나 병렬 학습을 논하지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 63,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 136
+  },
+  {
+    "at": "2026-12-18T05:59:43.823+00:00",
+    "detail": "두 문단은 모두 성능 향상 요인을 다루지만, 왼쪽은 시계열 예측에서 트랜스포머의 성능에 기여하는 ‘시계열 분해’의 효과를 말하고, 오른쪽은 메모리 네트워크가 다중 hop의 재귀적 주의와 약한 감독으로 다양한 과제에서 학습될 수 있음을 말한다. 서로 같은 주장으로 정렬되는 직접 증거가 없고, 하나가 다른 하나를 지지하거나 보완한다고도 보기 어렵다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 64,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 137
+  },
+  {
+    "at": "2026-12-18T05:59:43.992+00:00",
+    "detail": "제시된 두 문단은 모두 순차모델의 장거리 정보 처리와 어텐션을 언급하지만, 하나는 구문 분석에서의 데이터 효율·속도 결과이고 다른 하나는 기계번역에서 고정 길이 압축 문제를 완화하기 위한 정렬-번역 공동학습을 설명한다. 따라서 ‘트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다’는 주장이나, ‘후속 연구에서 어떤 조건과 한계가 드러났다’는 질문에 대해 직접 대응하는 근거로는 연결되지 않는다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 65,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 138
+  },
+  {
+    "at": "2026-12-18T05:59:44.413+00:00",
+    "detail": "제시된 두 발췌문만으로는 ‘트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다’는 주장과 직접 연결할 근거가 없다. 왼쪽 문헌은 외부 메모리 위의 recurrent attention, 오른쪽 문헌은 고정 길이 벡터 한계를 보완하기 위한 soft alignment 기반 encoder–decoder 확장만을 설명한다. 따라서 두 문헌 사이의 관계는 동일 주장이나 직접적 근거가 아니라, 서로 다른 주제의 유사성 수준에 머문다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 66,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 139
+  },
+  {
+    "at": "2026-12-18T05:59:46.968+00:00",
+    "detail": "제안은 ‘unresolved’로 보는 것이 타당합니다. 첫 문단은 AlphaFold의 MSA 의존성과 깊이 조건, 즉 구조 예측의 적용 한계를 설명하고 있으며, 둘째 문단은 번역용 매우 깊은 트랜스포머가 초기화 기법으로 학습 가능하고 BLEU 성능을 높인다는 내용입니다. 두 발췌문 사이에는 같은 주장에 대한 독립적 근거나 직접적인 조건-한계 대응이 제시되지 않아, 질문에 맞는 정렬은 어렵습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 67,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 140
+  },
+  {
+    "at": "2026-12-18T05:59:47.430+00:00",
+    "detail": "두 문헌은 모두 긴 입력을 더 효율적으로 처리하는 설계를 다루지만, 제시된 원문만으로는 동일한 정확한 주장에 대한 직접적 대응이 성립하지 않습니다. SOURCE는 컨텍스트 길이를 2048→4096으로 늘렸을 때 긴 문맥 작업에서의 이점과 SQuAD에서 성능 저하가 없음을 보고할 뿐, 번역 성능이나 학습 병렬성에 대한 근거를 말하지 않습니다. TARGET는 시프트 윈도우가 이전 윈도우 경계를 넘어 자기주의 연결을 만들고 지연이 낮으며 모델링 능력이 비슷하다고 설명하지만, 순환 구조 없이 번역 성능과 병렬성을 확보한다는 주장과는 정렬되지 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 68,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 141
+  },
+  {
+    "at": "2026-12-18T05:59:47.668+00:00",
+    "detail": "제시된 두 인용은 모두 수정된 트랜스포머가 기계번역에서 기준선보다 더 높은 BLEU를 내고 더 빠르게 수렴한다는 같은 정밀한 주장에 대해 각각 직접 보고한다. 대상 문장은 다중 자기어텐션 분기를 사용한 Weighted Transformer가 BLEU와 수렴 속도에서 기준선을 능가한다고 명시하고, 소스 문장도 같은 방향의 결과를 독립적으로 제시하므로 supports로 묶는 것이 타당하다.",
+    "label": "독립 검토 동의",
+    "notes": 22,
+    "pairs": 69,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 142
+  },
+  {
+    "at": "2026-12-18T05:59:47.743+00:00",
+    "detail": "두 인용은 모두 트랜스포머 계열을 언급하지만, 왼쪽은 객체 탐지에서 집합 예측과 bipartite matching을 통한 파이프라인 단순화에 관한 설명이고, 오른쪽은 기계번역에서 깊은 트랜스포머의 정규화·층 결합 방식과 성능/깊이 한계를 다룬다. 따라서 동일한 명제에 대한 지지나 반박으로 정렬되지 않으며, ‘순환 구조 없이 번역 성능과 학습 병렬성을 확보한다’는 주장도 이 두 문헌만으로는 직접 확인되지 않는다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 70,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 143
+  },
+  {
+    "at": "2026-12-18T05:59:47.990+00:00",
+    "detail": "두 인용문은 모두 트랜스포머를 언급하지만, 좌측은 객체 검출에서 파이프라인을 단순화하고 수작업 구성요소를 제거하는 내용이며, 우측은 기계번역에서 순차적 주의 모듈을 병렬 모듈로 바꿔 학습 시간을 줄이고 BLEU를 높였다는 주장입니다. 이는 같은 정밀 주장에 대한 독립적 근거가 아니라 서로 다른 과제의 서로 다른 기여를 말할 뿐이라서, 제시된 대응은 ‘미해결’이라는 보수적 판단에 그쳐야 합니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 71,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 144
+  },
+  {
+    "at": "2026-12-18T05:59:48.918+00:00",
+    "detail": "두 문헌은 같은 정밀한 주장에 대한 대체 접근을 제시한다고 보기 어렵습니다. 왼쪽 문헌은 기계번역에서 고정 길이 인코더–디코더의 한계를 지적하고, 이를 각 출력마다 소스 위치를 부드럽게 정렬·탐색하는 번역 모델로 보완한다고 말합니다. 오른쪽 문헌은 LSTM 기반 순환망이 장기 구조를 가진 연속열을 다음 단계 예측으로 생성할 수 있음을 보이고, 언어모델/문자·단어 예측 및 실제값 데이터 적용을 설명할 뿐 번역이나 병렬성 확보를 다루지 않습니다. 따라서 상호 대조라고 하더라도 동일 질문에 대한 직접적인 경쟁 주장으로 정렬되지는 않습니다.",
+    "label": "판단 유보",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "compare",
+    "seq": 146
+  },
+  {
+    "at": "2026-12-18T05:59:48.919+00:00",
+    "detail": "추가 검토 대상 10쌍",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 147
+  },
+  {
+    "at": "2026-12-18T05:59:52.116+00:00",
+    "detail": "왼쪽은 비전 Transformer(Swin)로, 순환·합성곱 배제나 번역 병렬성/학습시간에 대한 근거가 아니라 이미지 과제의 효율성과 성능을 말한다. 오른쪽만 번역에서 attention-only, 비순환·비합성곱, 병렬성, 학습 시간 절감을 직접 주장하므로 같은 정밀한 결론을 양쪽이 지지한다고 볼 수 없다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 148
+  },
+  {
+    "at": "2026-12-18T05:59:52.373+00:00",
+    "detail": "왼쪽은 Transformer가 recurrence와 convolution 없이 attention만으로 구성되고 두 번역 과제에서 더 나은 품질, 더 높은 병렬성, 더 짧은 학습 시간을 보였다고 직접 말한다. 오른쪽도 같은 핵심 결론을 요약해 재진술하므로 support로 맞다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 149
+  },
+  {
+    "at": "2026-12-18T05:59:52.397+00:00",
+    "detail": "두 초록 모두 Transformer가 recurrence와 convolution을 제거하고 self-attention만으로 구성되며, 기계번역에서 더 나은 품질과 더 높은 병렬성, 더 짧은 학습 시간을 보인다고 직접 말해 같은 명제를 지지한다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 150
+  },
+  {
+    "at": "2026-12-18T05:59:52.651+00:00",
+    "detail": "왼쪽은 객체 탐지에서 병렬 예측을 설명할 뿐, 번역 성능이나 학습 시간에 대한 근거를 주지 않고, 오른쪽은 recurrence·convolution 제거와 번역 실험 결과를 직접 말한다. 두 문장은 같은 세부 명제라기보다 서로 다른 과제의 일반적 유사성에 머문다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 151
+  },
+  {
+    "at": "2026-12-18T05:59:52.676+00:00",
+    "detail": "두 문헌은 각각 번역용 Transformer의 병렬화·번역 성능과 파싱용 attention-enhanced seq2seq의 데이터 효율성·속도를 다루지만, 제시된 연결은 같은 질문의 상호 보완이라기보다 서로 다른 과제의 결과를 나열한 수준이다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 152
+  },
+  {
+    "at": "2026-12-18T05:59:55.441+00:00",
+    "detail": "원문은 Transformer가 recurrence와 convolution을 버리고 두 번역 과제에서 성능·병렬성·학습시간 이점을 보인다고 직접 말해, 제안의 핵심 명제는 지지된다. 그러나 제시된 두 문단 모두 후속 연구의 조건과 한계를 다루지 않으므로, ‘후속 연구에서 어떤 조건과 한계가 드러났는가’라는 확장된 결론은 이 인용만으로는 확인할 수 없다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 153
+  },
+  {
+    "at": "2026-12-18T05:59:55.803+00:00",
+    "detail": "왼쪽은 Transformer를 병렬 attention으로 바꿔 sequential operations를 줄이고 training time을 낮추며 BLEU를 개선했다고 직접 말하고, 오른쪽은 Transformer가 recurrence와 convolution 없이 attention만으로 구성되며 두 번역 과제에서 더 병렬화 가능하고 학습 시간이 적고 성능이 좋다고 명시해 핵심 명제가 일치한다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 154
+  },
+  {
+    "at": "2026-12-18T05:59:56.157+00:00",
+    "detail": "left는 깊은 Transformer의 성능·학습속도 개선을 말할 뿐, target의 self-attention 복잡도나 병렬성 근거를 직접 뒷받침하지 않습니다. 반면 target은 recurrence와 convolution을 배제한 attention-only 설계와 더 높은 병렬화 가능성, 더 짧은 학습 시간을 명시합니다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 155
+  },
+  {
+    "at": "2026-12-18T05:59:56.313+00:00",
+    "detail": "두 발췌는 서로 다른 과제를 다루며, 오른쪽은 왼쪽의 attention-only 번역 모델에 대한 근거를 직접 평가하지 않는다. 왼쪽은 순환·convolution 제거와 병렬화/번역 성능을 주장하지만, 오른쪽은 LSTM 기반 시퀀스 생성과 조건부 손글씨 합성만 제시해 동일한 테스트 가능한 전제를 함께 지지하지 않는다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 156
+  },
+  {
+    "at": "2026-12-18T05:59:56.635+00:00",
+    "detail": "두 발췌는 각각 self-attention 기반 번역 모델의 병렬화·성능과 recurrent attention memory network의 end-to-end 학습·다중 hop 효과를 말할 뿐, 같은 테스트 가능한 주장에 대한 독립적 근거를 직접 맞대지 못합니다.",
+    "label": "인용 문맥 재검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 157
+  },
+  {
+    "at": "2026-12-18T05:59:56.694+00:00",
+    "detail": "추가 검토 대상 10쌍",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 158
+  },
+  {
+    "at": "2026-12-18T05:59:59.149+00:00",
+    "detail": "왼쪽 발췌는 주로 attention-enhanced seq2seq 문법 파싱 모델의 정확도, 데이터 효율성, 처리 속도를 말하며, 순환 구조 제거된 트랜스포머의 번역 성능이나 학습 병렬성에 대한 근거를 직접 제시하지 않습니다. 오른쪽 발췌는 LSTM이 기억을 통해 장거리 구조를 가진 복잡한 시퀀스를 생성할 수 있고 다음 단계 예측으로 학습된다는 점을 설명하지만, 이 역시 왼쪽 주장과 같은 질문에 대한 정밀한 대응으로 정렬되지 않습니다. 따라서 두 진술 사이에 명시적 지지나 보완 관계를 확인할 수 없어 unresolved가 타당합니다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 159
+  },
+  {
+    "at": "2026-12-18T05:59:59.557+00:00",
+    "detail": "이 논문은 컷오프 5.0과 1.0의 기울기 클리핑을 채택했다고 서술하며, 이는 해당 타깃 논문의 기울기 클리핑 전략을 따르는 맥락이다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 160
+  },
+  {
+    "at": "2026-12-18T05:59:59.904+00:00",
+    "detail": "두 발췌는 각각 self-attention 기반 번역 모델의 병렬화·성능과 recurrent attention memory network의 end-to-end 학습·다중 hop 효과를 말할 뿐, 같은 테스트 가능한 주장에 대한 독립적 근거를 직접 맞대지 못합니다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 161
+  },
+  {
+    "at": "2026-12-18T06:00:00.117+00:00",
+    "detail": "이 논문 참고문헌에 해당 연구를 구체적 제목과 함께 포함해 관련 선행 결과로 제시한다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 162
+  },
+  {
+    "at": "2026-12-18T06:00:00.260+00:00",
+    "detail": "제시된 두 인용문은 모두 기계번역에서 신경망이 성능을 낼 수 있음을 보여 주지만, 하나는 부분단어/BPE를 통한 공개 어휘 번역이고 다른 하나는 고정 차원 벡터에 인코딩한 뒤 LSTM으로 목표 시퀀스를 복원하는 seq2seq입니다. 따라서 공통의 상위 주제는 있으나, 제안된 ‘supports’처럼 정확히 같은 주장에 대한 독립 증거로 맞물린다고 보기는 어렵고, 특히 트랜스포머의 ‘순환 구조 없이 병렬성을 확보’라는 쟁점은 두 문헌 어디에도 직접 제시되지 않습니다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 163
+  },
+  {
+    "at": "2026-12-18T06:00:02.542+00:00",
+    "detail": "두 문헌은 모두 기계번역을 다루지만, 제시된 문구만으로는 동일한 정확한 주장에 대한 직접적 관계가 확인되지 않습니다. 첫 번째는 깊은 Transformer가 layer normalization과 이전 층 결합 전달 방식으로 Transformer-Big보다 우수할 수 있다는 자기 주장이고, 두 번째는 희귀·미지 단어를 서브워드로 인코딩해 개방 어휘 번역을 가능하게 하는 방법론 소개입니다. 따라서 한쪽이 다른 쪽을 지지·반박·보완한다고 볼 근거가 부족합니다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 164
+  },
+  {
+    "at": "2026-12-18T06:00:02.690+00:00",
+    "detail": "두 문단은 서로 다른 주장을 다루며 직접적인 정렬 근거가 없습니다. 원문은 깊은 인코더에서 층을 늘릴수록 표현 유사성이 감소하고, 얕은 모델은 더 많은 층이 필요하며, 깊은 모델에서는 유사성이 수렴한다는 관찰을 제시합니다. 반면 대상 문단은 희귀·미지 단어를 서브워드로 표현해 개방 어휘 번역을 가능하게 하고, 기존 백오프 방식보다 단순·효과적이며 성능 향상을 보였다고 설명합니다. 따라서 동일한 주장으로 연결할 수 없고, 두 연구의 초점도 다릅니다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 165
+  },
+  {
+    "at": "2026-12-18T06:00:03.277+00:00",
+    "detail": "두 문헌 모두 BPE 기반 서브워드 표현을 통해 NMT의 개방 어휘 처리와 번역을 다룬다는 같은 정확한 주장에 놓여 있어 독립적인 지지를 제공한다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 166
+  },
+  {
+    "at": "2026-12-18T06:00:03.615+00:00",
+    "detail": "제시된 두 단락은 모두 번역용 Transformer 변형을 다루지만, 한쪽은 병렬 스택/분기 수를 조정한 모델이 더 낮은 손실·더 높은 BLEU를 보였고 순차 연산 제거 목표를 이어갔다고 보고할 뿐이며, 다른 쪽은 가중 Transformer가 제안한 결합 방식보다 게이팅 기반 대안이 더 나빴다고만 말합니다. 따라서 ‘병렬 주의 메커니즘이 BLEU와 수렴 속도를 개선한다’는 동일한 구체적 주장에 대한 독립적 지지로 직접 대응하지는 않습니다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 167
+  },
+  {
+    "at": "2026-12-18T06:00:03.901+00:00",
+    "detail": "원문은 1에 가까운 도함수 곱이 경사를 쉽게 흐르게 하여 소실 효과를 줄인다고 말하며, 대상 논문은 경사 소실 문제를 다루는 연구라고 소개된다.",
+    "label": "발화 주체 독립 판독",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 168
+  },
+  {
+    "at": "2026-12-18T06:00:03.980+00:00",
+    "detail": "추가 검토 대상 10쌍",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 169
+  },
+  {
+    "at": "2026-12-18T06:00:07.453+00:00",
+    "detail": "TARGET 0의 핵심은 주어진 데이터 조건에서 주의(attention)를 넣은 범용 seq2seq 파서가 SOTA를 달성하고, 적은 인간 주석만으로도 표준 파서 수준에 도달한다는 주장입니다. SOURCE는 WSJ에서 단일 attention 모델과 앙상블이 이전 최고 성능과 맞먹거나 넘는다는 결과를 직접 제시해 같은 근거축을 뒷받침하지만, 독립적 반증이나 추가 증거는 아닙니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 171
+  },
+  {
+    "at": "2026-12-18T06:00:08.119+00:00",
+    "detail": "첫 번째 문장은 MSA 깊이가 약 30개 미만일 때 정확도가 크게 떨어지고, 100개 이상에서는 개선 폭이 작아지며, 이는 초기 단계에서 구조를 찾는 데 MSA 정보가 주로 필요하다는 해석을 제시한다. 두 번째 문장은 순환·합성곱을 제거하고 주의만으로 번역 모델을 구성했으며, 번역 품질 향상과 더 높은 병렬성, 더 짧은 학습 시간을 보고한다. 두 인용은 같은 ‘번역’ 명제를 직접 뒷받침하지는 않지만, 각각 모델 성능이 특정 입력 정보나 구조적 설계에 의해 어떻게 좌우되는지를 설명하는 보완적 근거로 묶을 수 있다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 172
+  },
+  {
+    "at": "2026-12-18T06:00:08.178+00:00",
+    "detail": "TARGET 0의 핵심은 순환·합성곱 없이 어텐션만으로 구성한 새로운 시퀀스 변환 아키텍처를 제안하고, 번역 과제에서 기존보다 더 나은 성능과 더 큰 병렬성/학습 효율을 보였다는 주장이다. SOURCE는 Llama 2의 학습 설정 설명으로, 트랜스포머를 채택했다고만 말하며 이 성능 비교나 아키텍처 제안의 정당화는 다루지 않는다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 173
+  },
+  {
+    "at": "2026-12-18T06:00:08.312+00:00",
+    "detail": "SOURCE는 자신들의 브랜치드 어텐션 설계 설명이며, TARGET 0의 ‘Transformer는 순환·합성곱 없이 오직 attention만으로 구성된다’는 주장과 같은 명제를 다루지 않습니다. TARGET 1의 복잡도 비교는 self-attention의 경로 길이와 연산량을 정리한 표인데, SOURCE는 그 비교를 반박하거나 그 전제(층 유형 비교, 제한적 self-attention 조건 등)를 겨냥하지 않습니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 174
+  },
+  {
+    "at": "2026-12-18T06:00:08.718+00:00",
+    "detail": "두 발췌는 각각 self-attention 기반 번역 모델의 병렬화·성능과 recurrent attention memory network의 end-to-end 학습·다중 hop 효과를 말할 뿐, 같은 테스트 가능한 주장에 대한 독립적 근거를 직접 맞대지 못합니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 175
+  },
+  {
+    "at": "2026-12-18T06:00:11.544+00:00",
+    "detail": "이 논문은 컷오프 5.0과 1.0의 기울기 클리핑을 채택했다고 서술하며, 이는 해당 타깃 논문의 기울기 클리핑 전략을 따르는 맥락이다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 176
+  },
+  {
+    "at": "2026-12-18T06:00:11.559+00:00",
+    "detail": "왼쪽 발췌는 주로 attention-enhanced seq2seq 문법 파싱 모델의 정확도, 데이터 효율성, 처리 속도를 말하며, 순환 구조 제거된 트랜스포머의 번역 성능이나 학습 병렬성에 대한 근거를 직접 제시하지 않습니다. 오른쪽 발췌는 LSTM이 기억을 통해 장거리 구조를 가진 복잡한 시퀀스를 생성할 수 있고 다음 단계 예측으로 학습된다는 점을 설명하지만, 이 역시 왼쪽 주장과 같은 질문에 대한 정밀한 대응으로 정렬되지 않습니다. 따라서 두 진술 사이에 명시적 지지나 보완 관계를 확인할 수 없어 unresolved가 타당합니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 177
+  },
+  {
+    "at": "2026-12-18T06:00:11.693+00:00",
+    "detail": "두 문헌은 같은 ‘번역/언어모델링’ 범주 안에서 서로 다른 보완적 메커니즘을 제시한다. 전자는 더 긴 컨텍스트 창이 더 긴 문서·대화 맥락을 처리하는 데 유리하고, 장문 벤치마크에서 개선과 일반 과제에서의 성능 유지가 있음을 보고한다. 후자는 희귀·미지 단어를 서브워드로 표현해 NMT가 개방 어휘 번역을 수행할 수 있으며, BPE가 기준선보다 성능을 높인다고 결론짓는다. 따라서 동일 주장이라기보다, 하나는 긴 입력 문맥의 이점, 다른 하나는 희귀어 처리 방식의 이점을 보여 주어 상호 보완 관계로 볼 수 있다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 178
+  },
+  {
+    "at": "2026-12-18T06:00:12.455+00:00",
+    "detail": "제시된 두 인용문은 모두 기계번역에서 신경망이 성능을 낼 수 있음을 보여 주지만, 하나는 부분단어/BPE를 통한 공개 어휘 번역이고 다른 하나는 고정 차원 벡터에 인코딩한 뒤 LSTM으로 목표 시퀀스를 복원하는 seq2seq입니다. 따라서 공통의 상위 주제는 있으나, 제안된 ‘supports’처럼 정확히 같은 주장에 대한 독립 증거로 맞물린다고 보기는 어렵고, 특히 트랜스포머의 ‘순환 구조 없이 병렬성을 확보’라는 쟁점은 두 문헌 어디에도 직접 제시되지 않습니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 179
+  },
+  {
+    "at": "2026-12-18T06:00:12.898+00:00",
+    "detail": "두 문헌은 모두 기계번역을 다루지만, 제시된 문구만으로는 동일한 정확한 주장에 대한 직접적 관계가 확인되지 않습니다. 첫 번째는 깊은 Transformer가 layer normalization과 이전 층 결합 전달 방식으로 Transformer-Big보다 우수할 수 있다는 자기 주장이고, 두 번째는 희귀·미지 단어를 서브워드로 인코딩해 개방 어휘 번역을 가능하게 하는 방법론 소개입니다. 따라서 한쪽이 다른 쪽을 지지·반박·보완한다고 볼 근거가 부족합니다.",
+    "label": "인용 행위와 추론 범위 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 180
+  },
+  {
+    "at": "2026-12-18T06:00:12.900+00:00",
+    "detail": "추가 검토 대상 10쌍",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 181
+  },
+  {
+    "at": "2026-12-18T06:00:14.832+00:00",
+    "detail": "왼쪽은 비전 Transformer(Swin)로, 순환·합성곱 배제나 번역 병렬성/학습시간에 대한 근거가 아니라 이미지 과제의 효율성과 성능을 말한다. 오른쪽만 번역에서 attention-only, 비순환·비합성곱, 병렬성, 학습 시간 절감을 직접 주장하므로 같은 정밀한 결론을 양쪽이 지지한다고 볼 수 없다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 182
+  },
+  {
+    "at": "2026-12-18T06:00:14.988+00:00",
+    "detail": "TARGET 0의 핵심은 순환·합성곱 없이 어텐션만으로 구성한 새로운 시퀀스 변환 아키텍처를 제안하고, 번역 과제에서 기존보다 더 나은 성능과 더 큰 병렬성/학습 효율을 보였다는 주장이다. SOURCE는 Llama 2의 학습 설정 설명으로, 트랜스포머를 채택했다고만 말하며 이 성능 비교나 아키텍처 제안의 정당화는 다루지 않는다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 183
+  },
+  {
+    "at": "2026-12-18T06:00:17.014+00:00",
+    "detail": "왼쪽은 객체 탐지에서 병렬 예측을 설명할 뿐, 번역 성능이나 학습 시간에 대한 근거를 주지 않고, 오른쪽은 recurrence·convolution 제거와 번역 실험 결과를 직접 말한다. 두 문장은 같은 세부 명제라기보다 서로 다른 과제의 일반적 유사성에 머문다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 184
+  },
+  {
+    "at": "2026-12-18T06:00:17.166+00:00",
+    "detail": "SOURCE는 자신들의 브랜치드 어텐션 설계 설명이며, TARGET 0의 ‘Transformer는 순환·합성곱 없이 오직 attention만으로 구성된다’는 주장과 같은 명제를 다루지 않습니다. TARGET 1의 복잡도 비교는 self-attention의 경로 길이와 연산량을 정리한 표인데, SOURCE는 그 비교를 반박하거나 그 전제(층 유형 비교, 제한적 self-attention 조건 등)를 겨냥하지 않습니다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 185
+  },
+  {
+    "at": "2026-12-18T06:00:17.281+00:00",
+    "detail": "두 글 모두 장문 입력에서 기존 방식의 병목을 지적하고, 이를 보완하는 더 선택적인 메커니즘을 제안한다는 점에서 공통 명제를 직접 뒷받침한다. 왼쪽은 시퀀스가 길어질수록 자기어텐션이 계산·메모리 병목이 된다는 결과를, 오른쪽은 고정 길이 압축형 인코더-디코더가 긴 문장에서 성능이 급격히 떨어지고 단어별 소프트 정렬이 이를 완화한다는 결과를 제시한다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 186
+  },
+  {
+    "at": "2026-12-18T06:00:19.086+00:00",
+    "detail": "원문은 Transformer가 recurrence와 convolution을 버리고 두 번역 과제에서 성능·병렬성·학습시간 이점을 보인다고 직접 말해, 제안의 핵심 명제는 지지된다. 그러나 제시된 두 문단 모두 후속 연구의 조건과 한계를 다루지 않으므로, ‘후속 연구에서 어떤 조건과 한계가 드러났는가’라는 확장된 결론은 이 인용만으로는 확인할 수 없다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 187
+  },
+  {
+    "at": "2026-12-18T06:00:19.549+00:00",
+    "detail": "left는 깊은 Transformer의 성능·학습속도 개선을 말할 뿐, target의 self-attention 복잡도나 병렬성 근거를 직접 뒷받침하지 않습니다. 반면 target은 recurrence와 convolution을 배제한 attention-only 설계와 더 높은 병렬화 가능성, 더 짧은 학습 시간을 명시합니다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 188
+  },
+  {
+    "at": "2026-12-18T06:00:19.823+00:00",
+    "detail": "제시된 두 인용문은 모두 기계번역에서 신경망이 성능을 낼 수 있음을 보여 주지만, 하나는 부분단어/BPE를 통한 공개 어휘 번역이고 다른 하나는 고정 차원 벡터에 인코딩한 뒤 LSTM으로 목표 시퀀스를 복원하는 seq2seq입니다. 따라서 공통의 상위 주제는 있으나, 제안된 ‘supports’처럼 정확히 같은 주장에 대한 독립 증거로 맞물린다고 보기는 어렵고, 특히 트랜스포머의 ‘순환 구조 없이 병렬성을 확보’라는 쟁점은 두 문헌 어디에도 직접 제시되지 않습니다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 189
+  },
+  {
+    "at": "2026-12-18T06:00:20.876+00:00",
+    "detail": "두 문헌 모두 Transformer 계열 번역 모델의 어텐션을 병렬/브랜치형으로 재구성해 BLEU 개선과 학습·수렴 시간 단축을 보고하므로, 제시된 공통 주장과 실제 결과가 일치한다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 190
+  },
+  {
+    "at": "2026-12-18T06:00:21.639+00:00",
+    "detail": "두 문헌은 모두 번역용 Transformer 계열 모델을 다루지만, 제시된 근거로는 동일한 정확한 주장에 대한 독립적 증거라고 보기 어렵습니다. 소스는 GShard의 자동 샤딩과 MoE Transformer의 대규모 다국어 학습 효율/성능을 말할 뿐, 순환 구조 제거 또는 attention 모듈의 병렬화에 대한 후속 한계 조건을 제시하지 않습니다. 타깃은 순차적 attention 모듈을 병렬 모듈로 바꾸어 학습 시간을 줄이고 BLEU를 개선했다는 별도 방법론을 설명하므로, 주장의 초점과 근거가 다릅니다.",
+    "label": "독립 근거 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "recheck",
+    "seq": 191
+  },
+  {
+    "at": "2026-12-18T06:00:21.640+00:00",
+    "detail": "문헌고찰에서 재인용한 결과를 독립 근거로 세지 않았는지 확인합니다.",
+    "label": "최종 근거 검토",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "verify",
+    "seq": 192
+  },
+  {
+    "at": "2026-12-18T06:00:21.640+00:00",
+    "detail": "문헌고찰·개관 논문이 포함되어 있습니다. 기존 결과를 재인용했을 가능성이 있어 독립적인 지지로 세지 않았습니다.",
+    "label": "독립 근거 판단 유보",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "verify",
+    "seq": 193
+  },
+  {
+    "at": "2026-12-18T06:00:21.640+00:00",
+    "detail": "독해 22편 · 검토 동의 10건 · 판단 유보 62건 · 미완료 비교 0건",
+    "label": "위키 작성 및 검증",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "publish",
+    "seq": 194
+  },
+  {
+    "at": "2026-12-18T06:00:22.767+00:00",
+    "detail": "보관한 본문과 근거 위치, 위키 파일을 검사합니다.",
+    "label": "원문 대조",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "verify",
+    "seq": 195
+  },
+  {
+    "at": "2026-12-18T06:00:35.505+00:00",
+    "detail": "독해 22편 · 검토 동의 10건 · 판단 유보 62건 · 미완료 비교 0건",
+    "label": "위키 검증 완료",
+    "notes": 22,
+    "pairs": 72,
+    "papers": 34,
+    "phase": "publish",
+    "seq": 196
+  }
+]

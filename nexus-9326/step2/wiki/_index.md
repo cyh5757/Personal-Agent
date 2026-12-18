@@ -1,0 +1,58 @@
+# 트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다는 근거는 무엇이며, 후속 연구에서 어떤 조건과 한계가 드러났는가?
+
+- [[relation-1]] — 보완 · 검토 동의 · 색인 #1 → #5
+- [[relation-2]] — 지지 · 검토 동의 · 색인 #15 → #1
+- [[relation-3]] — 문헌 소개 · 검토 동의 · 색인 #16 → #1
+- [[relation-4]] — 판단 유보 · 판단 유보 · 색인 #16 → #5
+- [[relation-5]] — 판단 유보 · 판단 유보 · 색인 #15 → #16
+- [[relation-6]] — 판단 유보 · 판단 유보 · 색인 #15 → #5
+- [[argument]] — 논증과 반례
+- [[category-1]] — 연구 범주 · 트랜스포머·자기주의
+- [[category-2]] — 연구 범주 · 순환신경망·시퀀스모델
+- [[category-3]] — 연구 범주 · 기억·주의 메커니즘
+- [[category-4]] — 연구 범주 · 시각·다중모달
+- [[category-5]] — 연구 범주 · 기초모형·대규모 사전학습
+- [[category-6]] — 연구 범주 · 기타 방법론
+- [[concept-1]] — 공통 개념 · 병렬화
+- [[concept-2]] — 공통 개념 · 장기 의존성
+- [[concept-3]] — 공통 개념 · 성능 향상
+- [[concept-4]] — 공통 개념 · 표현 학습
+- [[concept-5]] — 공통 개념 · 어텐션 가중치
+- [[concept-6]] — 공통 개념 · 인코더-디코더
+- [[concept-7]] — 공통 개념 · 희소성 대응
+- [[concept-8]] — 공통 개념 · 위치 정보
+- [[concept-9]] — 공통 개념 · 계층 구조
+- [[concept-10]] — 공통 개념 · 메모리 네트워크
+- [[concept-11]] — 공통 개념 · 스케일링
+- [[concept-12]] — 공통 개념 · 전이 학습
+- [[concept-13]] — 공통 개념 · 순환 구조 제거
+- [[concept-14]] — 공통 개념 · 문맥 처리
+- [[concept-15]] — 공통 개념 · 정렬
+- [[concept-16]] — 공통 개념 · 디코딩
+- [[ontology]] — 연구 범주와 개념
+- [[exploration]] — 탐색 이력과 남은 작업
+- [[escalations]] — 검토가 필요한 주장
+- [[next-question]] — 남은 연구 질문
+- [[reading-1]] — Attention Is All You Need
+- [[reading-2]] — Neural Machine Translation of Rare Words with Subword Units
+- [[reading-3]] — Parallel Attention Mechanisms in Neural Machine Translation
+- [[reading-4]] — Weighted Transformer Network for Machine Translation
+- [[work-w2626778328]] — Attention Is All You Need
+- [[work-w1525783482]] — Gradient Flow in Recurrent Nets: the Difficulty of Learning Long-Term Dependencies
+- [[work-w1793121960]] — End-To-End Memory Networks
+- [[work-w1810943226]] — Generating Sequences With Recurrent Neural Networks
+- [[work-w1816313093]] — Neural Machine Translation of Rare Words with Subword Units
+- [[work-w1844586848]] — Subpicotesla Diamond Magnetometry
+- [[work-w1869752048]] — Grammar as a Foreign Language
+- [[work-w3138516171]] — Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+- [[work-w3177828909]] — Highly accurate protein structure prediction with AlphaFold
+- [[work-w4312933868]] — High-Resolution Image Synthesis with Latent Diffusion Models
+- [[work-w3030520226]] — End-to-End Object Detection with Transformers
+- [[work-w2766453196]] — Graph Attention Networks
+- [[work-w4384918448]] — Llama 2: Open Foundation and Fine-Tuned Chat Models
+- [[work-w4389359680]] — Transformer-Based MUM-T Situation Awareness: Agent Status Prediction
+- [[work-w2898627924]] — Parallel Attention Mechanisms in Neural Machine Translation
+- [[work-w2767989436]] — Weighted Transformer Network for Machine Translation
+- [[work-w2888520903]] — Training Deeper Neural Machine Translation Models with Transparent Attention
+- [[work-w3182537783]] — Re-Transformer: A Self-Attention Based Model for Machine Translation
+- [[work-w3120942684]] — Attention Transformer Model for Translation of Similar Languages
