@@ -1,0 +1,156 @@
+# 트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다는 근거는 무엇이며, 후속 연구에서 어떤 조건과 한계가 드러났는가?
+
+- [[relation-1]] — 판단 유보 · 판단 유보 · 색인 #1 → #3
+- [[relation-2]] — 판단 유보 · 판단 유보 · 색인 #1 → #4
+- [[relation-3]] — 판단 유보 · 판단 유보 · 색인 #1 → #5
+- [[relation-4]] — 판단 유보 · 판단 유보 · 색인 #1 → #7
+- [[relation-5]] — 지지 · 판단 유보 · 색인 #8 → #1
+- [[relation-6]] — 판단 유보 · 판단 유보 · 색인 #9 → #1
+- [[relation-7]] — 지지 · 판단 유보 · 색인 #11 → #1
+- [[relation-8]] — 판단 유보 · 판단 유보 · 색인 #13 → #1
+- [[relation-9]] — 판단 유보 · 판단 유보 · 색인 #15 → #1
+- [[relation-10]] — 판단 유보 · 판단 유보 · 색인 #16 → #1
+- [[relation-11]] — 판단 유보 · 판단 유보 · 색인 #3 → #4
+- [[relation-12]] — 판단 유보 · 판단 유보 · 색인 #7 → #4
+- [[relation-13]] — 판단 유보 · 판단 유보 · 색인 #13 → #5
+- [[relation-14]] — 판단 유보 · 판단 유보 · 색인 #16 → #5
+- [[relation-15]] — 문헌 소개 · 검토 동의 · 색인 #5 → #20
+- [[relation-16]] — 지지 · 판단 유보 · 색인 #5 → #22
+- [[relation-17]] — 판단 유보 · 판단 유보 · 색인 #5 → #23
+- [[relation-18]] — 판단 유보 · 판단 유보 · 색인 #28 → #5
+- [[relation-19]] — 판단 유보 · 판단 유보 · 색인 #30 → #5
+- [[relation-20]] — 판단 유보 · 판단 유보 · 색인 #34 → #5
+- [[relation-21]] — 판단 유보 · 판단 유보 · 색인 #8 → #11
+- [[relation-22]] — 지지 · 검토 동의 · 색인 #15 → #16
+- [[relation-23]] — 판단 유보 · 판단 유보 · 색인 #22 → #20
+- [[relation-24]] — 문헌 소개 · 검토 동의 · 색인 #23 → #20
+- [[relation-25]] — 판단 유보 · 판단 유보 · 색인 #28 → #20
+- [[relation-26]] — 문헌 소개 · 판단 유보 · 색인 #23 → #22
+- [[relation-27]] — 문헌 소개 · 판단 유보 · 색인 #25 → #22
+- [[relation-28]] — 보완 · 판단 유보 · 색인 #26 → #22
+- [[relation-29]] — 판단 유보 · 판단 유보 · 색인 #28 → #22
+- [[relation-30]] — 지지 · 판단 유보 · 색인 #30 → #22
+- [[relation-31]] — 판단 유보 · 판단 유보 · 색인 #34 → #22
+- [[relation-32]] — 판단 유보 · 판단 유보 · 색인 #26 → #23
+- [[relation-33]] — 보완 · 판단 유보 · 색인 #27 → #23
+- [[relation-34]] — 판단 유보 · 판단 유보 · 색인 #28 → #23
+- [[relation-35]] — 지지 · 판단 유보 · 색인 #30 → #23
+- [[relation-36]] — 판단 유보 · 판단 유보 · 색인 #34 → #23
+- [[relation-37]] — 판단 유보 · 판단 유보 · 색인 #25 → #26
+- [[relation-38]] — 지지 · 판단 유보 · 색인 #25 → #28
+- [[relation-39]] — 지지 · 판단 유보 · 색인 #26 → #28
+- [[relation-40]] — 판단 유보 · 판단 유보 · 색인 #30 → #28
+- [[relation-41]] — 보완 · 검토 동의 · 색인 #31 → #28
+- [[relation-42]] — 관점 차이 · 판단 유보 · 색인 #30 → #34
+- [[relation-43]] — 조건 한정 · 판단 유보 · 색인 #31 → #34
+- [[relation-44]] — 지지 · 판단 유보 · 색인 #28 → #1
+- [[relation-45]] — 지지 · 판단 유보 · 색인 #27 → #1
+- [[relation-46]] — 판단 유보 · 판단 유보 · 색인 #4 → #20
+- [[relation-47]] — 판단 유보 · 판단 유보 · 색인 #3 → #20
+- [[relation-48]] — 판단 유보 · 판단 유보 · 색인 #22 → #4
+- [[relation-49]] — 판단 유보 · 판단 유보 · 색인 #7 → #22
+- [[relation-50]] — 판단 유보 · 판단 유보 · 색인 #24 → #25
+- [[relation-51]] — 판단 유보 · 판단 유보 · 색인 #24 → #16
+- [[relation-52]] — 판단 유보 · 판단 유보 · 색인 #25 → #23
+- [[relation-53]] — 지지 · 판단 유보 · 색인 #26 → #15
+- [[relation-54]] — 판단 유보 · 판단 유보 · 색인 #26 → #31
+- [[relation-55]] — 판단 유보 · 판단 유보 · 색인 #27 → #16
+- [[relation-56]] — 판단 유보 · 판단 유보 · 색인 #8 → #27
+- [[relation-57]] — 판단 유보 · 판단 유보 · 색인 #28 → #16
+- [[relation-58]] — 보완 · 검토 동의 · 색인 #28 → #34
+- [[relation-59]] — 판단 유보 · 판단 유보 · 색인 #30 → #31
+- [[relation-60]] — 판단 유보 · 판단 유보 · 색인 #9 → #30
+- [[relation-61]] — 문헌 소개 · 판단 유보 · 색인 #34 → #15
+- [[relation-62]] — 지지 · 판단 유보 · 색인 #31 → #5
+- [[relation-63]] — 판단 유보 · 판단 유보 · 색인 #15 → #5
+- [[relation-64]] — 판단 유보 · 판단 유보 · 색인 #24 → #3
+- [[relation-65]] — 판단 유보 · 판단 유보 · 색인 #3 → #23
+- [[relation-66]] — 판단 유보 · 판단 유보 · 색인 #7 → #23
+- [[relation-67]] — 판단 유보 · 판단 유보 · 색인 #13 → #8
+- [[relation-68]] — 판단 유보 · 판단 유보 · 색인 #9 → #31
+- [[relation-69]] — 판단 유보 · 판단 유보 · 색인 #11 → #28
+- [[relation-70]] — 판단 유보 · 판단 유보 · 색인 #11 → #15
+- [[relation-71]] — 판단 유보 · 판단 유보 · 색인 #13 → #16
+- [[relation-72]] — 관점 차이 · 판단 유보 · 색인 #23 → #4
+- [[argument]] — 논증과 반례
+- [[category-1]] — 연구 범주 · 모델 구조
+- [[category-2]] — 연구 범주 · 학습 동역학
+- [[category-3]] — 연구 범주 · 번역 및 생성
+- [[category-4]] — 연구 범주 · 효율성과 확장성
+- [[category-5]] — 연구 범주 · 응용 및 전이
+- [[category-6]] — 연구 범주 · 비교·한계
+- [[concept-1]] — 공통 개념 · 어텐션
+- [[concept-2]] — 공통 개념 · 순환 신경망
+- [[concept-3]] — 공통 개념 · 트랜스포머
+- [[concept-4]] — 공통 개념 · 장기 의존성
+- [[concept-5]] — 공통 개념 · 병렬화
+- [[concept-6]] — 공통 개념 · 인코더-디코더
+- [[concept-7]] — 공통 개념 · 자기어텐션
+- [[concept-8]] — 공통 개념 · 멀티헤드
+- [[concept-9]] — 공통 개념 · 위치 인코딩
+- [[concept-10]] — 공통 개념 · 스케일링
+- [[concept-11]] — 공통 개념 · 희귀어 처리
+- [[concept-12]] — 공통 개념 · 아키텍처 깊이
+- [[concept-13]] — 공통 개념 · 조건부 계산
+- [[concept-14]] — 공통 개념 · 메모리 네트워크
+- [[concept-15]] — 공통 개념 · 그래프 신경망
+- [[ontology]] — 연구 범주와 개념
+- [[exploration]] — 탐색 이력과 남은 작업
+- [[escalations]] — 검토가 필요한 주장
+- [[next-question]] — 남은 연구 질문
+- [[reading-1]] — Attention Is All You Need
+- [[reading-2]] — End-To-End Memory Networks
+- [[reading-3]] — Generating Sequences With Recurrent Neural Networks
+- [[reading-4]] — Neural Machine Translation of Rare Words with Subword Units
+- [[reading-5]] — Grammar as a Foreign Language
+- [[reading-6]] — Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+- [[reading-7]] — Highly accurate protein structure prediction with AlphaFold
+- [[reading-8]] — End-to-End Object Detection with Transformers
+- [[reading-9]] — Llama 2: Open Foundation and Fine-Tuned Chat Models
+- [[reading-10]] — Parallel Attention Mechanisms in Neural Machine Translation
+- [[reading-11]] — Weighted Transformer Network for Machine Translation
+- [[reading-12]] — On the difficulty of training Recurrent Neural Networks
+- [[reading-13]] — Sequence to Sequence Learning with Neural Networks
+- [[reading-14]] — Neural Machine Translation by Jointly Learning to Align and Translate
+- [[reading-15]] — Transformers in Time Series: A Survey
+- [[reading-16]] — A survey of transformers
+- [[reading-17]] — GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding
+- [[reading-18]] — Deep Modular Co-Attention Networks for Visual Question Answering
+- [[reading-19]] — Learning Deep Transformer Models for Machine Translation
+- [[reading-20]] — Shallow-to-Deep Training for Neural Machine Translation
+- [[reading-21]] — Very Deep Transformers for Neural Machine Translation
+- [[reading-22]] — Depth Growing for Neural Machine Translation
+- [[work-w2626778328]] — Attention Is All You Need
+- [[work-w1525783482]] — Gradient Flow in Recurrent Nets: the Difficulty of Learning Long-Term Dependencies
+- [[work-w1793121960]] — End-To-End Memory Networks
+- [[work-w1810943226]] — Generating Sequences With Recurrent Neural Networks
+- [[work-w1816313093]] — Neural Machine Translation of Rare Words with Subword Units
+- [[work-w1844586848]] — Subpicotesla Diamond Magnetometry
+- [[work-w1869752048]] — Grammar as a Foreign Language
+- [[work-w3138516171]] — Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+- [[work-w3177828909]] — Highly accurate protein structure prediction with AlphaFold
+- [[work-w4312933868]] — High-Resolution Image Synthesis with Latent Diffusion Models
+- [[work-w3030520226]] — End-to-End Object Detection with Transformers
+- [[work-w2766453196]] — Graph Attention Networks
+- [[work-w4384918448]] — Llama 2: Open Foundation and Fine-Tuned Chat Models
+- [[work-w4389359680]] — Transformer-Based MUM-T Situation Awareness: Agent Status Prediction
+- [[work-w2898627924]] — Parallel Attention Mechanisms in Neural Machine Translation
+- [[work-w2767989436]] — Weighted Transformer Network for Machine Translation
+- [[work-w2888520903]] — Training Deeper Neural Machine Translation Models with Transparent Attention
+- [[work-w3182537783]] — Re-Transformer: A Self-Attention Based Model for Machine Translation
+- [[work-w3120942684]] — Attention Transformer Model for Translation of Similar Languages
+- [[work-w1815076433]] — On the difficulty of training Recurrent Neural Networks
+- [[work-w2107878631]] — Learning long-term dependencies with gradient descent is difficult
+- [[work-w2130942839]] — Sequence to Sequence Learning with Neural Networks
+- [[work-w2133564696]] — Neural Machine Translation by Jointly Learning to Align and Translate
+- [[work-w4385763767]] — Transformers in Time Series: A Survey
+- [[work-w3171649327]] — A survey of transformers
+- [[work-w3040573126]] — GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding
+- [[work-w2966683369]] — Deep Modular Co-Attention Networks for Visual Question Answering
+- [[work-w2963542740]] — Learning Deep Transformer Models for Machine Translation
+- [[work-w3031696893]] — Attention in Natural Language Processing
+- [[work-w3102816807]] — Shallow-to-Deep Training for Neural Machine Translation
+- [[work-w3066373881]] — Very Deep Transformers for Neural Machine Translation
+- [[work-w2897983179]] — Neural Machine Translation with Deep Attention
+- [[work-w3202484768]] — Deep Transformer modeling via grouping skip connection for neural machine translation
+- [[work-w2964093309]] — Depth Growing for Neural Machine Translation

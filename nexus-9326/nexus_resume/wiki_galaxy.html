@@ -1,0 +1,675 @@
+<style>
+body:has(#nxSpace:not([hidden])){overflow:hidden}
+#nxSpace{position:fixed;inset:0;z-index:99999;background:#070a13;color:#e9eef9;font:14px/1.5 "Pretendard","Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.01em;color-scheme:dark;--rule:#283043;--mut:#a5b0c6;--surface:rgba(17,22,35,.96);--mint:#89e5d3;isolation:isolate;text-align:left;word-break:keep-all}
+#nxSpace [hidden],#nxSpace[hidden]{display:none!important}
+#nxSpace *{box-sizing:border-box}
+#nxSpace :is(a,button){cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:550;text-align:left;text-decoration:none;letter-spacing:inherit;background:none;border:none;color:#d2dbea;padding:7px 10px;border-radius:7px;min-height:33px}
+#nxSpace :is(button,a):hover,#nxSpace [aria-pressed=true]{background:#293449;color:white}
+#nxSpace :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#nxSpace .nxTop{height:62px;padding:0 20px;display:flex;align-items:center;gap:14px;background:#0f1320;border-bottom:1px solid var(--rule);position:relative;z-index:3}
+#nxSpace .nxWord{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:750;font-size:17px;letter-spacing:.04em}
+#nxSpace .nxTop strong{font-size:15px;padding-left:16px;border-left:1px solid #394154;letter-spacing:-.02em}
+#nxSpace .nxTop a{white-space:nowrap}
+#nxSpace .nxSearch{flex:1;max-width:430px;margin:0 auto;position:relative;display:flex;align-items:center}
+#nxSpace .nxSearch input{width:100%;color:#e2e9f7;border:1px solid #343e55;border-radius:8px;padding:9px 14px 9px 36px;background:#171d2b;font:inherit;min-height:36px}
+#nxSpace .nxSearch svg{position:absolute;left:11px;pointer-events:none}
+#nxSpace .nxBox{background:var(--surface);border:1px solid #30384b;border-radius:13px;box-shadow:0 14px 34px #0004}
+#nxSpace #nxHits{position:absolute;top:45px;width:100%;max-height:54vh;overflow:auto;padding:6px}
+#nxSpace #nxHits button{width:100%;justify-content:flex-start;line-height:1.45;font-size:13px}
+#nxSpace #nxCanvas{display:block;position:absolute;inset:62px 0 0;width:100%;height:calc(100% - 62px);touch-action:none;cursor:grab;max-width:none;background:radial-gradient(ellipse at 57% 49%,#0f1427 0,#090c19 52%,#050710 92%)}
+#nxSpace #nxSettings{position:absolute;left:18px;top:82px;width:225px;max-height:calc(100% - 103px);overflow:auto;padding:15px;scrollbar-width:thin;scrollbar-color:#37435e transparent}
+#nxSpace .nxHead{display:flex;align-items:center;justify-content:space-between;font-weight:680;font-size:15px}
+#nxSpace .nxHead button{font-size:18px;width:27px;height:27px;min-height:26px;padding:0;color:var(--mut)}
+#nxSpace small{font-size:12px;color:var(--mut);display:block}
+#nxSpace #nxSettings details{border-top:1px solid var(--rule);margin:12px 0 0;padding:11px 0 0}
+#nxSpace summary{font-size:13px;cursor:pointer;list-style:none;color:#e6ecf9;font-weight:650}
+#nxSpace summary:after{content:"＋";float:right;color:var(--mut)}
+#nxSpace details[open] summary{margin-bottom:8px}
+#nxSpace details[open] summary:after{content:"−"}
+#nxSpace #nxSettings button.nxFilter{padding:4px 2px;min-height:26px;width:100%;font-size:12.5px;text-align:left;justify-content:flex-start;gap:8px;background:none;font-weight:450}
+#nxSpace .nxFilter i{height:8px;width:8px;border-radius:50%;background:var(--hue);box-shadow:0 0 9px var(--hue);flex-shrink:0}
+#nxSpace #nxSettings .nxFilter[aria-pressed=false]{opacity:.48}
+#nxSpace #nxSettings .nxFilter:hover{text-decoration:underline}
+#nxSpace .nxFilter b{margin-left:auto;color:#adbbd0;font:12px 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+#nxSpace #nxRelations i{border-radius:2px;width:14px;height:2px;box-shadow:none}
+#nxSpace label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#d1dbed;margin:7px 0;line-height:1.5}
+#nxSpace input[type=checkbox]{margin:0;accent-color:var(--mint);width:14px;height:14px}
+#nxSpace input[type=range]{accent-color:#aabfe8;width:100%;height:13px;margin:0;cursor:pointer}
+#nxSpace #nxReset{border:1px solid #383f53;width:100%;margin-top:13px;font-size:12px;color:var(--mut)}
+#nxSpace .nxTools{position:absolute;right:20px;bottom:20px;display:flex;padding:3px;border-radius:10px;align-items:center;z-index:1}
+#nxSpace .nxTools button{font-size:18px;min-width:34px;padding:4px}
+#nxSpace .nxTools #nxFit{font-size:12px;min-width:53px}
+#nxSpace #nxFilterOpen{position:absolute;left:16px;top:80px;background:#151d2e;border:1px solid #35415b}
+#nxSpace #nxCaption{position:absolute;left:270px;top:84px;font-size:13px;pointer-events:none;color:#a6b3cd;text-shadow:0 1px 4px #000}
+#nxSpace #nxCaption b{color:#edf2ff;font-weight:650;display:block;font-size:16px;margin-bottom:3px}
+#nxSpace #nxFoot{position:absolute;left:268px;right:168px;bottom:25px;text-align:center;color:#9aa8c0;pointer-events:none;font-size:12px;text-shadow:0 1px 5px #000}
+#nxSpace #nxTip{padding:10px 13px;max-width:min(330px,75vw);border-radius:7px;position:absolute;pointer-events:none;z-index:2;font-size:13px;line-height:1.6}
+#nxSpace #nxPanel{position:absolute;top:82px;right:18px;width:min(350px,calc(100% - 32px));max-height:calc(100% - 167px);overflow:auto;padding:18px;z-index:2;scrollbar-width:thin;scrollbar-color:#37435e transparent}
+#nxSpace #nxPanel h2{font-size:19px;margin:10px 0 7px;color:white;line-height:1.35;word-break:normal}
+#nxSpace #nxPanel p{font-size:13px;line-height:1.72;color:#c5d0e6;margin:10px 0;text-wrap:pretty}
+#nxSpace #nxPanel a{width:100%;font-size:13px;border:1px solid #323f55;margin-top:6px;justify-content:flex-start}
+#nxSpace #nxPanel a:first-of-type{color:var(--mint)}
+#nxSpace #nxPanel a span{display:block;font-size:12px;line-height:1.5}
+#nxSpace #nxPanel .nxLink{display:block;border:none;border-top:1px solid var(--rule);border-radius:0;padding:9px 1px;color:#dde6f6;font-weight:400}
+#nxSpace #nxPanel .nxLink b{display:block;margin-bottom:4px}
+#nxSpace #nxPanel h3{margin:18px 0 7px;font-size:14px;color:white}
+@media(max-width:900px){#nxSpace .nxTop{gap:6px;padding:0 10px}#nxSpace .nxTop strong,#nxSpace .nxTop .nxWide{display:none}#nxSpace #nxSettings{z-index:2}#nxSpace #nxCaption{right:16px;left:116px;top:82px;font-size:11px;text-align:right}#nxSpace #nxCaption b{font-size:13px}#nxSpace #nxFoot{left:15px;right:170px;text-align:left;bottom:19px}#nxSpace #nxPanel{max-height:58%;top:auto;bottom:73px}}
+@media(max-width:590px){#nxSpace .nxWord span{display:none}#nxSpace .nxTop a{font-size:13px;padding:5px}#nxSpace .nxSearch{min-width:40px}#nxSpace .nxSearch input{font-size:12px;padding-left:31px}#nxSpace #nxHits{width:calc(100vw - 70px)}#nxSpace #nxFoot{font-size:11px}#nxSpace #nxCaption b{display:none}}
+#nxSpace #nxPanel{width:min(425px,calc(100% - 32px));padding:0 21px 20px;overscroll-behavior:contain}
+#nxSpace #nxPanel .nxHead{position:sticky;top:0;padding:13px 0;background:#111623;z-index:1;color:#adbbd3;font-size:13px}
+#nxSpace #nxPanel h2{margin-top:3px;font-size:21px;letter-spacing:-.03em}
+#nxSpace #nxPanel .nxHead button{width:auto;padding:4px 7px}
+#nxSpace #nxPanel .nxLead{border-left:2px solid var(--mint);padding-left:13px;font-size:14px;color:#e5eaf7;margin:8px 0 14px}
+#nxSpace #nxPanel .nxSteps{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;gap:3px;align-items:center;text-align:center;color:#8194b3;margin:16px 0 14px}
+#nxSpace .nxSteps button,#nxSpace .nxSteps div{display:block;font-size:12px;background:#1d2639;border-radius:7px;padding:8px 2px;text-align:center}
+#nxSpace .nxSteps b{display:block;font-size:17px;color:#cddaff}
+#nxSpace .nxSteps div b{color:var(--mint)}
+#nxSpace #nxPanel table{width:100%;border-collapse:collapse;font-size:13px;color:#c9d3e5;margin:8px 0}
+#nxSpace #nxPanel td,#nxSpace #nxPanel th{text-align:left;background:none;border:0;border-top:1px solid #2a3549;padding:9px 0;vertical-align:top;line-height:1.65}
+#nxSpace #nxPanel th{color:#a6bbdb;width:54px}
+#nxSpace #nxPanel details{margin-top:11px;padding:9px 0;border-top:1px solid var(--rule)}
+#nxSpace #nxPanel summary{color:#bbcef1}
+#nxSpace #nxPanel blockquote{margin:6px 0;font:15px/1.55 Georgia,serif;color:#c9d4e9}
+#nxSpace #nxPanel .nxPaper{width:100%;text-align:left;display:block;font-size:13px;border-top:1px solid var(--rule);padding:9px 4px}
+#nxSpace .nxThumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#nxSpace .nxThumbs button{display:block;font-size:12px;padding:0;overflow:hidden;border:1px solid var(--rule)}
+#nxSpace .nxThumbs img{display:block;width:100%;height:89px;object-fit:contain;background:white}
+#nxSpace .nxThumbs span{display:block;padding:5px 8px}
+#nxSpace dialog{padding:10px 15px;max-width:95vw;border:1px solid var(--rule);border-radius:12px;background:#141b28;color:white}
+#nxSpace dialog img{display:block;max-width:89vw;max-height:79vh}
+#nxSpace dialog::backdrop{background:#040711d9}
+#nxSpace .nxTools{z-index:4}
+#nxSpace .nxTools button{min-width:38px;height:36px}
+#nxSpace #nxAround{font-size:12px;color:#8fe4d8}
+@media(max-width:900px){#nxSpace #nxPanel{max-height:48%;bottom:74px;right:12px;left:auto}#nxSpace #nxFoot{display:none}}
+@keyframes revealDetails{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+@keyframes revealProof{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ #nxSpace #nxPanel:not([hidden]),#paper:not([hidden]),#conversation:not([hidden]){animation:revealDetails .32s cubic-bezier(.2,.75,.22,1)}
+ #nxSpace #nxPanel .nxLead,#nxSpace .nxThumbs,#article .flowStrip,#article .figures,.flowPanel,.duel .side,.answer,.judgment{animation:revealProof .28s .09s ease-out both}
+ #nxSpace .nxThumbs,#article .figures,.duel .source{animation-delay:.15s}
+ #nxSpace .nxTools button,.zoom button,.figures img,#nxSpace .nxThumbs img,.flowNode,.paperTabs button{transition:transform .18s ease,background .18s,border-color .18s}
+ #nxSpace .nxTools button:active,.zoom button:active{transform:scale(.91)}
+ .figures button:hover img,#nxSpace .nxThumbs button:hover img{transform:scale(1.045)}
+ .flowNode:hover{transform:translateX(2px);border-color:#7d86b4}
+}
+#nxSpace .nxTools,.zoom{background:#121928f5;box-shadow:0 3px 15px #01040955;font-variant-numeric:tabular-nums}
+#nxSpace .nxTools button:hover,.zoom button:hover{background:#26354a;color:#97f3db}
+#nxSpace .nxTools #nxFit{color:#d9e5ff;font-variant-numeric:tabular-nums}
+#nxSpace .layoutChoices{display:flex;align-items:center;padding:3px;background:#101727f2;border:1px solid #303b52;pointer-events:auto;border-radius:9px;gap:2px}
+#nxSpace .layoutChoices button{display:flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap;height:30px;padding:0 10px;font-size:12px;color:#a6b6d0;border-radius:6px}
+#nxSpace .layoutChoices button[aria-pressed=true]{color:var(--mint);background:#21383e}
+#nxSpace .layoutChoices button:hover{color:#fff}
+#nxSpace .layoutChoices svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.6;fill:none}
+@media(max-width:750px){#nxSpace .layoutChoices button{padding:0 6px;font-size:11px}#nxSpace .layoutChoices svg{display:none}}
+#nxSpace .layoutChoices{position:absolute;bottom:21px;left:270px;z-index:1}
+#nxSpace .layoutChoices button{min-width:0;border:0;padding:0 9px}
+#nxSpace #nxFoot{display:none}
+@media(max-width:1060px){#nxSpace .layoutChoices svg{display:none}}
+@media(max-width:900px){#nxSpace .layoutChoices{left:10px;bottom:22px}#nxSpace .layoutChoices button{padding:0 5px}}
+@media(max-width:530px){#nxSpace .layoutChoices{bottom:68px}#nxSpace:has(#nxPanel:not([hidden])) .layoutChoices{display:none}}
+</style>
+<div id="nxSpace" hidden aria-label="논문 지식 그래프" role="region">
+<div class="nxTop">
+<div class="nxWord"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#99eadb" fill="none" stroke-width="1.6"><path d="M6 24V9L20 5 26 21 13 27 6 9 26 21"/><circle cx="6" cy="9" r="3" fill="#99eadb"/><circle cx="26" cy="21" r="3" fill="#99eadb"/><circle cx="20" cy="5" r="2.5" fill="#0f1320"/></g></svg><span>NEXUS</span><strong>논문 그래프</strong></div>
+<div class="nxSearch"><svg width="16" height="16" fill="none" stroke="#abb8d1" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="nxFind" type="search" autocomplete="off" aria-label="논문, 저자, 개념 검색" placeholder="논문, 저자, 개념 검색"><div id="nxHits" class="nxBox" hidden></div></div>
+<a href="#argument">논증 행렬</a><a href="#coverage">원문 현황</a><a class="nxWide" href="#tasks">실행 기록</a>
+</div>
+<canvas id="nxCanvas" aria-label="색상은 연구 범주, 원 크기는 연결 수입니다. 논문을 선택하면 근거를 확인할 수 있습니다. 키보드 사용자는 검색 또는 논증 행렬로 이동하세요."></canvas>
+<div id="nxCaption"><b></b><span></span></div>
+<button id="nxFilterOpen" hidden>☰　필터</button>
+<div id="nxSettings" class="nxBox">
+<div class="nxHead">그래프 설정<button id="nxCollapse" aria-label="설정 접기">−</button></div>
+<small id="nxStats"></small>
+<details open><summary>연구 범주</summary><div id="nxCats"></div></details>
+<details open><summary>검토를 통과한 논증</summary><div id="nxRelations"></div></details>
+<details open><summary>표시할 연결</summary>
+<label><input id="nxIndex" type="checkbox">서지 인용과 관련 후보</label>
+<label><input id="nxTerms" type="checkbox">공통 개념과 근거 위치</label>
+<label><input id="nxUndecided" type="checkbox">판단 유보</label>
+<label><input id="nxLabels" type="checkbox" checked>주요 논문 이름</label></details>
+<details><summary>배치와 크기</summary>
+<label for="nxSpread">논문 사이 거리</label><input id="nxSpread" type="range" min="45" max="200" value="100">
+<label for="nxSize">논문 크기</label><input id="nxSize" type="range" min="50" max="190" value="100">
+<label for="nxOpacity">연결선 밝기</label><input id="nxOpacity" type="range" min="25" max="220" value="100"></details>
+<button id="nxReset">초기 상태로 돌아가기</button>
+</div>
+<div id="nxPanel" class="nxBox" hidden></div><div id="nxTip" class="nxBox" hidden></div>
+<div id="nxFoot">원은 논문, 마름모는 개념, 작은 점은 근거 위치입니다. 휠로 확대하고 끌어서 이동하세요.</div>
+<div class="layoutChoices" role="group" aria-label="논문 지도 배치">
+<button id="nxgalaxy" title="논문 사이의 연결과 연구 범주에 따라 자유롭게 배치" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="9" r="2"/><circle cx="14" cy="5" r="2"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="1.6"/><path d="m7 8 5-2m3 1 2 6M7 10l8 5m-7 4 7-2M5 11l1 6"/></svg>우주형</button>
+<button id="nxradial" title="기준 논문을 가운데 두고 원형으로 배치" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6M6 6l4 4m4 4 4 4M6 18l4-4m4-4 4-4"/></svg>방사형</button>
+<button id="nxyears" title="발표 연도별로 모아 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h3m3 0h3m-9 3h3"/></svg>연도별</button>
+<button id="nxfall" title="위에서 아래로 발표 연도순" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h6v5h7v5h6M2 10v9m-2-3 2 3 3-3"/></svg>폭포형</button>
+<button id="nxtree" title="기준 논문부터 연결 단계별로 위로 펼치기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 19v-8M4 7v4h16V7"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="19" r="2"/></svg>상향 트리</button></div>
+<div class="nxBox nxTools"><button id="nxAround" hidden>주변 맞춤</button><button id="nxOut" aria-label="축소">−</button><button id="nxFit" title="전체 맞춤">100%</button><button id="nxIn" aria-label="확대">＋</button></div>
+</div>
+
+
+<script>
+(()=>{
+'use strict';
+const S=window.nexusStudy;if(!S||S.version!==4)return;
+const el=id=>document.getElementById("nx"+id),box=el("Space"),cv=el("Canvas"),ctx=cv.getContext("2d"),tip=el("Tip"),panel=el("Panel"),side=el("Settings");
+const colors=['#83baff','#fb93c3','#5ce0c3','#f6cf74','#b097ff','#ff997e','#b2df80','#81e8f8','#8290aa'];
+const types={supports:['지지','#62edb8'],complements:['보완','#80caff'],refutes:['반박','#ff697e'],extends:['확장','#bd98ff'],qualifies:['조건 한정','#ffd16a'],contrasts:['관점 차이','#ff9e77'],reports:['문헌 소개','#92a5ba']};
+const notes=new Map(S.readings.map(n=>[n.linked_work,n])),cats=[...S.ontology.categories,'서지 정보만'],status=new Map(S.coverage.map(c=>[c.id,c]));
+const papers=S.graph.nodes.map((n,i)=>{let note=notes.get(n.id),c=note?cats.indexOf(note.category):cats.length-1;
+ return {id:n.id,n,year:n.year,note,i,c,col:colors[note?c:8],title:n.title,rank:0,rels:[],kind:0}});
+const byId=new Map(papers.map(p=>[p.id,p])),root=byId.get(S.graph.seed);
+const links=S.graph.edges.map(e=>({a:byId.get(e.source),b:byId.get(e.target),type:e.kind}));
+links.forEach(e=>{e.a.rank++;e.b.rank++});
+const rels=S.relations.map((r,i)=>({a:byId.get(r.source),b:byId.get(r.target),type:r.accepted?r.kind:'defer',r,i}));
+rels.forEach(e=>{for(const p of [e.a,e.b]){p.rels.push(e);if(e.r.accepted)p.rank+=2}});
+const terms=S.ontology.concepts.map((t,i)=>({kind:1,i,title:t,members:papers.filter(p=>p.note?.concepts.includes(t)),col:'#cbd2ff'})).filter(t=>t.members.length);
+const cluster=cats.map((c,i)=>papers.filter(p=>p.c===i)).filter(g=>g.length);
+el('Index').checked=true;
+const catSet=new Set(cats),relSet=new Set(Object.keys(types)),toggle=key=>el(key).checked;
+let w,h,left,unit,ox=0,oy=0,scale=1,hover=null,selection=null,drag=null,regions=[],lines=[],shown=[],visible=[],pool=[];
+const TAU=2*Math.PI,clamp=(v,l,u)=>Math.min(u,Math.max(l,v)),polar=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+function add(parent,tag,text,cls){const c=document.createElement(tag);c.textContent=text||'';if(cls)c.className=cls;parent.append(c);return c}
+function ref(parent,href,label,cls){let x=add(parent,'a',label,cls);x.href=href;return x}
+function short(p){return (p.n.authors[0]||p.title).split(' ').at(-1)+' '+(p.n.year||'')}
+function filter(id,name,label,color,num,set){
+ if(!num)return;
+ const b=add(el(id),'button');b.className='nxFilter';b.setAttribute('aria-pressed','true');
+ add(b,'i').style.setProperty('--hue',color);add(b,'span',label);add(b,'b',num);
+ b.onclick=()=>{if(set.has(name))set.delete(name);else set.add(name);b.setAttribute('aria-pressed',set.has(name));
+ if(id==='Relations'){el('Index').checked=false;el('Terms').checked=false}
+ clear();paint()};
+}
+cats.forEach((c,i)=>filter('Cats',c,c,colors[i===cats.length-1?8:i],papers.filter(p=>p.c===i).length,catSet));
+Object.entries(types).forEach(([k,[name,col]])=>filter('Relations',k,name,col,rels.filter(e=>e.type===k).length,relSet));
+el('Stats').textContent='논문 '+papers.length+'편　원문 '+notes.size+'편';
+function place(){
+ const spread=+el('Spread').value/100;
+ cluster.forEach((group,i)=>{
+   const [x,y]=polar(i*TAU/cluster.length-1.85,cluster.length>1?.56:0);
+   group.sort((a,b)=>b.rank-a.rank);
+   group.forEach((p,j)=>{
+    const [dx,dy]=polar(j*2.39996+i,.11*Math.sqrt(j));
+    Object.assign(p,{cx:x,cy:y,x:x+dx,y:y+dy,vx:0,vy:0});
+   });
+ });
+ root.x=root.y=0;
+ const bonds=links.concat(rels.filter(e=>e.r.accepted));
+ for(let step=0;step<180;step++){
+   for(let i=0;i<papers.length;i++){
+     const a=papers[i];
+     a.vx+=(a.cx-a.x)*.026;a.vy+=(a.cy-a.y)*.026;
+     for(let j=0;j<i;j++){
+       const b=papers[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||.001;
+       const push=spread*(.000093/(d*d+.002)+Math.max(.157-d,0)*.28)/d;
+       a.vx+=dx*push;a.vy+=dy*push;b.vx-=dx*push;b.vy-=dy*push;
+     }
+   }
+   bonds.forEach(({a,b})=>{
+     const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.001;
+     const force=(d-.26)*.0045/d;
+     a.vx+=dx*force;a.vy+=dy*force;b.vx-=dx*force;b.vy-=dy*force;
+   });
+   papers.forEach(p=>{
+     if(p===root)return;
+     p.x+=clamp(p.vx,-.07,.07);p.y+=clamp(p.vy,-.07,.07);p.vx*=.56;p.vy*=.56;
+   });
+ }
+ const max=Math.max(.8,...papers.map(p=>Math.hypot(p.x,p.y)));
+ papers.forEach(p=>{p.x/=max;p.y/=max});
+ terms.forEach((t,i)=>{
+   const [dx,dy]=polar(i*2.39996,.19+((i*7)%9)*.046);
+   t.x=dx+t.members.reduce((v,p)=>v+p.x,0)/t.members.length*.56;
+   t.y=dy+t.members.reduce((v,p)=>v+p.y,0)/t.members.length*.56;
+ });
+}
+function resize(){
+ if(box.hidden)return;
+ w=cv.clientWidth;h=cv.clientHeight;
+ const density=Math.min(2,devicePixelRatio||1);cv.width=w*density;cv.height=h*density;ctx.setTransform(density,0,0,density,0,0);
+ left=side.hidden||w<900?0:240;
+ unit=Math.min((w-left)*.426,h*.409);
+ if(selection)centerSelection();else paint();
+}
+// Retarget from the pixels currently on screen, including partial wheel/selection moves.
+function mapMotion(frame,items,zoomValue,radius){
+ let tween=null,raf=0,visibleZoom=1,progress=1;
+ const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ const id=p=>p.id||'concept-'+p.i;
+ function stop(){
+  if(raf)window.cancelAnimationFrame(raf);
+  raf=0;tween=null;progress=1;
+ }
+ function tick(){
+  raf=0;
+  if(!tween)return;
+  const time=Math.min(1,(performance.now()-tween.start)/tween.ms);
+  progress=tween.flight?time*time*(3-2*time):1-Math.pow(1-time,3);
+  if(time>=1||reduce?.matches)stop();
+  frame();
+  if(tween)raf=window.requestAnimationFrame(tick);
+ }
+ function begin(ms,flight=false,offset=0){
+  stop();
+  if(reduce?.matches||!window.requestAnimationFrame)return;
+  const points=new Map();
+  for(const p of items()){
+   if(Number.isFinite(p.sx))points.set(id(p),[p.sx+offset,p.sy,p[radius]]);
+  }
+  if(!points.size)return;
+  tween={start:performance.now(),points,ms,flight,zoom:visibleZoom};
+  progress=0;raf=window.requestAnimationFrame(tick);
+ }
+ function place(p){
+  const from=tween?.points.get(id(p));
+  if(!from)return;
+  p.sx=from[0]+(p.sx-from[0])*progress;
+  p.sy=from[1]+(p.sy-from[1])*progress;
+  p[radius]=from[2]+(p[radius]-from[2])*progress;
+ }
+ function percent(){
+  visibleZoom=tween?tween.zoom+(zoomValue()-tween.zoom)*progress:zoomValue();
+  return Math.round(visibleZoom*100)+'%';
+ }
+ function halo(ctx,p){
+  if(!p||!tween?.flight||progress<.12)return;
+  ctx.save();ctx.globalAlpha=.58*Math.sin(Math.PI*progress);
+  ctx.strokeStyle='#98f3db';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(p.sx,p.sy,p[radius]+6+progress*20,0,Math.PI*2);ctx.stroke();ctx.restore();
+ }
+ return {begin,place,percent,halo,stop,active:()=>!!tween};
+}
+const camera=mapMotion(paint,()=>[...papers,...terms],()=>scale,'radius');
+// The layout changes positions only. Evidence direction comes exclusively from each edge.
+function yearAxis(ctx,domain,top,bottom,width){
+ const cols=new Map();
+ for(const p of domain){
+  const year=p.year||'미상';
+  if(!cols.has(year))cols.set(year,{x:p.sx,n:0});
+  cols.get(year).n++;
+ }
+ ctx.save();ctx.textAlign='center';let prev=-100;
+ for(const [year,{x,n}] of [...cols].sort((a,b)=>a[1].x-b[1].x)){
+  if(x<20||x>width-20)continue;
+  ctx.globalAlpha=.26;ctx.lineWidth=1;ctx.strokeStyle='#6a87af';ctx.setLineDash([2,5]);
+  ctx.beginPath();ctx.moveTo(x,top+29);ctx.lineTo(x,bottom);ctx.stroke();
+  if(x-prev<43)continue;prev=x;
+  ctx.globalAlpha=1;ctx.font='600 13px "Segoe UI",sans-serif';ctx.fillStyle='#9be7dc';ctx.fillText(String(year),x,top);
+  ctx.font='11px "Segoe UI",sans-serif';ctx.fillStyle='#9daeca';ctx.fillText(n+'편',x,top+16);
+ }
+ ctx.restore();
+}
+function arrange(mode,nodes,edges,root){
+ const coords=new Map(),tree=new Set();
+ if(mode==='galaxy'||!nodes.length)return {coords,tree};
+ const compare=(p,q)=>(p.year||9999)-(q.year||9999)||String(p.arxiv_id||'z').localeCompare(String(q.arxiv_id||'z'))||p.id.localeCompare(q.id);
+ if(mode==='radial'){
+  const ring=nodes.filter(n=>n!==root).sort(compare);
+  if(nodes.includes(root))coords.set(root,{x:0,y:0});
+  ring.forEach((p,i)=>{
+   const a=i*2*Math.PI/ring.length-Math.PI/2;
+   const r=ring.length>14?(i%2?.61:1):.88;
+   coords.set(p,{x:r*Math.cos(a),y:r*Math.sin(a)});
+  });
+  return {coords,tree};
+ }
+ if(mode==='years'){
+  const groups=new Map();
+  for(const p of [...nodes].sort(compare)){
+   const year=p.year||'미상';
+   if(!groups.has(year))groups.set(year,[]);
+   groups.get(year).push(p);
+  }
+  [...groups.values()].forEach((members,i)=>{
+   const x=groups.size<2?0:(i/(groups.size-1)-.5)*1.87;
+   const n=members.length;
+   members.forEach((p,k)=>{
+    const y=(k-(n-1)/2)*Math.min(.41,1.6/Math.max(n-1,1));
+    coords.set(p,{x,y,rank:i});
+   });
+  });
+  return {coords,tree};
+ }
+ if(mode==='fall'){
+  const sorted=[...nodes].sort(compare),count=sorted.length;
+  const cols=Math.min(5,Math.max(1,Math.ceil(Math.sqrt(count))));
+  sorted.forEach((p,i)=>{
+   const track=Math.floor(i/cols),pos=i%cols;
+   const len=Math.min(cols,count-track*cols);
+   const x=len===1?0:((track%2?len-1-pos:pos)/(len-1)-.5)*1.8;
+   const y=count===1?0:-.92+1.84*i/(count-1);
+   coords.set(p,{x,y,rank:i});
+  });
+  return {coords,tree};
+ }
+ const adj=new Map(nodes.map(n=>[n,[]])),kids=new Map(nodes.map(n=>[n,[]]));
+ for(const edge of edges){
+  const {a,b}=edge;if(!adj.has(a)||!adj.has(b))continue;
+  adj.get(a).push([b,edge]);adj.get(b).push([a,edge]);
+ }
+ const depths=new Map(),roots=[];
+ for(const r of [root,...[...nodes].sort((a,b)=>adj.get(b).length-adj.get(a).length||compare(a,b))]){
+  if(!adj.has(r)||depths.has(r))continue;
+  roots.push(r);depths.set(r,0);
+  const queue=[r];
+  for(const p of queue)for(const [n,e] of adj.get(p).sort(([a],[b])=>compare(a,b))){
+   if(depths.has(n))continue;
+   kids.get(p).push(n);tree.add(e);depths.set(n,depths.get(p)+1);queue.push(n);
+  }
+ }
+ const depth=Math.max(...depths.values()),ranks=new Map();
+ let leaves=0;
+ function branch(p){
+  const row=kids.get(p).map(branch);
+  const rank=row.length?(row[0]+row.at(-1))/2:leaves++;
+  ranks.set(p,rank);return rank;
+ }
+ roots.forEach(branch);
+ for(const [p,d] of depths){
+  coords.set(p,{x:leaves<2?0:(ranks.get(p)/(leaves-1)-.5)*1.91,y:depth?.85-d*1.73/depth:0,rank:d});
+ }
+ return {coords,tree};
+}
+let lens=new Map(),baseScale=1,projection='galaxy',coords=new Map();
+for(const mode of ['galaxy','radial','years','fall','tree'])el(mode).onclick=()=>{
+ if(mode===projection)return;
+ camera.begin(510,true);
+ projection=mode;ox=oy=0;scale=1;lens.clear();selection=hover=null;panel.hidden=true;tip.hidden=true;el('Around').hidden=true;
+ for(const k of ['galaxy','radial','years','fall','tree'])el(k).setAttribute('aria-pressed',String(k===mode));
+ paint();
+};
+function centerSelection(animate=false){
+ if(!selection||!w)return;
+ if(animate)camera.begin(460,true);
+ const p=selection,mobile=w<=900;
+ const right=mobile?0:panel.offsetWidth+36;
+ const dx=(w-left-right)/2,dy=mobile?h*.235:h*.51;
+ const widthFactor=clamp((w-left)/h,.94,1.28);
+ scale=baseScale=1.65;
+ ox=left+dx-(w+left)/2-unit*scale*p.x*widthFactor;
+ oy=dy-h*.51-unit*scale*p.y;
+ if(projection!=='radial'||!selection){
+  const point=coords.get(p)||p;
+  ox=left+dx-(w+left)/2-unit*scale*point.x*widthFactor;
+  oy=dy-h*.51-unit*scale*point.y;
+  lens.clear();paint();return;
+ }
+ const adjacent=new Set();
+ for(const e of [...links,...rels]){
+  if(e.a===p)adjacent.add(e.b);
+  if(e.b===p)adjacent.add(e.a);
+ }
+ if(p.kind)for(const n of p.members)adjacent.add(n);
+ const angle=n=>Math.atan2(n.y-p.y,n.x-p.x);
+ const ring=[...adjacent].filter(n=>shown.includes(n)).sort((a,b)=>angle(a)-angle(b));
+ lens.clear();
+ ring.forEach((n,i)=>{
+  const a=angle(ring[0])+TAU*i/ring.length;
+  const r=ring.length>12&&i%2?.61:1;
+  lens.set(n,[Math.cos(a)*Math.max(45,dx*.73)*r,Math.sin(a)*Math.max(44,mobile?h*.145:h*.33)*r]);
+ });
+ paint()
+}
+function project(p){
+ const point=coords.get(p)||p;
+ p.sx=(w+left)/2+ox+unit*scale*point.x*clamp((w-left)/h,.94,1.28);
+ p.sy=h*.51+oy+unit*scale*point.y;
+ if(selection&&lens.has(p)){
+  const [rx,ry]=lens.get(p);
+  p.sx=(w+left)/2+ox+unit*scale*selection.x*clamp((w-left)/h,.94,1.28)+rx*scale/baseScale;
+  p.sy=h*.51+oy+unit*scale*selection.y+ry*scale/baseScale;
+ }
+}
+function dot(x,y,r,c,alpha=1){
+ ctx.globalAlpha=alpha;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+}
+function glow(x,y,r,c,alpha){
+ let grad=ctx.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,c+'00');ctx.globalAlpha=alpha;ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,2*r,2*r)
+}
+function drawLine(a,b,col,alpha,width,arrow=false,dash=false){
+ let dx=b.sx-a.sx,dy=b.sy-a.sy,len=Math.hypot(dx,dy)||1;
+ dx/=len;dy/=len;
+ let x=b.sx-dx*(b.radius+3),y=b.sy-dy*(b.radius+3);
+ ctx.globalAlpha=Math.min(1,alpha*(+el('Opacity').value/100));ctx.lineWidth=width;ctx.strokeStyle=col;ctx.setLineDash(dash?[3,5]:[]);ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);
+ if(arrow&&len>20){
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-7*dx-3*dy,y-7*dy+3*dx);ctx.lineTo(x-7*dx+3*dy,y-7*dy-3*dx);ctx.closePath();ctx.fill()
+ }
+}
+function paint(){
+ if(!w||box.hidden)return;
+ ctx.clearRect(0,0,w,h);regions=[];lines=[];
+ const network=toggle('Index'),semantic=toggle('Terms'),showHeld=toggle('Undecided');
+ const pair=e=>[e.a.id,e.b.id].sort().join('|');
+ const marked=p=>catSet.has(cats[p.c]);
+ const active=rels.filter(e=>(e.type==='defer'?showHeld:relSet.has(e.type))&&marked(e.a)&&marked(e.b));
+ const touched=new Set(active.flatMap(e=>[e.a,e.b]));
+ shown=papers.filter(p=>marked(p)&&(network||semantic||touched.has(p)));
+ const group=new Set(shown),f=selection||hover,near=new Set([f]);
+ const linesByPair=new Map();
+ for(const e of active)if(!linesByPair.has(pair(e))||e.r.accepted)linesByPair.set(pair(e),e);
+ const indexed=network?[...new Map(links.filter(e=>group.has(e.a)&&group.has(e.b)&&!linesByPair.has(pair(e))).map(e=>[pair(e),e])).values()]:[];
+ const arranged=arrange(projection,shown,[...linesByPair.values(),...indexed],root);
+ coords=arranged.coords;
+ visible=semantic?terms.filter(t=>t.members.some(p=>group.has(p))):[];
+ for(const e of [...indexed,...active])if(e.a===f||e.b===f){near.add(e.a);near.add(e.b)}
+ for(const t of visible){
+  if(t===f)t.members.forEach(p=>near.add(p));
+  if(t.members.includes(f))near.add(t)
+ }
+ const fade=p=>!f||near.has(p)?1:.13;
+ for(const p of [...shown,...visible]){
+   project(p);p.radius=p.kind?4.3:(p===root?10:3.6+.74*Math.sqrt(p.rank))*(+el('Size').value/100)*clamp(Math.sqrt(scale),.73,1.65);
+   camera.place(p);
+   if(!p.kind)glow(p.sx,p.sy,p.radius*8.8,p.col,.105*fade(p));
+ }
+ if(projection==='years'&&!camera.active())yearAxis(ctx,shown,66,h-62,w);
+ if(semantic)for(const t of visible)for(const p of t.members){
+   if(group.has(p))drawLine(p,t,p.col,f?(f===t||f===p?.72:.028):.19,.75)
+ }
+ for(const e of indexed){
+   const hot=e.a===f||e.b===f;
+   drawLine(e.a,e.b,'#adbada',hot?.74:f?.035:.245,hot?1.25:.82,hot&&e.type==='cites',e.type==='related')
+ }
+ for(const e of linesByPair.values()){
+   const hot=e.a===f||e.b===f,muted=e.type==='defer',color=muted?'#93a0b6':types[e.type][1];
+   drawLine(e.a,e.b,color,hot?.94:f?.055:muted||projection==='tree'&&!arranged.tree.has(e)?.25:.74,hot?2.15:muted?.92:1.4,!muted,muted);
+   if(!muted||hot)lines.push(e)
+ }
+ for(const t of visible){
+   glow(t.sx,t.sy,16,'#9cb0fb',fade(t)*.21);
+   ctx.save();ctx.translate(t.sx,t.sy);ctx.rotate(Math.PI/4);ctx.globalAlpha=fade(t)*.91;
+   ctx.fillStyle='#101526';ctx.fillRect(-3,-3,6,6);ctx.strokeStyle=t.col;ctx.lineWidth=1;ctx.strokeRect(-3,-3,6,6);ctx.restore();regions.push(t)
+ }
+ for(const p of shown){
+   const a=fade(p),x=p.sx,y=p.sy,r=p.radius;
+   if(semantic&&p.note)for(let j=0;j<p.note.points.length;j++){
+     const [dx,dy]=polar(p.i*2.22+j*2.4,r+8+(j%4)*4);
+     drawLine(p,{sx:x+dx,sy:y+dy,radius:0},p.col,.39*a,.8);
+     dot(x+dx,y+dy,1.5,p.col,a*.88)
+   }
+   glow(x,y,r*3,p.col,.56*a);
+   dot(x,y,r,p.col,a);dot(x,y,r*.54,'#ffffff',a*.30);
+   if(p===root||p===f||p===selection){
+     ctx.globalAlpha=a;ctx.lineWidth=1.6;ctx.strokeStyle='#ffffff';ctx.beginPath();ctx.arc(x,y,r+4,0,TAU);ctx.stroke()
+   }
+   regions.push(p)
+ }
+ ctx.globalAlpha=1;
+ camera.halo(ctx,selection);
+ const labels=[],order=[...regions].sort((a,b)=>Number(b===f)-Number(a===f)||Number(b===root)-Number(a===root)||(b.rank||0)-(a.rank||0));
+ if(toggle('Labels'))for(const p of order){
+   if(fade(p)<1||(!f&&p!==root&&scale<1.45&&(p.kind||labels.length>(w<670?3:8))))continue;
+   const label=p.kind?p.title:p===root?'기준 · '+short(p):short(p);
+   ctx.font=(p===root?'bold 13':'12')+'px "Segoe UI","Malgun Gothic",sans-serif';
+   const measure=ctx.measureText(label).width;
+   const x=p.sx-measure/2,y=p.sy+p.radius+18;
+   if(x<left||x+measure>w-3||y>h-30||labels.some(q=>Math.abs(y-q.y)<18&&x<q.end+5&&q.x<x+measure+5)||
+       (p!==root&&regions.some(q=>q!==p&&Math.abs(q.sy-y+5)<11&&q.sx>x-6&&q.sx<x+measure+6)))continue;
+   ctx.lineWidth=4;ctx.strokeStyle='#070a13';ctx.strokeText(label,x,y);
+   ctx.fillStyle=p===root?'#f1f5ff':'#becadf';ctx.fillText(label,x,y);
+   labels.push({x,end:x+measure,y})
+ }
+ el('Caption').firstElementChild.textContent=shown.length+'편의 논문 · 검토 동의 '+active.filter(e=>e.r.accepted).length+'건';
+ el('Caption').lastElementChild.textContent=(network?'서지 연결 '+indexed.length+'건　':'')+(semantic?'공통 개념 '+visible.length+'개　':'')+(showHeld?'유보 '+active.filter(e=>!e.r.accepted).length+'건':'');
+ el('Fit').textContent=camera.percent();
+}
+function clear(){if(selection){camera.begin(400,true);ox=oy=0;scale=1}lens.clear();el('Around').hidden=true;hover=null;selection=null;panel.hidden=true;tip.hidden=true;el('Hits').hidden=true;paint()}
+function overview(p){
+ const refs=links.filter(e=>e.type==='cites'&&e.a===p).map(e=>e.b);
+ const citing=links.filter(e=>e.type==='cites'&&e.b===p).map(e=>e.a);
+ const note=p.note;
+ if(note){
+  add(panel,'h3','핵심 기여');
+  add(panel,'p',note.thesis,'nxLead');
+ }else{
+  add(panel,'p',status.get(p.id)?.reason||'서지 정보만 확인한 논문입니다.');
+  if(p.n.abstract){const more=add(panel,'details');add(more,'summary','색인 초록 보기');add(more,'p',p.n.abstract)}
+ }
+ const control=add(panel,'div','','nxSteps');
+ const list=add(panel,'div');
+ function branch(label,others){
+  const btn=add(control,'button',label);
+  add(btn,'b',others.length+'편');
+  btn.onclick=()=>{
+   list.replaceChildren();
+   const head=add(list,'h3',label+' · 현재 색인의 직접 인용');
+   for(const q of others){
+    const jump=add(list,'button','','nxPaper');
+    add(jump,'small',short(q)+' · '+(q.note?'원문 독해':'서지 정보'));add(jump,'b',q.title);
+    jump.onclick=()=>pick(q)
+   }
+   if(!others.length)add(list,'p','현재 색인에 확인된 연결이 없습니다.');
+  }
+ }
+ branch('선행 연구',refs);add(control,'span','→');
+ add(add(control,'div','선택 논문'),'b',String(p.n.year||'현재'));
+ add(control,'span','→');branch('후속 연구',citing);
+ if(!note)return;
+ const features=S.illustrations?.[p.id]||[];
+ if(features.length){
+  const strip=add(panel,'div','','nxThumbs');
+  for(const row of features){
+   const b=add(strip,'button');
+   const img=add(b,'img');img.src='data:image/png;base64,'+row.image;img.alt=row.label+' 미리보기';
+   add(b,'span',row.label+' · PDF '+row.page+'쪽 ⤢');
+   b.onclick=()=>{const dlg=add(box,'dialog');const btn=add(dlg,'button','닫기 ×');btn.onclick=()=>dlg.close();
+    const big=add(dlg,'img');big.src=img.src;big.alt=img.alt;dlg.onclose=()=>dlg.remove();dlg.showModal()}
+  }
+ }
+ const table=add(panel,'table');
+ for(const [field,value] of [['방법',note.method],['한계',note.limit],['개념',note.concepts.join(' · ')]]){
+  if(!value)continue;
+  const tr=add(table,'tr');add(tr,'th',field);add(tr,'td',value)
+ }
+ const fold=add(panel,'details');add(fold,'summary','원문 근거 '+note.points.length+'곳');
+ for(const point of note.points){
+  add(fold,'p',point.claim);
+  if(point.quote)add(fold,'blockquote',point.quote);
+  const url=safeURL(point.page_url||point.url);
+  if(url){const a=ref(fold,url,point.label+' 열기 ↗');a.target='_blank';a.rel='noopener noreferrer'}
+ }
+}
+function pick(p){
+ camera.begin(520,true);
+ hover=null;el('Hits').hidden=true;tip.hidden=true;selection=p;
+ panel.replaceChildren();panel.hidden=false;panel.scrollTop=0;el('Around').hidden=false;
+ if(w<=900){side.hidden=true;el('FilterOpen').hidden=false}
+ const title=add(panel,'div',p.kind?'공통 개념':'색인 #'+(p.i+1)+'　'+cats[p.c],'nxHead');
+ const close=add(title,'button','×');close.setAttribute('aria-label','상세 닫기');close.onclick=clear;
+ add(panel,'h2',p.title);
+ if(p.kind){
+   add(panel,'small','이 개념을 다룬 논문 '+p.members.length+'편');
+   for(const n of p.members){const btn=add(panel,'button',n.title);btn.onclick=()=>pick(n)}
+ }else{
+   add(panel,'small',p.n.authors.slice(0,3).join(', ')+' · '+(p.n.year||''));
+   overview(p);
+   if(p.note)ref(panel,'#read:'+p.note.id+':main','원문 독해와 근거 위치 ↗');
+   ref(panel,'#paper:'+p.id,'인용 지도에서 탐색 ↗');
+   let rows=p.rels.filter(e=>e.r.accepted);
+   add(panel,'h3','검토 동의 '+rows.length+'건 · 유보 '+(p.rels.length-rows.length)+'건');
+   if(toggle('Undecided'))rows=rows.concat(p.rels.filter(e=>!e.r.accepted));
+   if(!rows.length)add(panel,'p','검토를 통과한 연결이 없습니다. 논증 행렬에서 보류된 제안을 확인하세요.');
+   for(const e of rows){
+     const [label,color]=types[e.type]||['판단 유보','#98a4bf'],a=ref(panel,'#argument:edge:'+e.i,'','nxLink');
+     add(a,'b',e.a===p?label+' →':'← '+label).style.color=color;
+     add(a,'span',(e.a===p?e.b:e.a).title)
+   }
+ }
+ centerSelection()
+}
+function hit(x,y){
+ let best=null,dist=Infinity;
+ for(const p of regions){const d=Math.hypot(x-p.sx,y-p.sy);if(d<p.radius+6&&d<dist){best=p;dist=d}}
+ if(best)return best;
+ for(const e of lines){
+   const dx=e.b.sx-e.a.sx,dy=e.b.sy-e.a.sy;
+   const t=clamp(((x-e.a.sx)*dx+(y-e.a.sy)*dy)/(dx*dx+dy*dy||1),0,1);
+   const d=Math.hypot(x-e.a.sx-t*dx,y-e.a.sy-t*dy);if(d<3.6&&d<dist){dist=d;best=e}
+ }
+ return best
+}
+function zoom(factor,x=selection?.sx??(w+left)/2,y=selection?.sy??h*.51){
+ camera.begin(235);let prev=scale;scale=clamp(scale*factor,.38,5);
+ ox=x-(w+left)/2-(x-(w+left)/2-ox)*scale/prev;
+ oy=y-h*.51-(y-h*.51-oy)*scale/prev;paint()
+}
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0014),e.offsetX,e.offsetY)};
+cv.onpointerdown=e=>{
+ const p=hit(e.offsetX,e.offsetY);drag={p,x:e.offsetX,y:e.offsetY,ox,oy,moved:false};
+ cv.setPointerCapture(e.pointerId);tip.hidden=true;el('Hits').hidden=true;
+};
+cv.onpointermove=e=>{
+ const x=e.offsetX,y=e.offsetY;
+ if(drag){
+   const dx=x-drag.x,dy=y-drag.y;
+   if(Math.hypot(dx,dy)>4)drag.moved=true;
+   if(drag.moved){
+     camera.stop();
+     if(drag.p&&!drag.p.r&&!selection){
+       drag.p.x=(x-(w+left)/2-ox)/(unit*scale*clamp((w-left)/h,.94,1.28));drag.p.y=(y-h*.51-oy)/(unit*scale)
+     }else{ox=drag.ox+dx;oy=drag.oy+dy}
+     paint()
+   }
+   return
+ }
+ const target=hit(x,y),node=target&&!target.r?target:null;
+ if(hover!==node){hover=node;paint()}
+ cv.style.cursor=target?'pointer':'grab';tip.hidden=!target;
+ if(target){
+   tip.replaceChildren();
+   if(target.r){
+     add(tip,'b',(types[target.type]?.[0]||'유보')+' · 근거 대조 열기');
+     add(tip,'small',short(target.a)+' → '+short(target.b))
+   }else{
+     add(tip,'b',target.title);add(tip,'small',target.kind?'공통 개념 · '+target.members.length+'편':'#'+(target.i+1)+'　'+cats[target.c]+' · '+(target.n.year||''))
+   }
+   tip.style.left=clamp(x+16,8,w-tip.offsetWidth-10)+'px';
+   tip.style.top=clamp(y+76,64,h+52-tip.offsetHeight)+'px'
+ }
+};
+cv.onpointerup=()=>{if(!drag)return;const {p,moved}=drag;drag=null;if(!moved){if(!p)clear();else if(p.r)location.hash='argument:edge:'+p.i;else pick(p)}};
+cv.onpointercancel=()=>{drag=null};cv.onpointerleave=()=>{hover=null;tip.hidden=true;paint()};
+el('In').onclick=()=>zoom(1.25);el('Out').onclick=()=>zoom(.8);
+el('Fit').onclick=()=>{camera.begin(430,true);clear();ox=oy=0;scale=1;paint()};el('Around').onclick=()=>centerSelection(true);
+function settings(show){side.hidden=!show;el('FilterOpen').hidden=show;resize()}
+el('Collapse').onclick=()=>settings(false);el('FilterOpen').onclick=()=>{clear();settings(true)};
+for(const key of ['Index','Terms','Undecided','Labels','Size','Opacity','Spread'])el(key).oninput=()=>{if(key==='Spread')place();clear()};
+el('Reset').onclick=()=>{
+ for(const k of ['Index','Terms','Undecided','Labels'])el(k).checked=k==='Labels'||k==='Index';
+ for(const k of ['Size','Opacity','Spread'])el(k).value=100;
+ cats.forEach(c=>catSet.add(c));Object.keys(types).forEach(t=>relSet.add(t));
+ side.querySelectorAll('.nxFilter').forEach(b=>b.setAttribute('aria-pressed','true'));
+ el('Find').value='';place();clear();el('Fit').click()
+};
+el('Find').oninput=()=>{
+ const hits=el('Hits'),q=el('Find').value.toLowerCase().trim();hits.replaceChildren();hits.hidden=!q;if(!q)return;
+ const result=[...papers,...terms].filter(p=>[p.title,p.n?.authors,p.n?.doi,p.note?.concepts,p.n?.year,p.kind?'':'#'+(p.i+1)].join(' ').toLowerCase().includes(q));
+ for(const p of result){const b=add(hits,'button',(p.kind?'◇ ':'#'+(p.i+1)+'　')+p.title);b.onclick=()=>{el('Reset').click();pick(p)}}
+ if(!result.length)add(hits,'small','검색 결과가 없습니다.')
+};
+el('Find').onkeydown=e=>{if(e.key==='Enter')el('Hits').querySelector('button')?.click()};
+window.addEventListener('keydown',e=>{if(box.hidden||box.querySelector('dialog[open]'))return;if(e.target!==el('Find')&&!e.ctrlKey&&!e.metaKey&&['=','+','-','0'].includes(e.key)){
+ e.preventDefault();if(e.key==='0')el('Fit').click();else zoom(e.key==='-'?.8:1.25)
+}if(e.key==='Escape')clear();if(e.key==='/'&&e.target!==el('Find')){e.preventDefault();el('Find').focus()}});
+function show(){box.hidden=!['','#galaxy'].includes(location.hash);if(!box.hidden)resize()}
+place();settings(innerWidth>900);show();window.addEventListener('resize',resize);window.addEventListener('hashchange',show);
+})();
+</script>

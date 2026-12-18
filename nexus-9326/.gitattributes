@@ -1,0 +1,15 @@
+xai_agent_workspace_v3/** -text
+fixtures/** -text
+demo/** -text
+reviewed/** -text
+neurips/** -text
+evidence/** -text
+step1/** -text
+step2/** -text
+literature/** -text
+releases/*.zip binary
+nexus_resume/knowledge_wiki/** -text
+*.py text eol=lf
+*.pyw text eol=lf
+*.cjs text eol=lf
+nexus_resume/*.html text eol=lf

@@ -1,0 +1,26 @@
+{
+  "status": "stopping",
+  "events": [
+    {
+      "at": "2026-12-18T05:55:02.812+00:00",
+      "detail": "첫 쪽의 DOI 또는 arXiv 식별자를 확인합니다.",
+      "label": "PDF 접수",
+      "notes": 0,
+      "pairs": 0,
+      "papers": 0,
+      "phase": "upload",
+      "seq": 1
+    },
+    {
+      "at": "2026-12-18T05:56:45.135+00:00",
+      "detail": "진행 중인 응답을 정리합니다.",
+      "label": "중단 요청",
+      "notes": 21,
+      "pairs": 42,
+      "papers": 35,
+      "phase": "compare",
+      "seq": 117
+    }
+  ],
+  "spent": 6.964651
+}

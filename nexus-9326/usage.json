@@ -1,0 +1,14 @@
+{
+  "scope": "Public demonstration, fixed 54-work corpus, all completed V4 calls including carried tasks. Prior discovery and separate literature demo excluded.",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "responses": 1255,
+  "input_tokens": 3322930,
+  "output_tokens": 289931,
+  "uncached_estimate_usd": 3.796887,
+  "cumulative_ledger_before_usd": 2.542348,
+  "cumulative_ledger_after_usd": 6.35787,
+  "ledger_delta_usd": 3.815522,
+  "limit_usd": 10,
+  "pricing": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+  "note": "Not a bill. Full holds retained when usage receipts were unavailable. study.json runs[-1].usage measures only the last resumed process."
+}
