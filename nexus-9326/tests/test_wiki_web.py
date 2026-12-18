@@ -520,7 +520,7 @@ class Web(unittest.TestCase):
         seed=before["nodes"][0]["id"]
         candidate=data["nodes"][0]
         result=dict(title=candidate["title"],verdict="partial",reason="표본 비교",uses=["방법 대조"],
-                    limits=["표본"],sources=[dict(id="W4"),dict(id=seed)],challenge="데이터 차이",
+                    limits=["표본"],sources=[dict(id="W4",claim="새 방법"),dict(id=seed,claim="비교 기준")],challenge="데이터 차이",
                     receipts=["a"*64,"b"*64])
         with patch("nexus_resume.citations._resolve",return_value=candidate),patch("nexus_resume.wiki_fit.assess",return_value=result):
             self.request("/api/fit",upload(topic=None,expansions=None,run=before["run"],pdf=paper_pdf(candidate["doi"])))
@@ -529,6 +529,15 @@ class Web(unittest.TestCase):
         self.assertTrue(current["fits"],current["error"])
         form=dict(topic=None,expansions=None,pdf=None,run=before["run"],report=current["fits"][0]["report"])
         self.request("/api/admit",upload(**form),status=403)
+        def decide(action):
+            body=json.dumps(dict(action=action,work="W4",run=before["run"])).encode()
+            return self.request("/api/profile",body,headers={"Content-Type":"application/json"})
+        self.assertEqual(decide("reject")["items"][0]["state"],"reject")
+        with patch.object(web,"paid") as entry:
+            self.request("/api/admit",upload(**form,confirm="add"),status=409)
+            entry.assert_not_called()
+        self.assertEqual(self.request("/api/state")["run"],before["run"])
+        self.assertEqual(decide("reopen")["items"][0]["state"],"review")
         self.request("/api/admit",upload(**form,confirm="add"))
         self.studio.worker.join(15)
         after=self.request("/api/state")
@@ -632,6 +641,10 @@ class Web(unittest.TestCase):
                          [e["detail"] for e in done["events"] if e["phase"] in ("read", "harvest")])
         self.assertEqual(web.Studio(self.root).snapshot()["result"], done["result"])
         self.assertEqual(self.request("/api/history")["items"][0]["run"],done["run"])
+        same=self.request("/api/start",upload(pdf=None if link else document,link=link))
+        self.assertTrue(same["reused"])
+        self.assertEqual(same["run"],done["run"])
+        self.assertEqual(paid.call_count,1)
         h={"Content-Type":"application/json"}
         self.request("/api/history/open",b'{"run":"../other"}',headers=h,status=400)
         reopened=self.request("/api/history/open",json.dumps({"run":done["run"]}).encode(),headers=h)

@@ -4,7 +4,7 @@
   "records": [
     {
       "id": 1,
-      "input": "PDF 접수 후 중단 요청",
+      "input": "PDF 중지 요청 접수",
       "evidence": [
         {
           "at": "2026-12-18T05:55:02.812+00:00",
@@ -28,7 +28,7 @@
         }
       ],
       "tools": "/api/stop, WikiGuard.check, stop_event",
-      "decision": "기준 PDF 연결 문제를 확인한 시점에 추가 호출을 중지했습니다. 기존 파일을 보존하고 수정 후 다른 판본으로 재검증했습니다.",
+      "decision": "stopping 상태로 전환한 시점입니다. 작업 취소 완료는 별도 합성 테스트에서 점검했습니다.",
       "source": "evidence/stop.json",
       "kind": "공개 논문 실실행"
     },
@@ -417,14 +417,15 @@
     {
       "id": 10,
       "input": "같은 PDF 재첨부",
-      "evidence": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "evidence": "같은 합성 PDF 바이트를 두 번 제출",
       "tools": [
         "/api/fit",
         "sha256"
       ],
       "decision": "HTTP 409, 기존 대조 보고서 1건 유지. 새 호출 없음.",
       "source": "tests/test_wiki_web.py",
-      "kind": "공개 논문 실실행"
+      "kind": "오프라인 합성 테스트",
+      "test": "test_attachment_separate_approval_and_verified_report_with_deduplication"
     },
     {
       "id": 11,
@@ -433,20 +434,58 @@
       "tools": [
         "/api/start"
       ],
-      "decision": "HTTP 409, 실행 중인 작업을 유지했습니다.",
+      "decision": "실행 중 재요청은 409로 차단하고, 중지 요청 후 작업자가 cancelled로 종료하는지 확인합니다.",
       "source": "tests/test_wiki_web.py",
-      "kind": "공개 논문 실실행"
+      "kind": "오프라인 합성 테스트",
+      "test": "test_duplicate_active_research_and_stop_before_model"
     },
     {
       "id": 12,
-      "input": "비용 승인 거절",
+      "input": "비용 승인란 미체크",
       "evidence": "합성 PDF와 비어 있는 동의 필드",
       "tools": [
         "authorize"
       ],
       "decision": "HTTP 403, 모델 생성 이전에 차단합니다.",
       "source": "tests/test_wiki_web.py",
-      "kind": "오프라인 합성 테스트"
+      "kind": "오프라인 합성 테스트",
+      "test": "test_rejects_unapproved_credentials_duplicate_fields_and_invalid_body_before_work"
+    },
+    {
+      "id": 13,
+      "input": "동일 첨부, 관심 문구만 변경",
+      "evidence": "evidence/fit.json",
+      "source": "evidence/personalization.json",
+      "tools": [
+        "tools/replay_priorities.py",
+        "Desk.assess"
+      ],
+      "decision": "번역 성능은 검토 제안, 학습 병렬성은 보류",
+      "kind": "실제 보고서 기반 로컬 재생"
+    },
+    {
+      "id": 14,
+      "input": "동일 목표·동일 판본",
+      "evidence": "evidence/fit.json",
+      "source": "evidence/personalization.json",
+      "tools": [
+        "tools/replay_priorities.py",
+        "Desk.assess"
+      ],
+      "decision": "새 검토 알림과 추가 분석 생략",
+      "kind": "실제 보고서 기반 로컬 재생"
+    },
+    {
+      "id": 15,
+      "input": "편입 거절과 검토 완료",
+      "evidence": "evidence/fit.json",
+      "source": "evidence/personalization.json",
+      "tools": [
+        "tools/replay_priorities.py",
+        "Desk.assess"
+      ],
+      "decision": "두 경우 모두 재개방 전 편입 도구 호출 차단",
+      "kind": "실제 보고서 기반 로컬 재생"
     }
   ]
 }

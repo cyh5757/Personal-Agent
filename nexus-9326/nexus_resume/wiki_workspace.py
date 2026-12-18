@@ -22,7 +22,7 @@ COMMANDS = {
     "workflow": dict(stage=("master","discover","classify","read","compare","recheck","publish")),
     "new": dict(source=("paper","title","plan","folder"), subject="text", breadth=("auto","all")),
     "settings": dict(panel=("usage","key","model"), model="model", effort="effort", budget=(1,10000)),
-    "panel": dict(name=("library","manage","fit","result","download","replay","help","master_off")),
+    "panel": dict(name=("library","manage","fit","result","download","replay","help","master_off","profile")),
     "answer": dict(id="paper"), "compare": {}, "undo": {},
     "lookup": dict(id="paper", keywords="keywords", scope=("citing","topic")),
     "research": dict(mode=("continue","citing","discover"), id="paper"),
@@ -45,7 +45,10 @@ A preview stages the switch. commit_steps will perform it first. Empty steps all
 Use inspect_papers for titles, concept/category, citations, accepted positions and unresolved references.
 For ambiguous targets ask a specific question mentioning options, do NOT silently pick a different edition.
 For count requests use counts from tools. Use explain only for interface help, greetings or tool facts, never paper
-claims. Use answer for evidence with references, compare for multiple anchors, lookup for public search WITHOUT
+claims. Use compare for connections, missing links, common references, citation paths and contrasts between
+anchors. Preview the matching history studies together first if necessary. This shows PDF pages, not a stance.
+Use panel profile for goals, local preferences and reviewing declined proposals.
+Use answer for evidence with references, lookup for public search WITHOUT
 saving. research ONLY for an explicit request to extend the wiki, read more or bring papers into this study;
 mode citing requires a verified direct citing publication, discover searches more broadly, continue reads cached texts.
 One research step may be followed by map/style/search/workflow/arguments/paper on completion. Never invent findings.
@@ -91,6 +94,9 @@ def catalog(state):
                 accepted=dict(Counter(r["kind"] for r in state["relations"] if r["accepted"])),
                 available=[n["id"] for n in (state.get("steps") or {}).get("options",[])][:60],
                 editable=bool(state.get("run") and not state.get("studies") and state["status"]=="done"))
+    if state.get("bibliography"):
+        spec["bridges"]=[[b["source"],b["target"],len(b["shared"]),len(b["direct"])]
+                         for b in state["bibliography"]["bridges"][:30]]
     return spec
 
 
@@ -234,7 +240,7 @@ def plan(model, state, data, load_history, preview, check, settings, progress=la
         activity.append(f"문헌 {len(rows)}편 확인")
         return dict(count=len(rows),papers=rows[offset:offset+20],links=links[:35])
 
-    reviewed=False
+    reviewed=0
     def commit_steps(steps_json:str, summary:str) -> dict:
         """Validate a JSON array of command objects, e.g. [{"op":"map","layout":"tree"}]. Short Korean purpose."""
         nonlocal reviewed
@@ -246,8 +252,10 @@ def plan(model, state, data, load_history, preview, check, settings, progress=la
             require(clean(summary),"Use a short Korean purpose.")
         except (ValueError,KeyError,TypeError,RecursionError) as exc:
             return {"error":str(exc)[:180] if isinstance(exc,ValueError) else "Use valid steps"}
-        if not reviewed and steps and all(s["op"] in ("map","style","search","paper","workflow","arguments") for s in steps):
-            reviewed=True
+        if any(s["op"] in ("map","style","search","paper","workflow","arguments") for s in steps):
+            if reviewed>=3:
+                return {"error":"Review limit reached. Ask one clarifying question."}
+            reviewed+=1
             progress("복합 요청과 화면 설정 대조")
             review,_=wiki_provider.structured(model,"workspace_coverage",
                 "Independently compare the user's request and the staged display commands. Check omitted clauses, "

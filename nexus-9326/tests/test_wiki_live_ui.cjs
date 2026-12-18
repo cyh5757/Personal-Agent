@@ -6,6 +6,25 @@ const fs = require('node:fs');
 const html = fs.readFileSync(path.join(__dirname, '../nexus_resume/wiki_live.html'), 'utf8');
 const source = html.split('<script>')[1].split('</script>')[0];
 const event = {preventDefault() {}};
+
+test('common references remain separate from arguments and open paired page proof',async()=>{
+ const {render,get,mapLines}=await open();
+ const state=snapshot(3,'done');
+ state.edges=[];state.studies=[{id:'W1'},{id:'W2'}];
+ const entry={page:5,url:'https://arxiv.org/pdf/2202.00001#page=5',excerpt:'page text'};
+ const pair={source:'W1',target:'W2',kind:'bridge',direct:[],paths:[],checked:2,
+   shared:[{id:'2212.12345',title:'Shared paper',left:entry,right:{...entry,page:8}}]};
+ state.bibliography={deep:true,bridges:[pair],cross:[],checked:2};
+ render(state,true);
+ assert.equal(mapLines().length,1);assert.equal(get('nRelations').textContent,0);
+ get('bridgeDialog').showModal=()=>{get('bridgeDialog').open=true};
+ get('topics').children[0].onclick();
+ assert.ok(get('bridgeDialog').open);
+ assert.deepEqual(descend(get('bridgeProof')).filter(n=>n.tag==='a').map(n=>n.textContent),['PDF 5쪽 ↗','PDF 8쪽 ↗']);
+ state.relations=[{source:'W2',target:'W1',kind:'supports',accepted:true}];
+ render(state,true);
+ assert.deepEqual(mapLines().map(l=>l.r.kind),['supports']);
+});
 const noop = () => {};
 
 test('camera interpolates, retargets from the current frame, and respects reduced motion on both maps',()=>{
