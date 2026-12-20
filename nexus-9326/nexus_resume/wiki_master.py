@@ -92,6 +92,10 @@ def dispatch(model,study,options,question,previous,focus,emit,check,display=None
     scans=[]
     online=bool(intent) or online_order(question)
     citing=intent=="citing" if intent else bool(re.search(r"인용|피인용|citing|cites",question,re.I))
+    if online and len(known)>=MAX_NODES:
+        return dict(action="clarify",why=f"현재 지도는 {MAX_NODES}편 한도에 도달했습니다. 새 연구에서 검색해 주세요. 기존 위키는 유지했습니다.",
+                    ids=[],plan=[],tools=[],candidates={},scans=[],cites="")
+    successful=[]
     handoff=dict(message=question,require_citation=citing,display=display,previous=previous,question=study["topic"],today=date.today().isoformat(),
                  focus=dict(id=focus,title=known[focus]["title"]),unread=options[:25],
                  concepts=study.get("ontology",{}).get("concepts",[])[:15],
@@ -151,14 +155,17 @@ def dispatch(model,study,options,question,previous,focus,emit,check,display=None
         try:
             batch=recent(study,focus,terms,citing=citing)
         except (ValueError,OSError):
-            emit("색인 응답 확인 실패","다른 검색 조건이나 기존 자료를 검토합니다.")
+            emit("색인 응답 확인 실패","이 조회는 후보 수에 포함하지 않습니다.")
             return {"results":[],"unavailable":True}
+        successful.append(terms)
         candidates.update((n["id"],n) for n in batch)
         emit("공개 원문 후보",f"중복 제외 {len(candidates)}편 · 주제와 연구 조건을 비교합니다.")
         return {"results":[[n["id"],n["year"],n["title"][:170],n["abstract"][:120]] for n in batch]}
 
     def prioritize(papers:list[str],why:str) -> dict:
         """Rank zero to three exact result IDs for full text review. Only one can enter this edition."""
+        if not successful:
+            return finish("clarify","공개 색인 조회에 실패해 새 논문 유무를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.",[])
         if len(papers)>3 or len(set(papers))!=len(papers) or not set(papers)<=candidates.keys():
             return {"error":"Use up to three distinct IDs returned by scan_recent."}
         return finish("discover",why,papers)
@@ -189,5 +196,5 @@ def dispatch(model,study,options,question,previous,focus,emit,check,display=None
 
     graph(model,state,"master",handoff,[use_wiki,show_map,ask_user,read_next,scan_recent,prioritize],
           permissions=permissions,instructions=skill(),on_tool=tool)
-    return dict(state["results"],candidates=candidates,scans=scans,cites=focus if citing else "",
+    return dict(state["results"],candidates=candidates,scans=scans,successful=len(successful),cites=focus if citing else "",
                 plan=[t["content"] for t in state["plans"][0]],tools=[c["tool"] for c in state["calls"] if c["ok"]])

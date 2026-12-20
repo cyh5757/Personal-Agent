@@ -13,6 +13,63 @@ def fixture():
 
 
 class Workspace(unittest.TestCase):
+    def test_catalog_intent_is_local_and_has_no_write_tickets(self):
+        state=fixture()
+        request=dict(route="map",category_change="only",categories=["서지 정보"],kind_change="keep",
+                     on=[],off=[],reset=False,focus_seed=False,layout="keep",op="research",mode="citing")
+        for action,expected in (("only",["서지 정보"]),("hide",["측정"]),("show",["측정","서지 정보"])):
+            with patch.object(workspace,"screen_intent",return_value=dict(request,category_change=action)):
+                result=workspace.plan(None,state,dict(question="filter",display={"hidden":["서지 정보"]}),
+                                      None,None,lambda:None,{})
+                self.assertEqual(result["steps"],[dict(op="map",view="graph",categories=expected)])
+                self.assertFalse(result["runs"])
+
+    def test_history_intent_opens_verified_edition(self):
+        request=dict(route="history",title="synthetic a",edition=1)
+        with patch.object(workspace,"screen_intent",return_value=request):
+            plan=self.invoke_unmocked_screen(lambda *_:self.fail("history should be resolved"),expected_edition=1)
+        self.assertEqual(plan["runs"],["abc"])
+        self.assertTrue(plan["steps"][0]["reset"])
+
+    def test_scope_edges_and_rejected_originals(self):
+        state=dict(fixture(),excluded=["W2"])
+        self.assertEqual(workspace.catalog(state)["available"],[])
+        for extra in ({},{"id":"W2"}):
+            with self.assertRaises(ValueError):
+                workspace.validate([dict(op="research",mode="continue",**extra)],state,{})
+        for extra,hidden in (({},["index","shared","bridge","hold"]),({"on":["index"]},["shared","bridge","hold"]),
+                             ({"keepLayers":True},[])):
+            steps=workspace.validate([dict(op="map",kinds=["supports"],layout="years",**extra)],state,{})
+            self.assertEqual(steps[0].get("off",[]),hidden)
+
+    def test_history_switch_alone_may_omit_requested_actions(self):
+        def drive(tools,ctx):
+            tools["browse_history"]("")
+            tools["preview_studies"](["S1"])
+            self.assertIn("error",tools["commit_steps"]("[]","기록만 열기"))
+            tools["commit_steps"](json.dumps([dict(op="map",reset=True),dict(op="paper",id="W1")]),"선택")
+        with patch.object(workspace.wiki_provider,"structured",side_effect=[({"correction":"선택 누락"},{}),({"correction":""},{})]):
+            self.assertEqual([s["op"] for s in self.invoke(drive)["steps"]],["map","paper"])
+
+    def test_discovery_does_not_replace_citations_with_cached_reading_or_misstate_outage(self):
+        from nexus_resume import wiki_master as master
+        def drive(model,s,role,context,methods,permissions,**kw):
+            s["plans"].append([dict(content="조회")])
+            actions={f.__name__:f for f in methods}
+            self.assertEqual(permissions(s,role),{"scan_recent"})
+            actions["scan_recent"]("")
+            actions["prioritize"]([],"후보 없음")
+        def run():
+            return master.dispatch(None,dict(graph=dict(seed="W1",nodes=fixture()["nodes"]),topic="실험",readings=[]),
+                                   [dict(id="W2")],"새 인용 논문 추가","","",lambda *_:None,lambda:None,intent="citing")
+        with patch.object(master,"graph",drive),patch.object(master,"recent",return_value=[]) as search:
+            self.assertEqual(run()["action"],"discover")
+            search.side_effect=TimeoutError()
+            self.assertEqual(run()["action"],"clarify")
+            with patch.object(master,"MAX_NODES",2):
+                self.assertIn("한도",run()["why"])
+            self.assertEqual(search.call_count,2)
+
     def test_catalog_filters_untrusted_fields(self):
         screen=workspace.screen(fixture(),dict(key="must not pass",filename="private-name.pdf",
                     visible=["W2","unknown"],selected="W1",hidden=["names","unknown"],layout="tree"))
@@ -40,6 +97,10 @@ class Workspace(unittest.TestCase):
             workspace.validate(ok,dict(fixture(),run=None),{})
 
     def invoke(self,drive):
+        with patch.object(workspace,"screen_intent",return_value={"route":"delegate"}):
+            return self.invoke_unmocked_screen(drive)
+
+    def invoke_unmocked_screen(self,drive,expected_edition=0):
         def graph(model,s,role,context,methods,permissions,**kwargs):
             self.assertEqual(role,"master")
             self.assertEqual(permissions(s,role),{"write_todos"})
@@ -49,7 +110,7 @@ class Workspace(unittest.TestCase):
         rows=[dict(run="abc",title="Synthetic A",seed="W1",notes=1,papers=2,
                    at="2026",editions=1,catalog=[["W1","Synthetic A"]])]
         def preview(refs,edition):
-            self.assertEqual((refs,edition),(["abc"],0))
+            self.assertEqual((refs,edition),(["abc"],expected_edition))
             state=fixture()
             state["run"]="abc"
             state["readings"][0]["category"]="내용 비교"

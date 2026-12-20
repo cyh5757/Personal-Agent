@@ -64,7 +64,7 @@ class Desk:
             goal,direct = fields["goal"],fields["direct"]
             require(isinstance(goal,str) and type(direct) is bool,"Invalid goal")
             goal = public_text(goal.strip(),limit=90) if goal.strip() else ""
-            if (goal,direct)==(data["goal"],data["direct"]):
+            if (normalized(goal),direct)==(normalized(data["goal"]),data["direct"]):
                 return
             data.update(goal=goal,direct=direct)
             fields = dict(goal=goal,direct=direct)
@@ -91,7 +91,7 @@ class Desk:
             reason = "사용자가 편입을 거절했습니다." if state=="reject" else "사용자가 검토를 마쳤습니다."
         else:
             state,reason = evaluate(report,**profile)
-        version = digest([profile,report["pdf_sha256"],report.get("study_sha256"),state,reason])
+        version = digest([dict(profile,goal=normalized(profile["goal"])),report["pdf_sha256"],report.get("study_sha256"),state,reason])
         prior = self.data["last"].get(key,{})
         changed = version != prior.get("version")
         item = dict(root=root,work=report["linked_work"],title=report["title"],pdf=report["pdf_sha256"],

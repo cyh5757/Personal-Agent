@@ -1,0 +1,641 @@
+{
+  "application": "NEXUS Paper Map",
+  "release": "v14",
+  "model": "gpt-5.4-mini",
+  "date": "2026-12-20",
+  "scope": "공개 논문으로 진행한 개발 중 실검증 두 경로의 발췌. 논문 지도 확장과 별도 PDF 대조를 서로 다른 설치본에서 실행. 키, 경로, 외부 호출 ID와 원문 전체 제외.",
+  "input_url": "https://arxiv.org/abs/1706.03762",
+  "question": "트랜스포머가 순환 구조 없이 번역 성능과 학습 병렬성을 확보한다는 근거는 무엇이며, 후속 연구에서 어떤 조건과 한계가 드러났는가?",
+  "editions": [
+    {
+      "input": "핵심 먼저",
+      "completed": "2026-12-20T08:01:43.769+00:00",
+      "study_sha256": "a41ef644c26a221192cfb1d95cc85d47c738bde8cd4b4598c0941bbc71de7476",
+      "previous": null,
+      "nodes": 19,
+      "readings": 3,
+      "accepted": {},
+      "deferred": 3,
+      "stages": [
+        {
+          "at": "2026-12-20T08:00:44.847+00:00",
+          "node": "resolve",
+          "label": "연구 범위 확인"
+        },
+        {
+          "at": "2026-12-20T08:00:55.839+00:00",
+          "node": "plan",
+          "label": "범주와 개념 설계"
+        },
+        {
+          "at": "2026-12-20T08:01:19.934+00:00",
+          "node": "focus",
+          "label": "독해 순서 선정"
+        },
+        {
+          "at": "2026-12-20T08:01:19.934+00:00",
+          "node": "citations",
+          "label": "공개 판본 확보"
+        },
+        {
+          "at": "2026-12-20T08:01:23.538+00:00",
+          "node": "read",
+          "label": "범주별 독해와 위치 검사"
+        },
+        {
+          "at": "2026-12-20T08:01:27.327+00:00",
+          "node": "read",
+          "label": "범주별 독해와 위치 검사"
+        },
+        {
+          "at": "2026-12-20T08:01:27.328+00:00",
+          "node": "organize",
+          "label": "논증 비교 대상 선정"
+        },
+        {
+          "at": "2026-12-20T08:01:32.258+00:00",
+          "node": "challenge",
+          "label": "독립 검토"
+        },
+        {
+          "at": "2026-12-20T08:01:36.679+00:00",
+          "node": "recheck",
+          "label": "인용 문맥과 발화 주체 재검토"
+        },
+        {
+          "at": "2026-12-20T08:01:39.759+00:00",
+          "node": "attribution",
+          "label": "발화 주체 독립 판독"
+        },
+        {
+          "at": "2026-12-20T08:01:43.763+00:00",
+          "node": "scope",
+          "label": "인용 행위와 추론 범위 분리"
+        },
+        {
+          "at": "2026-12-20T08:01:43.763+00:00",
+          "node": "convergence",
+          "label": "연구별 자체 결과 대조"
+        },
+        {
+          "at": "2026-12-20T08:01:43.763+00:00",
+          "node": "publish",
+          "label": "위키 작성 및 검증"
+        }
+      ],
+      "tools": [
+        {
+          "at": "2026-12-20T08:00:48.634+00:00",
+          "role": "master",
+          "tool": "write_todos",
+          "ok": true,
+          "receipt": "0878b44cd77f13a96150be1b7a384c547942e2b3148a6bfa7b8cd0fae2c41c8b"
+        },
+        {
+          "at": "2026-12-20T08:00:50.664+00:00",
+          "role": "master",
+          "tool": "set_ontology",
+          "ok": true,
+          "receipt": "fae6530bafa5f0f562ae1c9fb6b03742b18680252bd98d641590112403ea4a95"
+        },
+        {
+          "at": "2026-12-20T08:00:52.670+00:00",
+          "role": "master",
+          "tool": "write_todos",
+          "ok": true,
+          "receipt": "54ddb7f37c161c84c9269ded76960f065a2665853423f25280f2577c3f4117bc"
+        }
+      ]
+    },
+    {
+      "input": "그럼 이어서 읽어 줘.",
+      "completed": "2026-12-20T08:02:32.663+00:00",
+      "study_sha256": "eed8f83fe9152d869f3460a942e264ec8a93e9b731e35ad89ddc4075975e5170",
+      "previous": "a41ef644c26a221192cfb1d95cc85d47c738bde8cd4b4598c0941bbc71de7476",
+      "nodes": 19,
+      "readings": 5,
+      "accepted": {
+        "complements": 1
+      },
+      "deferred": 8,
+      "stages": [
+        {
+          "at": "2026-12-20T08:02:03.619+00:00",
+          "node": "resolve",
+          "label": "연구 범위 확인"
+        },
+        {
+          "at": "2026-12-20T08:02:03.620+00:00",
+          "node": "plan",
+          "label": "범주와 개념 설계"
+        },
+        {
+          "at": "2026-12-20T08:02:16.074+00:00",
+          "node": "focus",
+          "label": "독해 순서 선정"
+        },
+        {
+          "at": "2026-12-20T08:02:16.076+00:00",
+          "node": "citations",
+          "label": "공개 판본 확보"
+        },
+        {
+          "at": "2026-12-20T08:02:19.299+00:00",
+          "node": "read",
+          "label": "범주별 독해와 위치 검사"
+        },
+        {
+          "at": "2026-12-20T08:02:19.310+00:00",
+          "node": "organize",
+          "label": "논증 비교 대상 선정"
+        },
+        {
+          "at": "2026-12-20T08:02:24.431+00:00",
+          "node": "challenge",
+          "label": "독립 검토"
+        },
+        {
+          "at": "2026-12-20T08:02:28.417+00:00",
+          "node": "recheck",
+          "label": "인용 문맥과 발화 주체 재검토"
+        },
+        {
+          "at": "2026-12-20T08:02:28.419+00:00",
+          "node": "attribution",
+          "label": "발화 주체 독립 판독"
+        },
+        {
+          "at": "2026-12-20T08:02:28.421+00:00",
+          "node": "scope",
+          "label": "인용 행위와 추론 범위 분리"
+        },
+        {
+          "at": "2026-12-20T08:02:32.649+00:00",
+          "node": "convergence",
+          "label": "연구별 자체 결과 대조"
+        },
+        {
+          "at": "2026-12-20T08:02:32.651+00:00",
+          "node": "publish",
+          "label": "위키 작성 및 검증"
+        }
+      ],
+      "tools": [
+        {
+          "at": "2026-12-20T08:00:48.634+00:00",
+          "role": "master",
+          "tool": "write_todos",
+          "ok": true,
+          "receipt": "0878b44cd77f13a96150be1b7a384c547942e2b3148a6bfa7b8cd0fae2c41c8b"
+        },
+        {
+          "at": "2026-12-20T08:00:50.664+00:00",
+          "role": "master",
+          "tool": "set_ontology",
+          "ok": true,
+          "receipt": "fae6530bafa5f0f562ae1c9fb6b03742b18680252bd98d641590112403ea4a95"
+        },
+        {
+          "at": "2026-12-20T08:00:52.670+00:00",
+          "role": "master",
+          "tool": "write_todos",
+          "ok": true,
+          "receipt": "54ddb7f37c161c84c9269ded76960f065a2665853423f25280f2577c3f4117bc"
+        }
+      ]
+    },
+    {
+      "input": "이 논문을 인용한 새 연구를 찾아 위키에 추가해 줘.",
+      "completed": "2026-12-20T08:05:30.676+00:00",
+      "study_sha256": "091f6445e71cfb0099d8595953c232af349fe127c116f2525be8206eb1587470",
+      "previous": "eed8f83fe9152d869f3460a942e264ec8a93e9b731e35ad89ddc4075975e5170",
+      "nodes": 35,
+      "readings": 8,
+      "accepted": {
+        "complements": 2,
+        "supports": 3
+      },
+      "deferred": 17,
+      "stages": [
+        {
+          "at": "2026-12-20T08:04:35.561+00:00",
+          "node": "resolve",
+          "label": "연구 범위 확인"
+        },
+        {
+          "at": "2026-12-20T08:04:35.562+00:00",
+          "node": "plan",
+          "label": "범주와 개념 설계"
+        },
+        {
+          "at": "2026-12-20T08:04:56.331+00:00",
+          "node": "focus",
+          "label": "독해 순서 선정"
+        },
+        {
+          "at": "2026-12-20T08:04:56.335+00:00",
+          "node": "citations",
+          "label": "공개 판본 확보"
+        },
+        {
+          "at": "2026-12-20T08:04:59.859+00:00",
+          "node": "read",
+          "label": "범주별 독해와 위치 검사"
+        },
+        {
+          "at": "2026-12-20T08:05:03.374+00:00",
+          "node": "read",
+          "label": "범주별 독해와 위치 검사"
+        },
+        {
+          "at": "2026-12-20T08:05:03.396+00:00",
+          "node": "organize",
+          "label": "논증 비교 대상 선정"
+        },
+        {
+          "at": "2026-12-20T08:05:17.199+00:00",
+          "node": "challenge",
+          "label": "독립 검토"
+        },
+        {
+          "at": "2026-12-20T08:05:22.593+00:00",
+          "node": "recheck",
+          "label": "인용 문맥과 발화 주체 재검토"
+        },
+        {
+          "at": "2026-12-20T08:05:22.595+00:00",
+          "node": "attribution",
+          "label": "발화 주체 독립 판독"
+        },
+        {
+          "at": "2026-12-20T08:05:22.599+00:00",
+          "node": "scope",
+          "label": "인용 행위와 추론 범위 분리"
+        },
+        {
+          "at": "2026-12-20T08:05:30.645+00:00",
+          "node": "convergence",
+          "label": "연구별 자체 결과 대조"
+        },
+        {
+          "at": "2026-12-20T08:05:30.645+00:00",
+          "node": "publish",
+          "label": "위키 작성 및 검증"
+        }
+      ],
+      "tools": [
+        {
+          "at": "2026-12-20T08:00:48.634+00:00",
+          "role": "master",
+          "tool": "write_todos",
+          "ok": true,
+          "receipt": "0878b44cd77f13a96150be1b7a384c547942e2b3148a6bfa7b8cd0fae2c41c8b"
+        },
+        {
+          "at": "2026-12-20T08:00:50.664+00:00",
+          "role": "master",
+          "tool": "set_ontology",
+          "ok": true,
+          "receipt": "fae6530bafa5f0f562ae1c9fb6b03742b18680252bd98d641590112403ea4a95"
+        },
+        {
+          "at": "2026-12-20T08:00:52.670+00:00",
+          "role": "master",
+          "tool": "write_todos",
+          "ok": true,
+          "receipt": "54ddb7f37c161c84c9269ded76960f065a2665853423f25280f2577c3f4117bc"
+        }
+      ]
+    }
+  ],
+  "admission": {
+    "at": "2026-12-20T08:04:30.966+00:00",
+    "cites": {
+      "source": "W4386857706",
+      "target": "W2626778328",
+      "kind": "cites",
+      "metadata_url": "https://api.openalex.org/works/W4386857706",
+      "proof": "https://api.openalex.org/works/W4386857706#referenced_works contains W2626778328"
+    },
+    "report": {
+      "title": "P-Transformer: Towards Better Document-to-Document Neural Machine Translation",
+      "verdict": "partial",
+      "reason": "병렬성보다 학습 가능성과 번역 성능의 조건·한계를 다룬다. 순환 없이도 가능하다는 씨앗 주장과 달리, 문서 단위에서는 작은 데이터에서 실패한다는 후속 한계를 제시한다.",
+      "sources": [
+        {
+          "id": "W4386857706",
+          "title": "P-Transformer: Towards Better Document-to-Document Neural Machine Translation",
+          "label": "첨부 PDF 1쪽",
+          "url": "https://arxiv.org/pdf/2212.05830#page=1",
+          "claim": "문서-문서 번역을 트랜스포머로 처음부터 직접 학습하면 특히 작은 데이터에서 수렴에 실패한다고 말한다."
+        },
+        {
+          "id": "W2626778328",
+          "title": "Attention Is All You Need",
+          "label": "제공 PDF 1쪽",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "claim": "저자들은 순환과 합성곱을 버리고 오로지 주의만으로 동작하는 Transformer를 제안하며, 두 번역 과제에서 더 좋은 품질과 더 큰 병렬성을 얻었다고 요약한다."
+        }
+      ],
+      "limits": [
+        "두 번역 과제의 일반 성능 향상을 직접 보이지 않음",
+        "순환·합성곱 제거의 병렬성 이점은 여기서 검증되지 않음",
+        "원문이나 위키 근거와 대조되지 않은 독해 결과는 제외했습니다."
+      ],
+      "receipts": [
+        "47ebd1c780c6d1da0d82654a1238ddb18e7a75c8959a516ec73e26e9411fa415",
+        "acb47138a70cfdac5a5ace691f245784b3e908be9d7a4383f4211966467e4923"
+      ]
+    }
+  },
+  "papers": [
+    {
+      "linked_work": "W2626778328",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "category": "시퀀스 변환 및 번역 모델",
+      "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "linked_work": "W2949335953",
+      "title": "Effective Approaches to Attention-based Neural Machine Translation",
+      "url": "https://arxiv.org/abs/1508.04025",
+      "category": "시퀀스 변환 및 번역 모델",
+      "sha256": "a5c2cad84e769520e7c66f3193fdd206505e322a2ca801a411581375d2c4b5e2"
+    },
+    {
+      "linked_work": "W2949680570",
+      "title": "Can Active Memory Replace Attention?",
+      "url": "https://arxiv.org/abs/1610.08613",
+      "category": "메모리/상태 기반 모델",
+      "sha256": "57567c72c96fc255a98674520460665d013e11a8c77b962b1f90bce443de73d9"
+    },
+    {
+      "linked_work": "W2898627924",
+      "title": "Parallel Attention Mechanisms in Neural Machine Translation",
+      "url": "https://arxiv.org/abs/1810.12427",
+      "category": "시퀀스 변환 및 번역 모델",
+      "sha256": "6510af1db420a944248ccfeb0a81f09829c472be8551c5ae1e5e3f390a693e4b"
+    },
+    {
+      "linked_work": "W2955058313",
+      "title": "Dual Attention Network for Scene Segmentation",
+      "url": "https://arxiv.org/abs/1809.02983",
+      "category": "비전/생성 모델",
+      "sha256": "bde4620631ec378ee636b91d3c1d9e73a66977d79c8264f92a5d63f099c6e4cd"
+    },
+    {
+      "linked_work": "W4386857706",
+      "title": "P-Transformer: Towards Better Document-to-Document Neural Machine Translation",
+      "url": "https://arxiv.org/abs/2212.05830",
+      "category": "시퀀스 변환 및 번역 모델",
+      "sha256": "1a640f5585a5fc45ea271e76766b67e69d9b6cc4f2ba0a0c3bd7e6002b4b0bf1"
+    },
+    {
+      "linked_work": "W4285121328",
+      "title": "Rethinking Document-level Neural Machine Translation",
+      "url": "https://aclanthology.org/2022.findings-acl.279/",
+      "category": "시퀀스 변환 및 번역 모델",
+      "sha256": "5fc78933ba7b5db1819f1bc0e4089f84c8766e24faaed5ff62c8598cf6b09134"
+    },
+    {
+      "linked_work": "W3103878009",
+      "title": "Long-Short Term Masking Transformer: A Simple but Effective Baseline for Document-level Neural Machine Translation",
+      "url": "https://aclanthology.org/2020.emnlp-main.81/",
+      "category": "시퀀스 변환 및 번역 모델",
+      "sha256": "1d10760210b7cdb4819577d310f508df4ab7b2971e10ee6c18982b7ab0899bfe"
+    }
+  ],
+  "accepted": [
+    {
+      "source": "W2898627924",
+      "target": "W2626778328",
+      "kind": "complements",
+      "rationale": "두 문헌은 같은 질문, 즉 순환 구조 없이 번역 성능과 병렬성을 확보하는 근거를 서로 다른 각도에서 설명한다. 왼쪽은 병렬 인코딩 분기와 BLEU·학습시간 비교로 경험적 근거를 보태고, 오른쪽은 재귀·합성곱 제거와 최소 순차 연산이라는 구조적 근거를 제시하므로 상호보완적이다.",
+      "review": "두 문헌은 모두 번역 모델에서 순차 연산을 줄여 병렬성을 높인다는 같은 핵심 주장에 맞닿아 있다. 왼쪽은 인코더-디코더의 이전 층을 병렬화해 순차 연산을 제거함으로써 짧은 학습 시간과 새로운 SOTA를 얻었다고 말하고, 오른쪽은 재귀·합성곱이 없는 셀프어텐션이 순차 연산 수를 O(1)로 줄이며 포지셔닝을 별도로 주입해야 한다고 설명해 병렬화 근거를 구조적으로 뒷받침한다. 따라서 질문의 ‘근거’라는 측면에서는 상호보완 관계로 볼 수 있다.",
+      "source_evidence": {
+        "claim": "저자들은 병렬화된 새 모델이 단일 NVIDIA GTX 1070에서 약 3시간만에 학습될 수 있고 새로운 state of the art를 달성한다고 주장한다.",
+        "label": "1쪽",
+        "url": "https://arxiv.org/pdf/1810.12427#page=1",
+        "sha256": "ec54b7002ab5c883fa9414220c2871e71f0b664e6b062eb8646bc90476818dd0"
+      },
+      "target_evidence": {
+        "claim": "자기주의 층은 시퀀스 길이 n에 대해 O(n2·d) 복잡도를 가지지만 순차 연산은 O(1)이라 병렬화에 유리하다고 표에 정리한다.",
+        "label": "제공 PDF 6쪽",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "sha256": "dbeb1e805b7d8578a5b354de5209bad9272371dd11820c9faf00c60bf8a23c98"
+      }
+    },
+    {
+      "source": "W4386857706",
+      "target": "W2626778328",
+      "kind": "supports",
+      "rationale": "좌측은 긴 시퀀스에서 recurrence/convolution 없이도 positional encoding으로 순서 정보를 넣어야 한다고 설명하고, 번역 실험에서 성능 향상과 더 높은 병렬성, 더 짧은 학습 시간을 보고한다. 우측도 동일하게 recurrence와 convolution을 배제한 attention-only 구조가 번역 품질, 병렬성, 학습 효율을 개선한다고 주장한다. 다만 좌측은 장문 문서 번역 맥락의 구체적 조건을, 우측은 일반 기계번역 설정을 다룬다는 점에서 범위는 제한된다.",
+      "review": "두 문헌 모두 recurrence와 convolution을 배제한 self-attention 기반 구조가 순서 정보를 positional encoding으로 보완하며, 기계번역에서 더 나은 품질과 더 높은 병렬성·더 짧은 학습 시간을 보였다고 직접 제시한다.",
+      "source_evidence": {
+        "claim": "소형 데이터의 문서-문서 번역에서 vanilla Transformer가 수렴하지 않으며, 상위 인코더 층에서 위치 정보가 약화·소실되고 이것이 교차주의의 평탄한 가중치와 학습 실패로 이어진다고 가정한다.",
+        "label": "제공 PDF 2쪽",
+        "url": "https://arxiv.org/abs/2212.05830",
+        "sha256": "081cade8c4d319ed07c8246069529d0194584b27064daae96e55e9e4a7ed144b"
+      },
+      "target_evidence": {
+        "claim": "자기주의 층은 시퀀스 길이 n에 대해 O(n2·d) 복잡도를 가지지만 순차 연산은 O(1)이라 병렬화에 유리하다고 표에 정리한다.",
+        "label": "제공 PDF 6쪽",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "sha256": "dbeb1e805b7d8578a5b354de5209bad9272371dd11820c9faf00c60bf8a23c98"
+      }
+    },
+    {
+      "source": "W4386857706",
+      "target": "W4285121328",
+      "kind": "complements",
+      "rationale": "두 문서는 모두 순환 구조 없이 Transformer 계열이 문서 번역을 수행할 수 있다는 질문을 다루지만, 하나는 위치 정보 보강으로 긴 문서에서의 실패 원인을 설명하고 다른 하나는 학습 기법과 실험 결과로 원래 Transformer의 성능과 병렬성 한계를 평가하므로, 같은 질문에 대한 상보적 근거이다.",
+      "review": "두 인용문은 같은 주제(문서 단위 번역에서 Transformer의 성능)를 서로 보완하는 방식으로 다룹니다. 전자는 위치 임베딩을 어텐션에 명시적으로 주입해 긴 입력에서 상위층의 위치 정보 소실을 줄이는 설계를 통해 문서 번역 성능과 한계를 제시하고, 후자는 원래 Transformer도 적절한 학습 기법으로 길이 2000단어 수준의 문서 번역에서 강한 성능을 낼 수 있으며 문장형 모델보다 좋은 결과를 보인다고 평가합니다. 즉, 하나는 구조적 보강과 병목을, 다른 하나는 원형 모델의 학습 조건과 성능을 보여 주어 같은 질문에 대한 상보적 근거를 제공합니다.",
+      "source_evidence": {
+        "claim": "위치 정보를 attention의 query-key 쌍에 명시적으로 더하는 간단한 position-aware self-attention과 cross-attention을 제안해 Doc2Doc를 직접 번역하는 일반적 모델로 만들었고, 성능 향상은 확인되지만 긴 문서의 메모리 사용은 한계로 남는다.",
+        "label": "제공 PDF 11쪽",
+        "url": "https://arxiv.org/abs/2212.05830",
+        "sha256": "7b8d9c0741c2bc0dc372d89c4859af6ff08744e7827af294b1fe2bb6900ee9f9"
+      },
+      "target_evidence": {
+        "claim": "기본 Transformer에 적절한 학습 기법을 더하면 문서 번역에서 강한 결과를 낼 수 있고, 길이가 2000단어에 이르는 경우도 다룰 수 있다고 본다.",
+        "label": "3537쪽",
+        "url": "https://aclanthology.org/2022.findings-acl.279.pdf#page=1",
+        "sha256": "a00ce4024c802617528ec02183790d8d1d668d236a855c54fe2c0f218d826570"
+      }
+    },
+    {
+      "source": "W4285121328",
+      "target": "W2626778328",
+      "kind": "supports",
+      "rationale": "두 발췌문 모두 같은 핵심 명제를 직접 제시한다. 즉, recurrence와 convolution을 쓰지 않는 attention-only Transformer가 번역 성능을 높이고 학습 병렬성을 개선하며 학습 시간을 줄인다는 점이다. 후속 문헌의 조건·한계 논의는 별도 발췌에 있으나, 이 선택된 쌍만 놓고 보면 같은 좁은 주장에 대한 독립적 재진술이어서 supports가 가장 적절하다.",
+      "review": "두 발췌문은 모두 Transformer가 recurrence와 convolution을 제거한 attention-only 구조이며, 기계번역에서 더 나은 품질과 더 높은 병렬성, 더 짧은 학습 시간을 보였다는 같은 좁은 명제를 직접 진술한다.",
+      "source_evidence": {
+        "claim": "기본 Transformer에 적절한 학습 기법을 더하면 문서 번역에서 강한 결과를 낼 수 있고, 길이가 2000단어에 이르는 경우도 다룰 수 있다고 본다.",
+        "label": "3537쪽",
+        "url": "https://aclanthology.org/2022.findings-acl.279.pdf#page=1",
+        "sha256": "a00ce4024c802617528ec02183790d8d1d668d236a855c54fe2c0f218d826570"
+      },
+      "target_evidence": {
+        "claim": "저자들은 순환과 합성곱을 버리고 오로지 주의만으로 동작하는 Transformer를 제안하며, 두 번역 과제에서 더 좋은 품질과 더 큰 병렬성을 얻었다고 요약한다.",
+        "label": "제공 PDF 1쪽",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "sha256": "14b1254f9ebf09a6d87c78d306b14a9b5cb5b4bd4c583078e60c581e149611ab"
+      }
+    },
+    {
+      "source": "W4386857706",
+      "target": "W2949335953",
+      "kind": "supports",
+      "rationale": "둘 다 번역에서 attention이 소스-타깃 대응을 더 유용하게 만들면 성능이 향상된다는 제한된 명제를 지지한다. 왼쪽은 상위 인코더 층에서 위치 정보 소실 때문에 교차주의가 정렬 정보를 얻지 못해 문서 번역 학습이 실패하며, 위치 임베딩을 query-key에 넣는 방식으로 이를 개선했다고 보고한다. 오른쪽은 global/local attention과 predictive alignment가 비주의 시스템보다 BLEU를 크게 높였고, local-p가 추가 개선을 줘 attention 설계가 번역 품질 향상에 실제로 기여함을 보인다.",
+      "review": "두 글 모두 번역에서 주의 메커니즘이 성능 향상에 기여한다는 결과를 제시한다. 왼쪽은 위치 정보가 부족해 교차주의가 평평해지고 학습 실패가 나며, 위치 정보를 주입하면 이를 개선한다고 보고한다. 오른쪽은 전역/국소 주의와 정렬 함수가 비주의 대비 BLEU를 크게 올린다고 실험으로 보인다.",
+      "source_evidence": {
+        "claim": "소형 데이터의 문서-문서 번역에서 vanilla Transformer가 수렴하지 않으며, 상위 인코더 층에서 위치 정보가 약화·소실되고 이것이 교차주의의 평탄한 가중치와 학습 실패로 이어진다고 가정한다.",
+        "label": "제공 PDF 2쪽",
+        "url": "https://arxiv.org/abs/2212.05830",
+        "sha256": "081cade8c4d319ed07c8246069529d0194584b27064daae96e55e9e4a7ed144b"
+      },
+      "target_evidence": {
+        "claim": "저자들은 모든 소스 위치를 보는 global 방식과 일부 소스 위치만 보는 local 방식을 새로 제안하며, local 방식은 계산이 더 싸고 거의 모든 곳에서 미분 가능해 학습하기 쉽다고 설명한다.",
+        "label": "2쪽",
+        "url": "https://arxiv.org/pdf/1508.04025#page=2",
+        "sha256": "ae8cfde086a259ca51283467b4410d08f1cbd5002f673438386f7a9603b656e8"
+      }
+    }
+  ],
+  "attachment": {
+    "at": "2026-12-20T08:08:10.022+00:00",
+    "title": "Very Deep Transformers for Neural Machine Translation",
+    "verdict": "partial",
+    "reason": "후속 연구로서 번역 성능 향상은 보여주지만, 순환 제거와 병렬성의 근거 자체가 아니라 깊이 확장 가능성을 다룬다.",
+    "uses": [
+      "깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인",
+      "원래 Transformer 주장과 달리 깊이·초기화 조건이 중요했는지 비교"
+    ],
+    "limits": [
+      "학습 병렬성 자체의 실험 근거는 없음",
+      "새 아키텍처 제안이 아니라 후속 최적화 연구임"
+    ],
+    "sources": [
+      {
+        "id": "W3066373881",
+        "title": "Very Deep Transformers for Neural Machine Translation",
+        "label": "첨부 PDF 1쪽",
+        "url": "https://arxiv.org/pdf/2008.07772#page=1",
+        "claim": "표준 Transformer를 매우 깊게 학습시키는 것이 가능하다고 주장한다."
+      },
+      {
+        "id": "W2626778328",
+        "title": "Attention Is All You Need",
+        "label": "제공 PDF 1쪽",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "claim": "저자들은 순환을 없애고 오직 어텐션에만 의존하는 새로운 아키텍처 Transformer를 제안하며, 번역 실험에서 기존 최고보다 더 좋은 품질과 더 높은 병렬성을 보였다고 주장한다."
+      }
+    ],
+    "challenge": "성능 향상은 초기화와 깊이 조합의 결과라서, 순환 제거와 병렬성 확보라는 원 주장 자체의 증거로 읽기 어렵다.",
+    "receipts": [
+      "f8f2adc01eb346fa8350735a87878803984fbc58c9226c805a4c5f0827117ed9",
+      "2868b0ad1b613386cee69496e7de1bfbae5e0c5b3faf848c4f1137671e5e6080"
+    ],
+    "pdf_sha256": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d"
+  },
+  "local_decisions": [
+    {
+      "at": "2026-12-20T08:08:10.026+00:00",
+      "action": "assess",
+      "state": "review",
+      "goal": "",
+      "direct": false,
+      "reason": "후속 연구로서 번역 성능 향상은 보여주지만, 순환 제거와 병렬성의 근거 자체가 아니라 깊이 확장 가능성을 다룬다.",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-20T08:08:13.091+00:00",
+      "action": "profile",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-20T08:08:13.093+00:00",
+      "action": "assess",
+      "state": "review",
+      "goal": "번역 성능",
+      "direct": false,
+      "reason": "깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-20T08:08:14.331+00:00",
+      "action": "profile",
+      "goal": "학습 병렬성",
+      "direct": false
+    },
+    {
+      "at": "2026-12-20T08:08:14.332+00:00",
+      "action": "assess",
+      "state": "hold",
+      "goal": "학습 병렬성",
+      "direct": false,
+      "reason": "적용 한계에 해당합니다. 학습 병렬성 자체의 실험 근거는 없음",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-20T08:08:16.649+00:00",
+      "action": "reject",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-20T08:08:16.650+00:00",
+      "action": "assess",
+      "state": "reject",
+      "goal": "학습 병렬성",
+      "direct": false,
+      "reason": "사용자가 편입을 거절했습니다.",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-20T08:08:17.866+00:00",
+      "action": "profile",
+      "goal": "",
+      "direct": false
+    },
+    {
+      "at": "2026-12-20T08:08:17.867+00:00",
+      "action": "assess",
+      "state": "reject",
+      "goal": "",
+      "direct": false,
+      "reason": "사용자가 편입을 거절했습니다.",
+      "work": "W3066373881"
+    }
+  ],
+  "ui_changes_utc": [
+    "08:14:09 PLAN [{\"op\":\"map\",\"reset\":true}] 저장한 논문 지도 열기",
+    "08:14:09 POST /api/history/open 200",
+    "08:14:10 MAP 표시 35 / 35편  ·  원문 독해 8편 메모리/상태 기반 모델1,비전/생성 모델1,시퀀스 변환 및 번역 모델6,서지 정보27,지지3,보완2,반박0,✓인용 · 관련 후보98,✓공통 개념8,✓논문 이름,✓관계 이름 false false",
+    "08:14:13 PLAN [{\"op\":\"map\",\"layout\":\"years\",\"kinds\":[\"supports\"],\"off\":[\"index\",\"shared\",\"bridge\",\"hold\"]}] 논문 지도 설정",
+    "08:14:16 MAP 표시 4 / 35편  ·  원문 독해 4편 메모리/상태 기반 모델1,비전/생성 모델1,시퀀스 변환 및 번역 모델6,서지 정보27,지지3,✓논문 이름,✓관계 이름 true false",
+    "08:14:18 PLAN [{\"op\":\"map\",\"reset\":true},{\"op\":\"paper\",\"id\":\"W2626778328\"}] 논문 지도 설정",
+    "08:14:21 MAP 표시 35 / 35편  ·  원문 독해 8편 메모리/상태 기반 모델1,비전/생성 모델1,시퀀스 변환 및 번역 모델6,서지 정보27,지지3,보완2,반박0,✓인용 · 관련 후보98,✓공통 개념8,✓논문 이름,✓관계 이름 true true",
+    "08:14:24 PLAN [{\"op\":\"map\",\"categories\":[\"시퀀스 변환 및 번역 모델\",\"메모리/상태 기반 모델\",\"비전/생성 모델\"]}] 논문 지도 설정",
+    "08:14:27 MAP 표시 8 / 35편  ·  원문 독해 8편 메모리/상태 기반 모델1,비전/생성 모델1,시퀀스 변환 및 번역 모델6,지지3,보완2,반박0,✓인용 · 관련 후보98,✓공통 개념8,✓논문 이름,✓관계 이름 true false",
+    "08:14:29 PLAN [{\"op\":\"map\",\"categories\":[\"서지 정보\"]}] 논문 지도 설정",
+    "08:14:32 MAP 표시 27 / 35편  ·  서지 정보만 서지 정보27,지지3,보완2,반박0,✓인용 · 관련 후보98,✓공통 개념8,✓논문 이름,✓관계 이름 true false",
+    "08:14:35 PLAN [{\"op\":\"map\",\"reset\":true}] 저장한 논문 지도 열기",
+    "08:14:35 POST /api/history/open 200",
+    "08:14:38 MAP 표시 19 / 19편  ·  원문 독해 3편 메모리/상태 기반 모델1,시퀀스 변환 및 번역 모델2,서지 정보16,지지0,보완0,반박0,✓인용 · 관련 후보37,✓공통 개념2,✓논문 이름,✓관계 이름 true false",
+    "08:14:40 PLAN [{\"op\":\"map\",\"reset\":true}] 저장한 논문 지도 열기",
+    "08:14:40 POST /api/history/open 200",
+    "08:14:43 MAP 표시 35 / 35편  ·  원문 독해 8편 메모리/상태 기반 모델1,비전/생성 모델1,시퀀스 변환 및 번역 모델6,서지 정보27,지지3,보완2,반박0,✓인용 · 관련 후보98,✓공통 개념8,✓논문 이름,✓관계 이름 true false",
+    "08:14:47 PLAN [{\"op\":\"answer\",\"id\":\"W2626778328\"}] 기준 논문 근거",
+    "08:07:31 COMPARE 논증 비교",
+    "08:07:32 PAGE https://arxiv.org/pdf/1610.08613#page=1 true",
+    "08:07:32 PAGE https://arxiv.org/pdf/1706.03762#page=1 true",
+    "08:08:03 PRIOR NEXUS · 논문 지도",
+    "08:08:04 SELECT sample-2008.07772.pdf",
+    "08:08:13 GOAL 번역 성능 검토 제안Very Deep Transformers for Neural Machine Translation깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인새 근거　표준 Transformer를 매우 깊게 학습시키는 것이 가능하다고 주장한다.첨부 PDF 1쪽 ↗기존 근거　저자들은 순환을 없",
+    "08:08:14 GOAL 학습 병렬성 보류Very Deep Transformers for Neural Machine Translation적용 한계에 해당합니다. 학습 병렬성 자체의 실험 근거는 없음새 근거　표준 Transformer를 매우 깊게 학습시키는 것이 가능하다고 주장한다.첨부 PDF 1쪽 ↗기존 근거　저자들은 순환을 없애고 오직",
+    "08:08:16 GOAL 학습 병렬성 보류Very Deep Transformers for Neural Machine Translation적용 한계에 해당합니다. 학습 병렬성 자체의 실험 근거는 없음새 근거　표준 Transformer를 매우 깊게 학습시키는 것이 가능하다고 주장한다.첨부 PDF 1쪽 ↗기존 근거　저자들은 순환을 없애고 오직",
+    "08:08:17 DECLINE 거절Very Deep Transformers for Neural Machine Translation사용자가 편입을 거절했습니다.새 근거　표준 Transformer를 매우 깊게 학습시키는 것이 가능하다고 주장한다.첨부 PDF 1쪽 ↗기존 근거　저자들은 "
+  ]
+}

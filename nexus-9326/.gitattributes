@@ -13,3 +13,20 @@ nexus_resume/knowledge_wiki/** -text
 *.pyw text eol=lf
 *.cjs text eol=lf
 nexus_resume/*.html text eol=lf
+
+# Match the files in the submitted Windows ZIP regardless of core.autocrlf.
+distribution/*.md text eol=crlf
+distribution/START.html text eol=crlf
+distribution/REVIEW.html text eol=lf
+distribution/evidence/live-v14.json text eol=crlf
+distribution/evidence/live-v14.md text eol=lf
+distribution/*.pdf binary
+REBUILD.md text eol=crlf
+THIRD_PARTY_NOTICES.md text eol=crlf
+tools/StartNexus.cs text eol=crlf
+engine/windows-wheels.lock text eol=crlf
+evidence/personalization.json text eol=crlf
+evidence/records.json text eol=crlf
+requirements-wiki.txt text eol=lf
+library-a80044c0bc2f.html text eol=lf
+usage.json text eol=lf

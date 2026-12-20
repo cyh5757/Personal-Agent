@@ -24,6 +24,16 @@ STRUCTURED = fit.providers.structured
 
 
 class Fit(unittest.TestCase):
+    def test_blind_review_uses_original_text_locations_and_separate_pair_indices(self):
+        self.run_fit()
+        pairs=self.calls[-1][1]["pairs"]
+        self.assertEqual([p["index"] for p in pairs],[1])
+        for pair in pairs:
+            self.assertTrue(1<=len(pair["anchors"])<=3)
+            for anchor in pair["anchors"]:
+                fit._anchor(anchor,pair["text"])
+            self.assertNotIn("verdict",pair)
+
     def setUp(self):
         self.enterContext(patch("socket.socket.connect", side_effect=AssertionError("offline only")))
         self.enterContext(patch.object(fit.providers, "_credential", side_effect=AssertionError("no key")))

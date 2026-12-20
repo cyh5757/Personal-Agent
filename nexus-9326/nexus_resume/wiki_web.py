@@ -1161,7 +1161,10 @@ class Studio:
         from .wiki_chat import respond
         def check():
             harness.check_stop(self.stop_event)
+        held=[]
         def event(label,detail):
+            if label in ("후보 보류","위키 추가 보류","연구 기준 · 편입 보류","검토 완료 · 생략"):
+                held.append(label+" · "+detail[:250])
             self.update(dict(phase="master",label=label,detail=detail))
         def restore(label,answer,*,error=None):
             with self.lock:
@@ -1181,6 +1184,9 @@ class Studio:
                 else:
                     route=wiki_master.dispatch(model,study,options,question,context,focus,event,check,display,intent=intent)
                 check()
+                if intent in ("citing","discover") and (route["action"] not in ("discover","clarify")
+                        or (intent=="citing" and route["action"]=="discover" and route.get("cites")!=(focus or study["graph"]["seed"]))):
+                    return restore("검색 범위 확인 필요",dict(answer="요청한 범위의 검색을 확인하지 못해 기존 판본을 유지했습니다.",sources=[]))
                 with self.lock:
                     self.state["supervisor"]=dict(self.state["supervisor"],
                         **{k:route[k] for k in ("action","why","plan","tools")},found=len(route["candidates"]))
@@ -1213,6 +1219,9 @@ class Studio:
                             doc=attachment(pdf,self.local)
                             require(doc["linked_work"]==uid and doc["url"]=="https://arxiv.org/abs/"+aid,
                                     "Candidate identity mismatch")
+                            with self.lock:
+                                task=self.state["supervisor"]
+                                task["reviewed"]=task.get("reviewed",0)+1
                             admission=self._review_candidate(model,study,doc,pdf,event)
                         except PermissionError:
                             raise
@@ -1224,8 +1233,10 @@ class Studio:
                                 admission["cites"]=route["cites"]
                             break
                     if not admission:
-                        return restore("추가 원문 없음",dict(answer=route["why"]+"\n공개 판본과 관련성을 모두 확인한 새 논문이 없어 위키를 유지했습니다.",
-                                                         sources=[]))
+                        detail="검색한 범위에서 편입할 논문을 확인하지 못해 기존 위키를 유지했습니다."
+                        if held:
+                            detail+="\n"+"\n".join(held[:3])
+                        return restore("추가 원문 없음",dict(answer=detail,sources=[]))
                     choice="auto"
                 else:
                     choice=route["ids"][0]
