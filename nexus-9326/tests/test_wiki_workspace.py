@@ -71,7 +71,7 @@ class Workspace(unittest.TestCase):
             self.assertIn("error",submit(json.dumps(steps),"범주 선택"))
             steps.append(dict(op="style",nodeSize=150))
             self.assertTrue(submit(json.dumps(steps),"노드도 조정")["validated"])
-        with patch.object(workspace.wiki_provider,"structured",return_value=({"correction":"크기 누락"},{})):
+        with patch.object(workspace.wiki_provider,"structured",side_effect=[({"correction":"크기 누락"},{}),({"correction":""},{})]):
             plan=self.invoke(drive)
         self.assertEqual(plan["runs"],["abc"])
         self.assertEqual(len(plan["steps"]),2)

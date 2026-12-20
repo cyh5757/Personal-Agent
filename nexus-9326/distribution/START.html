@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS · 논문 연구실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d16;color:#e9efff;font:16px/1.7 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1060px;margin:auto;padding:32px 28px 60px}header,nav,aside{display:flex;align-items:center;flex-wrap:wrap;gap:22px}header{justify-content:space-between;border-bottom:1px solid #2b3547;padding-bottom:18px;letter-spacing:.2em}a{color:#95e7d7;text-decoration:none}a:hover{text-decoration:underline}small,p{color:#acb9d2}small{letter-spacing:.08em}section{position:relative;isolation:isolate;padding:60px 0 44px}section p{max-width:570px}h1{font-size:clamp(31px,5.1vw,51px);letter-spacing:-.055em;line-height:1.32;margin:14px 0}h2{letter-spacing:-.04em;margin:0;font-size:21px}aside{background:#131e2a;border:1px solid #2d4051;padding:21px;border-radius:12px}aside b{color:#8ce6d2}aside p{flex:1 1 320px;font-size:14px;margin:0}article{border-bottom:1px solid #273346;padding:22px 0;display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center}article p{margin:5px 0 0;font-size:14px}article small{color:#9fb1f3;font-family:Consolas,monospace}nav{margin-top:28px;font-size:14px}canvas{position:absolute;right:0;top:0;width:40%;height:100%;z-index:-1}a.cta{background:#8ce6d2;color:#0b1920;border-radius:7px;padding:10px 16px;font-weight:bold}header a{font-size:14px;letter-spacing:0}@media(max-width:800px){canvas{opacity:.25}article{grid-template-columns:34px auto}article>a{grid-column:2}section{padding:30px 0}}
+</style></head><body><main>
+<header><strong>NEXUS &nbsp; / &nbsp; PAPER MAP</strong><a href="guide.pdf">작품 설명서 ↗</a></header>
+<section><small>2026 LANGCHAIN PERSONAL AGENT HACKATHON　·　METO</small>
+<h1>이 논문은 내 주장을<br>어디까지 뒷받침할까?</h1>
+<p>90초 체험　① 같은 논문에서 목표 바꾸기　② 중복 지지 정정 확인　③ 근거 기록 열기</p>
+<nav><a class="cta" href="REVIEW.html">목표 A와 B 비교하기　→</a><a href="demo.mp4">▷ 2분 29초 시연 보기</a></nav>
+<canvas width="830" height="720" aria-hidden="true"></canvas></section>
+<aside><b>내 논문으로 시작하려면</b><p>Windows x64에서 압축을 모두 풀고 <strong>Start NEXUS.exe</strong>를 더블클릭하세요. 실행 기록 재생과 위키 열람에는 키가 필요 없습니다. 채팅에는 본인 OpenAI 키를 사용합니다. 새 연구는 공개 PDF나 arXiv 링크와 본인 OpenAI 키가 필요합니다.</p><a href="QUICKSTART.md">실행 안내 ↗</a></aside>
+<article><small>01</small><div><h2>다음 한 편을 읽으면 무엇이 달라질까?</h2><p><a href="step1/index.html">기준 논문과 2편</a>을 읽고, 가중 트랜스포머 연구를 추가해 3쌍을 더 대조했습니다.</p></div><a href="step2/index.html">2단계 확인 →</a></article>
+<article><small>02</small><div><h2>34편 중 22편을 읽고 72쌍을 대조한 결과</h2><p>NeurIPS 2017 · <a href="neurips/index.html">자동 판정 10건</a>에서 <a href="evidence/audit.json">5건을 더 유보한 이유</a>를 확인하세요.</p></div><a href="reviewed/index.html">추가 검토판 →</a></article>
+<article><small>03</small><div><h2>Attention은 설명이 될 수 있을까?</h2><p>54편의 인용망에서 <a href="demo/index.html#argument:edge:11">직접 반론</a>의 범위와 한계를 따라가 보세요.</p></div><a href="demo/index.html">논증 지도 →</a></article>
+<article><small>04</small><div><h2>문학 연구에서는 어떤 해석이 갈릴까?</h2><p>윤동주 연구 두 편에서 서로 다른 독법이 문헌에 기대는 방식을 비교합니다.</p></div><a href="literature/index.html">인문학 사례 →</a></article>
+<article><small>05</small><div><h2>새로 받은 논문은 어디에 쓸 수 있을까?</h2><p>새 논문 대조 · <strong>부분 관련</strong></p><p><a href="https://arxiv.org/pdf/2008.07772#page=1">첨부 논문 1쪽</a>은 깊은 모델의 번역 성능을 다룹니다. <a href="https://arxiv.org/pdf/1810.12427#page=1">위키 논문 1쪽</a>은 어텐션 모듈의 병렬화와 학습 시간을 비교합니다.</p><p>깊이를 늘릴 때 성능이 개선될 수 있다는 근거로 활용할 수 있습니다. 학습 시간 단축을 주장하려면 병렬화 여부만 바꾼 실험이 더 필요합니다.</p></div><a href="evidence/fit.json">대조 보고서 →</a></article>
+<nav><a href="REVIEW.html#records">핵심 실행 기록표</a><a href="evidence/timeline.json">사건 194건</a><a href="README.md">README</a><a href="THIRD_PARTY_NOTICES.md">출처·라이선스</a></nav></main>
+<script>
+const c=document.querySelector('canvas').getContext('2d');let r=443;const rand=()=>((r=r*16807%2147483647)/2147483647);
+for(const [x,y,ink] of [[365,365,'#85e6ff'],[560,490,'#b6a0ff'],[610,230,'#93f4c0'],[260,210,'#ffd59c']]){
+ const pts=[[x,y]];for(let i=0;i<65;i++){const a=rand()*Math.PI*2,d=rand()**.65*178;pts.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}
+ for(const [px,py] of pts){const [tx,ty]=pts[Math.floor(rand()*pts.length)];c.beginPath();c.moveTo(px,py);c.lineTo(tx,ty);c.lineTo(465,367);c.lineWidth=.9;c.strokeStyle=ink+'46';c.stroke();c.beginPath();c.arc(px,py,px===x?12:1+rand()*4,0,7);c.fillStyle=ink;c.shadowColor=ink;c.shadowBlur=px===x?30:6;c.fill();c.shadowBlur=0}
+}
+</script></body></html>

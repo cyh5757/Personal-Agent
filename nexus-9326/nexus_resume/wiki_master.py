@@ -68,7 +68,7 @@ def display_context(study, data):
     choices=dict(categories=list(dict.fromkeys([n["category"] for n in study["readings"]]+["서지 정보"])),
                  kinds=dict(supports="지지",complements="보완",refutes="반박",extends="확장",qualifies="조건 한정",
                             contrasts="관점 차이",reports="문헌 소개"),
-                 switches=dict(index="인용 · 관련 후보",shared="공통 개념",hold="판단 유보",names="논문 이름",tags="관계 이름"),
+                 switches=dict(bridge="공통 문헌",index="인용 · 관련 후보",shared="공통 개념",hold="판단 유보",names="논문 이름",tags="관계 이름"),
                  layouts=dict(galaxy="우주형",radial="방사형",years="연도별",fall="폭포형",tree="상향 트리"),
                  screens=dict(graph="논문 지도",wiki="지식 위키",relations="논증 관계",agents="에이전트 흐름"),
                  years=sorted({str(n["year"] or "미상") for n in study["graph"]["nodes"]}))

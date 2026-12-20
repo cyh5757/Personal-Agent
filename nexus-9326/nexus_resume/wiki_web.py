@@ -19,7 +19,7 @@ import webbrowser
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from dataclasses import dataclass, field
-from . import wiki_cost
+from . import wiki_cost, wiki_bridges, wiki_radar
 from . import ROOT, wiki_harness as harness, wiki_provider as providers
 from .research_protocol import compact, digest, now, public_text, read, require, save
 from .vision_papers import _MAX_PDF, _download
@@ -293,6 +293,7 @@ class Studio:
         self.timeline = self.case.parent / "evidence" / "timeline.json"
         self.recording = None
         self.lock = threading.RLock()
+        self.desk = wiki_radar.Desk(self.local)
         self.token = secrets.token_hex(32)
         self.stop_event = threading.Event()
         self.state = initial()
@@ -398,8 +399,8 @@ class Studio:
             latest.append(dict(entries[name][3], editions=len(chain)))
         return dict(current=current,items=[e for e in latest if e["run"] not in hidden])
 
-    def combined(self,names):
-        """Read-only union. Never alter the selected parent or infer links across editions."""
+    def combined(self,names,*,deep=False):
+        """Read-only union with a separate, evidence-only bibliography layer."""
         require(isinstance(names,list) and 2<=len(names)<=20 and
                 all(isinstance(n,str) and re.fullmatch(RUN_ID,n) for n in names) and
                 len(names)==len(set(names)),"Invalid study selection")
@@ -408,10 +409,12 @@ class Studio:
                 raise Problem(409,"현재 작업이 끝나면 함께 볼 수 있습니다.")
         nodes,edges,notes,claims,illustrations={},{},{},{},{}
         roots=[]
+        records=[]
         for name in names:
             folder=_local(self.runs/name)
             verify(folder)
             record=read(_local(folder/"study.json"))
+            records.append(record)
             state=complete(folder,record)
             uid=record["graph"]["seed"]
             roots.append(dict(run=name,id=uid,title=state["seed"],notes=len(state["readings"]),
@@ -438,11 +441,14 @@ class Studio:
                 raise Problem(409,"다른 연구가 시작됐습니다.")
             seq=self.state["seq"]
         papers=len({r["id"] for r in roots})
+        evidence=wiki_bridges.inspect(records,deep=deep)
+        if deep:
+            return evidence
         return dict(initial(),seq=seq,status="done",phase="library",studies=roots,
                     seed=f"기준 논문 {papers}편 · 연구 기록 {len(roots)}건",label="통합 지도",
                     detail="저장된 연구의 근거와 관계를 모았습니다. 서로 다른 연구 사이의 논증은 추정하지 않습니다.",
                     nodes=list(nodes.values()),readings=list(notes.values()),edges=list(edges.values()),
-                    relations=list(claims.values()),illustrations=illustrations)
+                    relations=list(claims.values()),illustrations=illustrations,bibliography=evidence)
 
     def select_study(self, name):
         with self.lock:
@@ -524,8 +530,10 @@ class Studio:
                 number += 1
         self.history[folder.name] = folder
         result["steps"] = reading_steps(study, parent, prior, number)
+        result["changes"] = wiki_radar.impact(prior,study) if prior else []
         result["editions"] = stages[::-1]
         result["fits"] = self.load_reports(folder, digest(study))
+        result["excluded"] = self.desk.excluded(study["graph"]["seed"])
         receipt=_local(self.local/(folder.name+".dispatch.json"))
         if receipt.is_file() and receipt.stat().st_size<50000:
             try:
@@ -554,6 +562,43 @@ class Studio:
                 continue
         return sorted(reports, key=lambda r: r["at"])
 
+    def profile(self,data):
+        with self.lock:
+            require(isinstance(data,dict),"Invalid profile")
+            action=data.get("action")
+            root=(self.state["nodes"] or [{}])[0].get("id","")
+            reports=self.state["fits"]
+            if action!="show" and self.state["status"] in ACTIVE:
+                raise Problem(409,"작업을 중지하거나 마친 후 변경해 주세요.")
+            if action=="profile" and set(data)=={"action","goal","direct"}:
+                self.desk.update(**data)
+            elif action in ("reject","resolve","reopen") and set(data)=={"action","run","work"}:
+                if not root or not self.archive or self.archive.name!=data["run"] or not (
+                        any(r["linked_work"]==data["work"] for r in reports) or
+                        action=="reopen" and data["work"] in self.desk.excluded(root)):
+                    raise Problem(409,"현재 판본의 대조 보고서가 필요합니다.")
+                self.desk.update(action,root=root,work=data["work"])
+            else:
+                require(data=={"action":"show"},"Unknown profile operation")
+            items=[self.desk.assess(root,r) for r in reports] if root and self.state["status"]=="done" else []
+            if root:
+                self.state["excluded"]=self.desk.excluded(root)
+            prior=[dict(work=u,title=next((e["title"] for e in reversed(self.desk.data["events"])
+                    if e.get("work")==u and e.get("title")),u)) for u in self.desk.excluded(root)
+                    if not any(r["linked_work"]==u for r in reports)]
+            return dict(goal=self.desk.data["goal"],direct=self.desk.data["direct"],items=items,prior=prior,
+                        events=self.desk.data["events"][-25:],run=self.state.get("run"))
+
+    def _reuse(self,data,key,**inputs):
+        require(data.get("refresh","0") in ("0","1"),"Invalid refresh")
+        token=digest(dict(inputs,model=key.model,effort=key.effort))
+        prior=self.desk.data["completed"].get(token)
+        if prior and data.get("refresh")!="1":
+            result=self.select_study(prior)
+            self.desk.update("reuse",fingerprint=token,run=prior)
+            return dict(result,reused=True)
+        self.request_token=token
+
     def fit(self, data):
         with self.lock:
             require(set(data)-{"model","effort"} == {"pdf", "key", "approval", "run"}, "Missing attachment fields")
@@ -565,6 +610,7 @@ class Studio:
                 raise Problem(400, "16 MiB 이하의 공개 PDF만 대조할 수 있습니다.")
             signature = sha256(pdf).hexdigest()
             if any(x["pdf_sha256"] == signature for x in self.state["fits"]):
+                self.desk.update("duplicate",pdf=signature,run=self.archive.name)
                 raise Problem(409, "이미 대조한 PDF입니다. 기존 보고서를 확인하세요.")
             key = authorize(data)
             self.stop_event = threading.Event()
@@ -589,6 +635,8 @@ class Studio:
                     _, pdf = match_public_pdf(path, _download, lambda: harness.check_stop(self.stop_event))
                 doc = attachment(pdf, self.local)
             seed = study["graph"]["nodes"][0]
+            if doc["linked_work"] in self.desk.excluded(seed["id"]):
+                raise Problem(409,"거절 또는 검토 완료한 논문입니다. 연구 기준에서 다시 열 수 있습니다.")
             if (any(n["linked_work"] == doc["linked_work"] for n in self.state["readings"])
                     or (study.get("input_document") or {}).get("id") == "upload-"+doc["sha256"]):
                 raise Problem(409, "이미 읽은 논문입니다. 새 논문을 첨부하세요.")
@@ -613,6 +661,7 @@ class Studio:
                 self.reports.mkdir(exist_ok=True)
                 save(_local(self.reports / f"{folder.name}-{token}.json"), data)
                 self.state["fits"].append(dict(data, report=f"/fit/{token}.json"))
+                self.desk.assess(seed["id"],data)
                 self.update(dict(phase="fit", label="새 논문 대조 완료", detail=data["reason"]),
                             status="done", error=None)
         except Exception as exc:
@@ -658,6 +707,8 @@ class Studio:
             s = self.state
             if s["status"] == "stopping" and not changes:
                 return
+            if self.stop_event.is_set() and changes.get("status") in ("cancelled","done"):
+                self.desk.update("cancelled",phase=event["phase"])
             meta = {k: event[k] for k in ("phase", "label", "detail")}
             s.update(meta, done=event.get("done", 0), total=event.get("total", 0))
             s.update(changes)
@@ -680,7 +731,7 @@ class Studio:
             if self.state["status"] in ACTIVE:
                 raise Problem(409,"현재 연구가 끝나면 폴더를 분석할 수 있습니다.")
             key=authorize(data)
-            fields=set(data)-{"key","model","effort","approval","topic","confirm"}
+            fields=set(data)-{"key","model","effort","approval","topic","confirm","refresh"}
             if data.get("confirm")!="build-new-collection":
                 raise Problem(403,"선택한 공개 논문의 분석과 새 위키 추가를 승인하세요.")
             if not 1<=len(fields)<=12 or fields!={f"paper{i}" for i in range(len(fields))}:
@@ -690,6 +741,9 @@ class Studio:
                     any(not isinstance(d,bytes) or not d.startswith(b"%PDF-") or len(d)>_MAX_PDF for d in files)):
                 raise Problem(400,"한 파일은 16 MiB, 전체는 64 MiB 이내의 PDF만 지원합니다.")
             topic=public_text(data.get("topic","").strip() or DEFAULT_TOPIC)
+            reuse=self._reuse(data,key,mode="folder",files=[sha256(f).hexdigest() for f in files],topic=topic,
+                              profile=digest([self.desk.data[k] for k in ("goal","direct","decisions")]))
+            if reuse:return reuse
             self.stop_event=threading.Event()
             self.state=dict(initial(),seq=self.state["seq"],status="running",topic=topic)
             self.update(dict(phase="upload",label="폴더 논문 정리",detail=f"공개 PDF {len(files)}편의 중복과 판본을 확인합니다."))
@@ -699,6 +753,7 @@ class Studio:
 
     def _collection(self, files, topic, grant):
         parent=study=None
+        complete_set=True
         seen=set()
         def check():
             harness.check_stop(self.stop_event)
@@ -718,6 +773,7 @@ class Studio:
                             _,pdf=match_public_pdf(path,_download,check)
                             doc=attachment(pdf,self.local)
                     except (ValueError,OSError) as exc:
+                        complete_set=False
                         event(f"{index}번째 PDF 보류",describe(exc,"resolve"))
                         continue
                     uid=doc["linked_work"]
@@ -741,7 +797,8 @@ class Studio:
                             item=self._review_candidate(model,study,doc,pdf,event)
                             if not item:
                                 continue
-                            result=harness.build(None,None,dest,resume=parent,admission=item,**opts)
+                            result=harness.build(None,None,dest,resume=parent,admission=item,
+                                excluded=self.desk.excluded(study["graph"]["seed"]),**opts)
                     check()
                     self._finish(dest,result,parent,collecting=True)
                     parent,study=dest,result
@@ -749,6 +806,8 @@ class Studio:
                 raise ValueError("No verified edition")
             with self.lock:
                 check()
+                if complete_set:
+                    self.desk.update("complete",fingerprint=self.request_token,run=parent.name)
                 self.update(dict(phase="publish",label="폴더 위키 검증 완료",
                                  detail=f"선택 {len(files)}편 · 위키 {len(study['readings'])}편 · 추가 검증 {len(study.get('admissions',[]))}편"),status="done")
         except Exception as exc:
@@ -785,6 +844,9 @@ class Studio:
             require(depth in ("0", "1", "2", "3"), "Invalid search range")
             focus = data.get("focus", "all")
             require(focus in ("all", "auto"), "Invalid reading mode")
+            reuse=self._reuse(data,key,mode=mode,topic=topic,query=query,depth=depth,focus=focus,
+                              source=sha256(pdf).hexdigest() if pdf else arxiv)
+            if reuse:return reuse
             self.stop_event = threading.Event()
             self.state = dict(initial(), seq=self.state["seq"], status="running", topic=topic)
             if mode == "paper":
@@ -803,7 +865,8 @@ class Studio:
             if (not self.archive or self.state["status"] != "done" or data.get("run") != self.archive.name):
                 raise Problem(409, "해당 판본에서 이어갈 수 없습니다. 현재 판본을 확인하세요.")
             key = authorize(data)
-            options = self.state["steps"]["options"]
+            excluded=self.desk.excluded((self.state["nodes"] or [{}])[0].get("id",""))
+            options = [o for o in self.state["steps"]["options"] if o["id"] not in excluded]
             focus = data.get("focus")
             if not options or (focus != "auto" and not any(x["id"] == focus for x in options)):
                 raise Problem(400, "아직 읽지 않은 원문을 선택하세요.")
@@ -831,6 +894,8 @@ class Studio:
             if not report or report["verdict"] not in ("direct","partial") or not report["sources"]:
                 raise Problem(409, "이 판본에서 관련성이 확인된 대조 보고서가 필요합니다.")
             report.pop("report")
+            if report["linked_work"] in self.desk.excluded(study["graph"]["seed"]):
+                raise Problem(409,"거절 또는 검토 완료한 논문입니다. 연구 기준에서 다시 열어 주세요.")
             if any(n["linked_work"] == report["linked_work"] for n in study["readings"]):
                 raise Problem(409, "이미 원문을 읽은 논문입니다.")
             if "document_sha256" not in report:
@@ -858,6 +923,7 @@ class Studio:
             dest = self.runs / ("web-" + secrets.token_hex(12))
             with paid(key, self.stop_event) as model:
                 study = harness.build(None, None, dest, model=model, online=True, resume=parent,
+                                      excluded=self.desk.excluded(previous["nodes"][0]["id"]),
                                       cached_only=admission is None, admission=admission,
                                       max_expansions=0, neighbors=2, max_rechecks=10, focus=focus,
                                       on_event=self.update, stop_event=self.stop_event)
@@ -894,6 +960,8 @@ class Studio:
                 save(_local(self.local/(dest.name+".dispatch.json")),dict(study=digest(study),record=log))
             info["supervisor"]=supervisor
             self.remember(dest)
+            if not parent and not collecting and getattr(self,"request_token",None):
+                self.desk.update("complete",fingerprint=self.request_token,run=dest.name)
             if collecting:
                 info.update(status="running",label="중간 위키 저장")
             self.update(info, **info)
@@ -1104,7 +1172,8 @@ class Studio:
         try:
             verify(parent)
             study=read(parent/"study.json")
-            options=previous["steps"]["options"]
+            excluded=self.desk.excluded(study["graph"]["seed"])
+            options=[o for o in previous["steps"]["options"] if o["id"] not in excluded]
             with paid(grant,self.stop_event) as model:
                 if intent=="continue":
                     route=dict(action="read",ids=[focus or "auto"],why="선택한 판본의 미독 원문을 확인합니다.",
@@ -1132,6 +1201,9 @@ class Studio:
                 if route["action"]=="discover":
                     for uid in route["ids"]:
                         check()
+                        if uid in excluded:
+                            event("검토 완료 · 생략",uid)
+                            continue
                         node=route["candidates"][uid]
                         event("공개 PDF 확인",node["title"])
                         try:
@@ -1162,6 +1234,7 @@ class Studio:
                 check()
                 dest=self.runs/("web-"+secrets.token_hex(12))
                 result=harness.build(None,None,dest,model=model,online=True,resume=parent,
+                    excluded=excluded,
                     cached_only=admission is None,admission=admission,focus=choice,max_expansions=0,
                     neighbors=2,max_rechecks=10,on_event=self.update,stop_event=self.stop_event)
                 before={n["linked_work"] for n in study["readings"]}
@@ -1193,6 +1266,10 @@ class Studio:
 
     def _review_candidate(self,model,study,doc,pdf,event):
         from .wiki_fit import assess
+        root=study["graph"]["seed"]
+        if doc["linked_work"] in self.desk.excluded(root):
+            event("검토 완료 · 생략",doc["title"])
+            return None
         topic=study["topic"]
         event("추가 논문 관련성 검토",doc["title"])
         verdict=assess(model,topic,study["graph"]["nodes"][0],study["readings"],doc,on_event=self.update)
@@ -1200,9 +1277,14 @@ class Studio:
         if verdict["verdict"] not in ("direct","partial") or not verdict["sources"]:
             event("위키 추가 보류",doc["title"]+" · "+verdict["reason"])
             return None
-        prepare(pdf,self.local)
         report=dict(verdict,at=now(),study_sha256=digest(study),pdf_sha256=doc["sha256"],
                     document_sha256=digest(doc),linked_work=doc["linked_work"],topic=topic)
+        if self.desk.data["goal"] or self.desk.data["direct"]:
+            decision=self.desk.assess(root,report)
+            if decision["state"]!="review":
+                event("연구 기준 · 편입 보류",decision["reason"])
+                return None
+        prepare(pdf,self.local)
         item=dict(document=store_pdf(doc,harness.CACHE),report=report,report_sha256=digest(report),approved=True)
         harness.check_admission(item,topic,digest(study),study["readings"])
         event("관련 논문 추가",doc["title"])
@@ -1220,7 +1302,7 @@ def multipart(content_type, body, *, collection=False):
         field = part.get_param("name", header="Content-Disposition")
         batch_file=collection and isinstance(field,str) and re.fullmatch("paper(?:[0-9]|1[01])",field)
         require(part.get_content_disposition() == "form-data" and field not in data and
-                (batch_file or field in ("key", "topic", "expansions", "pdf", "link", "approval", "focus", "run", "confirm", "report","mode","query","model","effort")) and not part.is_multipart()
+                (batch_file or field in ("key", "topic", "expansions", "pdf", "link", "approval", "focus", "run", "confirm", "report","mode","query","model","effort","refresh")) and not part.is_multipart()
                 and not part.get("Content-Transfer-Encoding"), "Invalid field")
         raw = part.get_payload(decode=True)
         require(batch_file or field == "pdf" or len(raw) <= 6000, "Text too long")
@@ -1319,11 +1401,14 @@ class Handler(BaseHTTPRequestHandler):
             # stale-token error so Windows does not reset a large, in-flight upload.
             if not secrets.compare_digest(self.headers.get("X-Nexus-Token",""),app.token):
                 raise Problem(403, "서버가 다시 시작됐습니다. 페이지를 새로고침하고 다시 시도하세요.")
-            if path == "/api/history/combined":
+            if path == "/api/profile":
+                require(self.headers.get_content_type()=="application/json","Expected JSON")
+                return self.send(app.profile(json.loads(body)))
+            if path in ("/api/history/combined","/api/history/bibliography"):
                 require(self.headers.get_content_type()=="application/json","Expected JSON")
                 data=json.loads(body)
                 require(isinstance(data,dict) and set(data)=={"runs"},"Expected study IDs")
-                return self.send(app.combined(data["runs"]))
+                return self.send(app.combined(data["runs"],deep=path.endswith("/bibliography")))
             if path == "/api/history/open":
                 require(self.headers.get_content_type()=="application/json","Expected JSON")
                 data=json.loads(body)

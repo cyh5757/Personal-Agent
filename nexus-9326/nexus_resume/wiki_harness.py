@@ -219,7 +219,8 @@ def _manual_reason(uid):
 def _focus_inputs(s,retained):
     run=s["runs"][-1]
     mode=run["focus"]
-    available=[c["id"] for c in s["coverage"] if c["edition"] and c["id"] not in retained]
+    available=[c["id"] for c in s["coverage"] if c["edition"] and c["id"] not in retained
+               and c["id"] not in run.get("excluded",())]
     limit=(2 if run["parent_sha256"] else 3) if mode=="auto" else 1
     root=run.get("admit")
     if root:
@@ -625,7 +626,7 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
 
 def build(seed,topic,folder,*,model,online=False,resume=None,pdf=None,max_depth=3,max_expansions=3,
           max_reads=None,neighbors=3,max_rechecks=24,cached_only=False,on_event=None,stop_event=None,focus=None,
-          admission=None):
+          admission=None,excluded=()):
     """Emit run-local snapshots and note/edge upserts. A set stop_event raises Cancelled."""
     from .wiki import verify
     check_stop(stop_event)
@@ -661,6 +662,9 @@ def build(seed,topic,folder,*,model,online=False,resume=None,pdf=None,max_depth=
              max_reads=max_reads,parent_sha256=parent,at=now(),max_rechecks=max_rechecks,recheck_errors=[])
     if focus:
         run["focus"]=focus
+        if excluded:
+            require(resume and all(re.fullmatch(r"W[1-9][0-9]{0,16}",u) for u in excluded),"Invalid exclusions")
+            run["excluded"]=sorted(set(excluded))
     s=dict(version=4,seed=seed,topic=topic,created=previous.get("created",now()),runs=[run],
            mode="on_device" if provider.startswith("local:") else "test" if provider=="test" else "live",
            trace=[],rounds=[],plans=[],calls=[],coverage=[],readings=[],readers=[],relations=[],

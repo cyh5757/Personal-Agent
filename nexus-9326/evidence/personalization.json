@@ -1,0 +1,235 @@
+{
+  "input": "evidence/fit.json",
+  "source": "기존 공개 원문 대조 결과와 로컬 정책 재생",
+  "note": "자동 편입 직전의 차단과 재검토 상태를 검사합니다. 재개방 후 실제 위키 편입은 실행하지 않습니다.",
+  "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+  "sources": [
+    {
+      "claim": "표준 Transformer를 훨씬 깊게 쌓아도 학습 가능하며, 깊은 모델이 6층 기준선보다 낫다고 말한다.",
+      "id": "W3066373881",
+      "label": "첨부 PDF 1쪽",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "url": "https://arxiv.org/pdf/2008.07772#page=1"
+    },
+    {
+      "claim": "초록에서 저자는 encoder-decoder attention 기반 Transformer의 순차 모듈을 병렬화해 학습 시간을 줄이고 BLEU를 크게 높이며, English-German과 English-French 번역에서 새 state of the art를 얻었다고 요약한다.",
+      "id": "W2898627924",
+      "label": "1쪽",
+      "title": "Parallel Attention Mechanisms in Neural Machine Translation",
+      "url": "https://arxiv.org/pdf/1810.12427#page=1"
+    }
+  ],
+  "answers": [
+    {
+      "changed": true,
+      "notify": true,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "changed": true,
+      "notify": false,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "hold",
+      "reason": "적용 한계에 해당합니다. 학습 병렬성 자체를 실험하지 않음",
+      "goal": "학습 병렬성",
+      "direct": false
+    },
+    {
+      "changed": false,
+      "notify": false,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "hold",
+      "reason": "적용 한계에 해당합니다. 학습 병렬성 자체를 실험하지 않음",
+      "goal": "학습 병렬성",
+      "direct": false
+    },
+    {
+      "changed": true,
+      "notify": true,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+      "goal": "번역 성능",
+      "direct": false
+    }
+  ],
+  "controls": [
+    {
+      "action": "reject",
+      "state": "reject",
+      "excluded": [
+        "W3066373881"
+      ]
+    },
+    {
+      "action": "reopen",
+      "state": "review",
+      "excluded": []
+    },
+    {
+      "action": "resolve",
+      "state": "resolve",
+      "excluded": [
+        "W3066373881"
+      ]
+    },
+    {
+      "action": "reopen",
+      "state": "review",
+      "excluded": []
+    }
+  ],
+  "provider_entries": 0,
+  "assessments": 0,
+  "events": [
+    {
+      "at": "2026-12-18T10:02:42.378+00:00",
+      "action": "profile",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.378+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.387+00:00",
+      "action": "profile",
+      "goal": "학습 병렬성",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.389+00:00",
+      "action": "assess",
+      "previous": "review",
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "hold",
+      "reason": "적용 한계에 해당합니다. 학습 병렬성 자체를 실험하지 않음",
+      "goal": "학습 병렬성",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.391+00:00",
+      "action": "profile",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.393+00:00",
+      "action": "assess",
+      "previous": "hold",
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.394+00:00",
+      "action": "reject",
+      "root": "W2626778328",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-18T10:02:42.396+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "reject",
+      "reason": "사용자가 편입을 거절했습니다.",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.398+00:00",
+      "action": "reopen",
+      "root": "W2626778328",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-18T10:02:42.400+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.400+00:00",
+      "action": "resolve",
+      "root": "W2626778328",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-18T10:02:42.400+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "resolve",
+      "reason": "사용자가 검토를 마쳤습니다.",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-18T10:02:42.400+00:00",
+      "action": "reopen",
+      "root": "W2626778328",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-18T10:02:42.400+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 높인 사례로 보조 근거",
+      "goal": "번역 성능",
+      "direct": false
+    }
+  ]
+}
