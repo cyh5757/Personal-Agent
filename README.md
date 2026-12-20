@@ -2,7 +2,7 @@
 
 ## NEXUS Paper Map · 논문 연구실
 
-[Windows x64 실행본 다운로드](https://github.com/cyh5757/Personal-Agent/raw/main/nexus-9326/releases/meto_NEXUS_Paper_Map_9326_v12.zip) · [사용법과 소스 실행 안내](nexus-9326/PAPER_MAP.md)
+[Windows x64 실행본 다운로드 · v14](https://github.com/cyh5757/Personal-Agent/raw/main/nexus-9326/releases/meto_NEXUS_Paper_Map_9326_v14.zip) · [10쪽 사용 안내](nexus-9326/distribution/guide.pdf) · [실제 실행 기록](nexus-9326/distribution/evidence/live-v14.md) · [소스 실행 안내](nexus-9326/PAPER_MAP.md)
 
 공개 논문이나 연구 계획에서 출발해 관련 연구의 원문과 논증을 연결합니다. 연구 채팅에서 이전 연구를 함께 열고, 지도를 바꾸거나 새 문헌을 조사할 수 있습니다. 답이 오기 전에 새 메시지를 보내면 진행 중인 채팅 작업의 방향을 바꿉니다.
 

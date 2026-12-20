@@ -971,7 +971,7 @@ const active=s=>s==='running'||s==='stopping';
 const relation=r=>r.kind==='bridge'?['공통 문헌 '+r.shared.length+'편','#ffcf82']:r.evidence?['원문 인용','#8adbd5']:r.accepted?(types[r.kind]||[r.kind,'#85b2ff']):['판단 유보','#a7b2c9'];
 let afterConnect=null,masterScope='',chatTask=null,masterPrompt=null;
 let config=null,last=-1,snapshot={},demo=false,sending=false,selectedFile=null,session=0;
-let previous='',filter='accepted',stepRun=null,trail=[];
+let previous='',filter='accepted',stepRun=null,stepExclusions='',trail=[];
 let fitRun=null,fitFile=null,fitReportsKey='',fitBusy=false;
 let recording=null,frame=0,paused=false,timer;
 let view='graph',selected=null,papers=[],notes=new Map(),links=[],relations=[],byId=new Map(),seed;
@@ -1444,6 +1444,8 @@ function clearFitKey(){
  for(const el of document.querySelectorAll('.admitKey'))el.value='';
  for(const el of document.querySelectorAll('.admitApprove'))el.checked=false;$('fitKey').value='';$('fitApprove').checked=false}
 function chooseFitFile(files){
+ // FileList from a real input is live. Keep its File objects before clearing the picker.
+ files=Array.from(files||[]);
  clearFitKey();fitFile=null;$('fitFile').value='';$('fitError').textContent='';
  if(files?.length){
   const f=files[0];
@@ -1588,7 +1590,7 @@ $('fitForm').onsubmit=async e=>{
 };
 function describeCandidate(){
  const info=$('candidateInfo');info.replaceChildren();
- const choice=snapshot.steps?.options?.find(o=>o.id===$('nextFocus').value);
+ const choice=nextOptions().find(o=>o.id===$('nextFocus').value);
  if(!choice){
   put(info,'small','Deep Agents가 남은 후보 중 관련성이 높은 논문을 최대 2편 골라 읽고 다시 멈춥니다.');
   return;
@@ -1606,7 +1608,8 @@ $('stepForm').onsubmit=async e=>{
  const {run,status,steps}=snapshot;
  if(sending||!config||demo||recording||status!=='done'||!run||run!==stepRun||!steps?.options?.length)return;
  const focus=$('nextFocus').value;
- if(focus!=='auto'&&!steps.options.some(o=>o.id===focus))return;
+ const available=nextOptions();
+ if(!available.length||focus!=='auto'&&!available.some(o=>o.id===focus))return;
  if(!linked&&config.keySetup)return promptKey();
  if(!$('stepApprove').checked||(!linked&&!$('stepKey').value.trim()))return;
  const body=JSON.stringify({key:$('stepKey').value.trim(),approval:allowance(),focus,run});
@@ -1629,13 +1632,19 @@ function citationText(base,p){
  if(cites(base,p))return '기준 논문이 이 논문을 직접 인용합니다.';
  return '수집된 서지에서 기준 논문과의 직접 인용을 확인하지 못했습니다.';
 }
+function nextOptions(){
+ const excluded=new Set(snapshot.excluded||[]);
+ return (snapshot.steps?.options||[]).filter(o=>!excluded.has(o.id));
+}
 function showSteps(){
  const {steps,run,status}=snapshot;
  const visible=!demo&&status==='done'&&!!steps;
  $('steps').hidden=!visible;
  if(!visible){clearStep();stepRun=null;return}
  // A budget update from chat must not replace a selection for the same edition.
- if(stepRun===run&&run)return;
+ const exclusions=JSON.stringify(snapshot.excluded||[]);
+ if(stepRun===run&&run&&stepExclusions===exclusions)return;
+ stepExclusions=exclusions;
  stepRun=run;clearStep();$('stepError').textContent='';
  $('stepTitle').textContent=steps.round+'단계 독해';
  $('stepTotal').textContent=steps.prior+'편 → '+notes.size+'편 (+'+steps.added+')';
@@ -1673,7 +1682,7 @@ function showSteps(){
   const inspect=put(row,'button','지도에서 근거 확인 →','text');
   inspect.onclick=()=>{view='graph';refresh();detail(p.id);$('paper').scrollIntoView({block:'nearest'})};
  }
- const options=steps.options||[];
+ const options=nextOptions();
  $('stepForm').hidden=!run||!options.length;
  $('noMore').hidden=!!options.length;
  const select=$('nextFocus');select.replaceChildren();
@@ -2351,12 +2360,19 @@ async function together(rows){
  finally{opening=sending=false}
 }
 const goalStates={hold:'보류',review:'검토 제안',reject:'거절',resolve:'검토 완료',reopen:'다시 열기',profile:'기준 변경',reuse:'기존 연구 열기',complete:'검증 완료',duplicate:'중복 생략',cancelled:'중지 완료'};
+let profileRequest=0;
 async function openProfile(operation={action:'show'}){
  const modal=$('goalDialog'),status=$('goalStatus'),list=$('priorities'),log=$('goalLog');
+ const requestId=++profileRequest;
+ const fields=['goal','directOnly','saveGoal','applyGoal'].map($);
+ for(const field of fields)field.disabled=true;
+ list.replaceChildren();log.replaceChildren();
  if(!modal.open)modal.showModal();
  status.textContent='저장된 기준과 근거 확인 중…';
  try{
   const result=await request('/api/profile',JSON.stringify(operation),'POST');
+  if(requestId!==profileRequest)return;
+  for(const field of fields)field.disabled=false;
   $('goal').value=result.goal;$('directOnly').checked=result.direct;
   list.replaceChildren();log.replaceChildren();
   status.textContent=(operation.action==='show'?'': '변경을 반영했습니다. ')+'로컬 문구 대조 · API 호출 없음 · 비워서 저장하면 관심 문구 해제';
@@ -2364,7 +2380,7 @@ async function openProfile(operation={action:'show'}){
   const rows=here?result.items:[];
   if(here){
    snapshot.excluded=[...rows.filter(r=>['reject','resolve'].includes(r.state)),...result.prior].map(r=>r.work);
-   updateFit();
+   showSteps();updateFit();
   }
   if(!rows.length)put(list,'p','한 연구에서 새 논문을 대조하면 여기서 근거와 편입 여부를 검토할 수 있습니다.');
   for(const row of rows){
@@ -2389,7 +2405,7 @@ async function openProfile(operation={action:'show'}){
    const label=e.action==='assess'?(e.previous?goalStates[e.previous]+' → ':'')+goalStates[e.state]:goalStates[e.action];
    put(log,'small',[new Date(e.at).toLocaleString('ko-KR'),label,e.goal,e.title||e.work,e.reason].filter(Boolean).join(' · '));
   }
- }catch(e){status.textContent=message(e)}
+ }catch(e){if(requestId===profileRequest)status.textContent=message(e)}
 }
 $('goalOpen').onclick=()=>openProfile();
 $('goalClose').onclick=()=>$('goalDialog').close();
@@ -2836,7 +2852,7 @@ function reportMaster(state){
   const added=[...notes.keys()].filter(id=>!task.before.has(id));
   const delta=relations.filter(r=>r.accepted&&!task.comparisons.has(r.source+'/'+r.target));
   task.pending.textContent=added.length?'위키 갱신 완료 · 원문 '+task.before.size+' → '+notes.size+'편 · 검증된 관계 +'+delta.length:state.label;
-  task.log.textContent=[m.found?'후보 '+m.found+'편 검토':'',m.why].filter(Boolean).join(' · ');
+  task.log.textContent=[m.found?'서지 후보 '+m.found+'편':'',m.reviewed?'원문 대조 '+m.reviewed+'편':'',m.why].filter(Boolean).join(' · ');
   task.log.hidden=!task.log.textContent;
   if(m.reply)answerWithCitations(task.box,m.reply);
   if(added.length){

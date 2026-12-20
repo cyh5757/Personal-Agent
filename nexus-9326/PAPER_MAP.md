@@ -1,6 +1,6 @@
 # NEXUS Paper Map
 
-[Windows x64 실행본 다운로드](releases/meto_NEXUS_Paper_Map_9326_v13.zip) · [출처와 라이선스](THIRD_PARTY_NOTICES.md) · [공개 위키 목차](demo/wiki/_index.md)
+[Windows x64 실행본 다운로드 · v14](releases/meto_NEXUS_Paper_Map_9326_v14.zip) · [10쪽 사용 안내](distribution/guide.pdf) · [출처와 라이선스](THIRD_PARTY_NOTICES.md) · [공개 위키 목차](demo/wiki/_index.md)
 
 압축을 모두 풀고 **Start NEXUS.exe**를 실행합니다. 처음에는 **예시 위키**와 실행 기록을 키 없이 열어볼 수 있습니다. ZIP에 포함된 `START.html`에서는 실행 안내, 발표 영상과 연구 사례를 볼 수 있습니다.
 
@@ -9,7 +9,7 @@
 - ZIP 안의 **REVIEW.html**에서 같은 첨부 논문의 검토 결과가 관심 문구에 따라 어떻게 달라지는지 90초 안에 확인합니다. [원래 대조 기록](evidence/fit.json), [개인화 재생](evidence/personalization.json), [실행 기록 15건](evidence/records.json)을 구분했습니다. 배포 문서의 상대 링크는 압축을 푼 폴더 기준입니다.
 - **연구 기록**에서 두 연구를 함께 열고 지도 위의 **공통 문헌**을 누르세요. 금색 점선은 함께 인용한 문헌입니다. 중간 논문을 거치는 인용 경로를 지도에 강조하고 쪽별 근거를 확인합니다. [원문 식별자 대조](nexus_resume/wiki_bridges.py)는 저장한 원문에서 찾은 DOI와 arXiv 번호만 사용합니다. 관계의 지지 여부는 별개입니다.
 - **연구 기준**은 관심 문구와 직접 관련 선호를 로컬에 저장합니다. [판정 정책](nexus_resume/wiki_radar.py)은 동일한 작업을 재사용하고, 거절과 검토 완료를 후속 편입에 적용합니다. 문구 일치로 대조하므로 동의어를 누락할 수 있습니다.
-- v13은 로컬 개선판입니다. [기존 v12](releases/meto_NEXUS_Paper_Map_9326_v12.zip)도 그대로 보존합니다.
+- v14는 2026 LangChain Personal Agent Hackathon에 제출한 버전입니다. [OpenAI API로 실행한 6개 장면](distribution/evidence/live-v14.md)에서 채팅으로 논문을 더 읽고 인용 관계를 확인한 과정과 [검증 기록](distribution/evidence/live-v14.json)을 볼 수 있습니다. 이전 버전도 보관했습니다. [v13](releases/meto_NEXUS_Paper_Map_9326_v13.zip) · [v12](releases/meto_NEXUS_Paper_Map_9326_v12.zip)
 
 ## 연구 채팅
 
@@ -42,4 +42,14 @@ node --test tests/test_wiki_live_ui.cjs tests/test_wiki_ui.cjs
 python -m nexus_resume.wiki --verify demo
 ```
 
-화면 상태와 명령 목록은 [wiki_workspace.py](nexus_resume/wiki_workspace.py), 실행과 중단 처리는 [wiki_web.py](nexus_resume/wiki_web.py), 시각화는 [wiki_live.html](nexus_resume/wiki_live.html)에 있습니다. 다운로드한 ZIP의 SHA-256은 `557dbc3045f3d57a7f76e0787292b11ca92f82fb67effbd0dbec24d7d162d3ce`입니다.
+화면 상태와 명령 목록은 [wiki_workspace.py](nexus_resume/wiki_workspace.py), 실행과 중단 처리는 [wiki_web.py](nexus_resume/wiki_web.py), 시각화는 [wiki_live.html](nexus_resume/wiki_live.html)에 있습니다.
+
+## v14 제출 파일 확인
+
+대회에 업로드한 `meto_NEXUS_Paper_Map_9326_v14.zip`은 52,240,399바이트입니다. PowerShell에서 아래 명령을 실행해 결과를 비교할 수 있습니다.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\releases\meto_NEXUS_Paper_Map_9326_v14.zip
+```
+
+SHA-256 `8b88b85a4078482864bd9726548a801ac88c3ba25d64682791f547f97187ab3d`

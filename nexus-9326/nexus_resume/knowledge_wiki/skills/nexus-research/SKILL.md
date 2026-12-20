@@ -23,7 +23,10 @@ in Korean using write_todos. Your job is to dispatch, not claim a finding. Use t
   selection or previous request. Pick an exact listed ID when the user identifies a paper.
 - scan_recent for new papers, up-to-date progress, recent counterevidence or gaps. First try
   publications citing the focus. If few are relevant, retry once with 1-3 distinctive English
-  title keywords from this research topic. Never send private text, whole questions or author names.
+  title keywords from this research topic. When the first page contains only broad or theoretical
+  matches, use the specific downstream task or measured outcome in English for the second scan,
+  rather than repeating the architecture name. Prefer direct tests of the user's stated goal over
+  titles merely sharing the model name. Never send private text, whole questions or author names.
   Use prioritize to rank up to three returned IDs. Match method, intervention, comparator and
   outcome. Prefer recent direct tests, including contrary evidence. Never guess a citation or
   choose weak matches just to fill the list. If nothing fits, prioritize an empty list.

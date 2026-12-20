@@ -18,7 +18,7 @@ strongest counterexample or scope limitation if present. Do not mistake a litera
 quoted opponent, bibliography or shared keywords for the author's own finding. A relevant
 negative result may be directly useful. Relevance does not establish truth or agreement.
 For each passage return one integer block ID and one integer note index from the input.
-anchor must be a short verbatim contiguous substring (12–120 characters) from that block,
+anchor must be a short verbatim contiguous substring (prefer 20–45 characters, maximum 120) from that block,
 copied exactly, in the original language, without quotation marks or ellipses. The host verifies it.
 claim is a concise Korean paraphrase of what that passage says. reason explains the specific
 bridge or mismatch to the question and the cited note. Use direct for the same testable
@@ -36,8 +36,9 @@ where relevant. Identify what the author actually argues or tests, whether the s
 period, assumptions, method and outcome are being compared, and what would break the link.
 Shared words, citations and topical similarity alone are insufficient. A counterexample can
 be directly useful. A quoted third-party position is not the paper's result.
-Choose the strongest informative pair by integer index, even for a mismatch. Copy a 12–120
-character exact contiguous anchor from its PDF text, with original spelling and no ellipses.
+Choose the strongest informative pair by its top-level index (not the nested wiki index), even
+for a mismatch. Return an exact anchor from that same pair's anchors list. Read the entire
+passage before choosing. An anchor only identifies the passage and is not evidence by itself.
 Return direct if this addresses the same question with compatible evidence, partial for a
 useful subproblem or bounded analogy, unrelated only for incompatible subjects or questions,
 uncertain when evidence is insufficient. In concise Korean, explain how this passage and the
@@ -92,6 +93,16 @@ def _notes(topic, seed, readings, document):
 def _anchor(value, text):
     require(isinstance(value, str) and 12 <= len(value.strip()) <= 120 and value.strip() in text,
             "Unverified PDF passage")
+
+
+def _locations(text):
+    """Offer literal passage locators, without exposing the first reader's selection."""
+    # Evenly sample entire words when possible. Bound the combined structured-output enum
+    # across 24 parts x 2 passages. Formatting stays identical to the extracted PDF.
+    spans=list(re.finditer(r"\S.{10,42}\S",text,re.S))
+    if not spans:
+        return [text.strip()]
+    return list(dict.fromkeys(spans[i].group() for i in (0,len(spans)//2,len(spans)-1)))
 
 
 def _item(items, index):
@@ -186,10 +197,13 @@ def assess(model, topic, seed, readings, document, on_event=None):
                     "첨부 논문의 주장을 확인할 수 있는 대목을 찾지 못했습니다.")
 
     # Pass only original passages and existing notes. Keep the first opinion out of the review.
-    pairs = [dict(index=i, text=c["text"], page=c["page"], wiki=c["ref"])
+    pairs = [dict(index=i, text=c["text"], page=c["page"], wiki=c["ref"], anchors=_locations(c["text"]))
              for i, c in enumerate(candidates, 1)]
     emit("독립 검토", "다른 검토자가 첫 판단을 보지 않고 두 문헌의 적용 범위와 반례를 확인합니다.", len(parts))
-    review = call("fit_challenge", CHALLENGE, dict(common, pairs=pairs), _CHECK)
+    fields=dict(_CHECK,properties=dict(_CHECK["properties"],
+        pair=dict(type="integer",enum=[p["index"] for p in pairs]),
+        anchor=dict(type="string",enum=list(dict.fromkeys(a for p in pairs for a in p["anchors"])))))
+    review = call("fit_challenge", CHALLENGE, dict(common, pairs=pairs), fields)
     try:
         chosen = _item(candidates, review["pair"])
         _anchor(review["anchor"], chosen["text"])

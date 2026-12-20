@@ -95,7 +95,7 @@ async function open() {
     return {ok:!data.error,status:data.error?400:200,json:async()=>data};
   };
   const build=new Function('document','window','location','ResizeObserver','fetch','setTimeout',
-    source.replace('clearSecrets();poll();','clearSecrets();')+'\nreturn {poll,render,file,arrange,mapLines,chooseModel,mapCatalog,apiStatus,workspaceView};');
+    source.replace('clearSecrets();poll();','clearSecrets();')+'\nreturn {poll,render,file,arrange,mapLines,chooseModel,mapCatalog,apiStatus,workspaceView,applyMap};');
   const win={addEventListener:noop,innerWidth:1280,crypto:require('node:crypto').webcrypto};
   const app=build(document,win,{origin:'http://127.0.0.1'},
     class {observe(){}},fetch,noop);
@@ -474,6 +474,32 @@ function uploadFit(get,files=[new File(['%PDF-'],'private-upload.pdf')]){
   get('fitFile').onchange({target:{files}});
 }
 const descend=node=>[node,...node.children.flatMap(descend)];
+
+test('file picker snapshots a live FileList before clearing it',async()=>{
+ const {get,render}=await open();render(stepState(4));
+ const files=[new File(['%PDF-'],'test.pdf')];
+ Object.defineProperty(get('fitFile'),'value',{set(){files.length=0}});
+ uploadFit(get,files);
+ assert.equal(files.length,0);assert.equal(get('fitFileLabel').textContent,'test.pdf');
+});
+
+test('declined options disappear in the same edition and reappear on reopening',async()=>{
+ const {get,render}=await open();
+ render(stepState(4));assert.equal(get('nextFocus').children.length,2);
+ render({...stepState(5),excluded:['W2']});assert.equal(get('stepForm').hidden,true);
+ render({...stepState(6),excluded:[]});assert.equal(get('stepForm').hidden,false);
+ assert.equal(get('nextFocus').children.length,2);
+});
+
+test('exclusive argument layers cannot leak bibliographic lines in year view',async()=>{
+ const {mapLines,render,applyMap}=await open();
+ const s=snapshot(3,'done',2);
+ s.nodes.push({...s.nodes[1],id:'W3'});s.edges.push({source:'W3',target:'W1',kind:'cites'});
+ render(s);assert.equal(mapLines().length,2);
+ applyMap({op:'map',kinds:['supports'],layout:'years',off:['index','shared','bridge','hold']});
+ assert.deepEqual(mapLines().map(l=>l.r.kind),['supports']);
+ applyMap({op:'map',reset:true});assert.equal(mapLines().length,2);
+});
 
 test('document-level drop stages a PDF without billing and preserves it across intents',async()=>{
  const {events,get,calls,render}=await open();
