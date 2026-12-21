@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS v15 · 논문 지도 검증 기록</title>
+<style>
+*{box-sizing:border-box}body{color:#e6edfa;background:#0b1120;font:16px/1.75 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;margin:0}
+main{max-width:1030px;margin:auto;padding:30px 5vw 68px}header,nav{display:flex;gap:20px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #34435d;padding-bottom:18px}
+a,small,b{color:#88ead5}a{text-underline-offset:4px}h1{font-size:clamp(27px,4vw,39px);line-height:1.4;margin:40px 0 12px}h2{font-size:22px;margin:8px 0}p{color:#bfcde3}button{font:inherit;background:#141e30;color:#d8e6ff;cursor:pointer;border:1px solid #39506d;border-radius:8px;padding:9px 15px}button[aria-pressed=true]{color:#09222b;background:#8de6d5}nav{gap:7px;margin:15px 0}button:focus-visible,a:focus-visible{outline:3px solid #fdd080;outline-offset:3px}
+section{border-top:1px solid #34435d;margin:32px 0;padding-top:23px}strong{color:white}#result{border-left:3px solid #83e1ca;padding:4px 16px;background:#101b2e;min-height:120px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 0;border-bottom:1px solid #2c3b50}td:last-child,th:last-child{text-align:right;color:#ffda94}li{margin-bottom:8px}
+</style></head><body><main>
+<header><b>NEXUS　/　v15</b><a href="START.html">첫 화면</a><a href="guide.pdf">10쪽 설명서</a><a href="demo.mp4">시연 2분 2초</a></header>
+<h1>이 논문을 학습 시간 단축의 근거로 써도 될까?</h1>
+<p>이 화면에서는 v15에서 확인한 기록을 열람합니다. 버튼을 눌러도 새 분석이나 결제가 발생하지 않습니다. v15의 새 유료 연구는 OpenAI 잔액 부족으로 분류 단계에서 중지됐습니다.</p>
+<section><small>01　개인화와 거절 · 기존 PDF 대조 보고서</small>
+<h2>같은 논문에 적용한 연구 기준을 선택하세요</h2>
+<p><a href="https://arxiv.org/abs/2008.07772">Very Deep Transformers for Neural Machine Translation</a></p>
+<nav id="options"><button aria-pressed="true">번역 성능</button><button aria-pressed="false">훈련 과정의 병렬 처리 효율</button><button aria-pressed="false">번역 품질 반복 저장</button><button aria-pressed="false">거절 후 초기화</button></nav>
+<div id="result" aria-live="polite"><b>검토 제안</b><p>깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인할 수 있습니다.</p></div>
+<p><a href="evidence/field-v15.json">실제 입력 순서와 판정 기록</a>　 profile_inputs와 profile을 비교하세요.</p></section>
+<section><small>02　원문 재검토 · 별도 연구 판본</small><h2>저장된 5개 관계에서 근거가 부족한 지표를 찾았습니다</h2>
+<p>원문을 읽은 8편 중 과거에 채택한 5개 관계 모두 재검토 대상이었습니다. 선택한 구절에서 개별 주장을 확인하지 못한 경우로, 반박으로 분류하지 않습니다. 그중 P-Transformer의 학습 시간은 <a href="https://arxiv.org/pdf/2212.05830#page=8">원문 8쪽 표 V</a>에서 별도로 확인했습니다.</p>
+<table><thead><tr><th>TED 영어 → 독일어</th><th>에포크당 학습 시간</th></tr></thead>
+<tbody><tr><td>Transformer · 문장</td><td>460초</td></tr><tr><td>P-Transformer · 문장</td><td>473초</td></tr><tr><td>P-Transformer · 문서</td><td>647초</td></tr></tbody></table>
+<p>문장 단위에서는 더 빨라지지 않았습니다. 문서 단위는 입력 조건이 다릅니다. 이 표만으로 전체 학습 시간이 단축된다고 쓰기 어렵습니다.</p>
+<a href="evidence/recheck-v15.json">5건의 지표별 결과</a>　<a href="evidence/table-v15.json">표 확인 기록</a></section>
+<section><small>03　연구 변화</small><h2>무엇이 바뀌었을 때 알려 줬을까요?</h2>
+<ol><li>실제 OpenAlex에서 문헌 20편의 상태와 인용 15편을 조회했습니다. 재조회 결과도 같아서 알리지 않았습니다. <a href="evidence/field-v15.json">두 응답의 해시</a></li>
+<li>모의 색인에서 관심 연구의 새 인용과 원문 공개를 확인했습니다. 거절과 완료를 반영한 뒤 같은 사건을 다시 넣었을 때 대기는 0건이었습니다. 정정 후보와 철회 표시가 추가되자 두 건을 제안했습니다. <a href="evidence/watch-v15.json">모의 사건 기록</a></li></ol></section>
+<footer><a href="evidence/v15.md">v15 검증 6건</a>　<a href="evidence/live-v14.md">v14의 OpenAI 실행 6건</a>　<a href="REVIEW.html#records">기존 기록표</a></footer>
+</main><script>
+const outcomes=[['검토 제안','깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인할 수 있습니다.'],['보류','적용 한계에 학습 병렬성 자체의 실험 근거가 없다고 명시돼 있습니다.'],['새 검토 제안 1회','번역 품질을 두 번 저장해도 같은 내용은 다시 제안하지 않았습니다.'],['거절 유지','사용자가 편입을 거절했습니다. 관심 문구를 비운 뒤에도 같은 논문을 다시 추천하지 않았습니다.']];
+const options=document.querySelectorAll('#options button');
+options.forEach((button,i)=>button.onclick=()=>{options.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelector('#result b').textContent=outcomes[i][0];document.querySelector('#result p').textContent=outcomes[i][1]});
+</script></body></html>

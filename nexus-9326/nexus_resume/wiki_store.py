@@ -49,6 +49,13 @@ def make_pages(study):
             sections=[plain(edge["rationale"])]
             if dense:
                 sections.insert(0,"비교 대상으로 고른 이유 · "+plain(edge["basis"]))
+            guard=edge.get("claim_check")
+            if guard and guard["checks"]:
+                lines=["## 지표별 원문 대조"]
+                for item in guard["checks"]:
+                    state="유보" if item["state"]=="hold" else "대조"
+                    lines.append(f"- {plain(item['label'])} · {state} · {plain(item['reason'])}")
+                sections.append("\n".join(lines))
             for uid,key,label in [(a,"source_point","논증을 제시한 글"),(b,"target_point","비교 대상")]:
                 j,note=works[uid]
                 point=(edge["expanded_points"][key.split("_")[0]] if "expanded_points" in edge else note["points"][edge[key]])

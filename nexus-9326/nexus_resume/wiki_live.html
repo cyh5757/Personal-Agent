@@ -620,6 +620,26 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
 .proofLine strong{display:block;margin-bottom:7px}
 .proofCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
 .proofLine blockquote{padding-left:12px;border-left:2px solid #50647c;margin:6px 0;color:#c7d5e9;font-size:13px}
+.cloudRow{display:flex;gap:10px;margin:12px 0}.cloudRow input{flex:1;min-width:0}
+.cloudRow{align-items:center}
+.cloudRow button,#driveSign,#watchControls button,#recheck,#traceSave{width:auto;flex:none;border:1px solid #425375;border-radius:8px;padding:10px 16px;font-weight:600}
+.cloudRow .primary,#watchControls .primary{border-color:var(--mint)}
+#driveSign,#watchCheck,#recheck,#traceSave{color:var(--mint);background:#1a2e40}
+#watchState{padding:10px 0}
+#recheckSection{border-top:1px solid #354361;padding:15px 0 4px}
+#recheckSection p{margin:7px 0}
+#recheckList details{border-bottom:1px solid #354361;font-size:14px}
+#recheckList summary{overflow-wrap:anywhere}
+#watchControls button{max-width:100%;white-space:normal}
+@media(max-width:540px){#driveBrowse .cloudRow{flex-wrap:wrap}#driveBrowse input{flex:1 0 100%}}
+#driveDialog input{margin:6px 0}#driveResults button{display:block;width:100%;text-align:left;margin:6px 0;overflow-wrap:anywhere}
+#watchDialog summary,#driveDialog summary{cursor:pointer;color:var(--mint,#8be6cc);margin:14px 0}
+#watchDialog h2{font-size:19px;line-height:1.42;overflow-wrap:anywhere}
+#watchControls,#driveLogin,#traceSave{margin-top:14px}
+#watchState,#driveMsg{color:#8be6cc}#traceLog,#watchLog{max-height:260px;overflow:auto;font-size:13px}
+.guardCheck{padding:12px 0;border-top:1px solid #34415a;line-height:1.6;font-size:14px}
+.guardCheck p{margin:5px 0}.guardCheck strong{color:#8be6cc}
+@media(max-width:900px){#watchOpen{font-size:12px;padding:4px 6px}}
 </style>
 </head>
 <body>
@@ -637,7 +657,7 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
  <div class="row brand"><svg aria-hidden="true"><use href="#logo"/></svg><b>NEXUS</b><span>논문 연구실</span></div>
    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input type="search" autocomplete="off" id="find" placeholder="논문, 저자, 개념 검색" aria-label="논문, 저자, 개념 검색">
-   </label> <div class="row"><button id="disconnect" type="button" hidden>OpenAI 연결 해제</button><span id="connection" class="row small off">연결 중</span>   <button type="button" id="price" title="OpenAI 모델 변경·누적 사용량·한도 설정"><span id="modelName">모델</span><span id="spentText">사용량</span>⌄</button><button id="goalOpen" title="설치본의 관심 문구와 편입 기준" aria-haspopup="dialog">연구 기준</button><button id="libraryOpen" type="button" aria-haspopup="dialog" aria-label="연구 기록" title="이전 연구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6m3-4v5l4 2"/></svg><span>연구 기록</span></button><button id="manage" hidden>연구 관리</button><button id="restart">＋ 새 연구</button></div>
+   </label> <div class="row"><button id="disconnect" type="button" hidden>OpenAI 연결 해제</button><span id="connection" class="row small off">연결 중</span>   <button type="button" id="price" title="OpenAI 모델 변경·누적 사용량·한도 설정"><span id="modelName">모델</span><span id="spentText">사용량</span>⌄</button><button id="watchOpen" type="button" title="변경 감지 및 실행 기록" aria-haspopup="dialog">연구 변화</button><button id="goalOpen" title="설치본의 관심 문구와 편입 기준" aria-haspopup="dialog">연구 기준</button><button id="libraryOpen" type="button" aria-haspopup="dialog" aria-label="연구 기록" title="이전 연구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6m3-4v5l4 2"/></svg><span>연구 기록</span></button><button id="manage" hidden>연구 관리</button><button id="restart">＋ 새 연구</button></div>
 </header>
 <main>
 <div id="shade" hidden></div>
@@ -675,6 +695,7 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
     <strong id="fileLabel">페이지 어디든 PDF를 놓거나 선택하세요</strong>
     <small id="fileInfo">번호가 없으면 제목으로 공개판 자동 검색 · 최대 16 MiB</small>
    </label>
+   <button id="driveSeed" type="button" class="text">Google Drive에서 가져오기</button>
    <button id="switchFit" class="text" type="button" hidden>이 PDF를 현재 위키와 대조 →</button>
    <button id="remove" type="button" class="text" hidden>선택 해제</button>
    <input id="arxiv" type="url" autocomplete="off" spellcheck="false" aria-label="arXiv 논문 링크" placeholder="또는 https://arxiv.org/abs/1706.03762">
@@ -846,6 +867,7 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
       <strong id="fitFileLabel">새 논문 페이지 어디든 PDF를 놓거나 선택하세요</strong>
       <small id="fitFileInfo">공개 논문 1편 · 번호가 없으면 제목으로 공개판 자동 검색 · 최대 16 MiB</small>
      </label>
+     <button id="driveFit" type="button" class="text">Google Drive에서 가져오기</button>
      <button class="text" id="useSeed" type="button" hidden>이 PDF로 새 연구 시작 →</button>
      <div class="group">
       <label for="fitKey" class="field">OpenAI API 키</label>
@@ -929,6 +951,38 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
 <div id="dropCover" hidden><div><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>
 <strong>여기에 PDF를 놓으세요</strong><span id="dropAction"></span></div></div>
 <div id="notice" role="status" hidden></div>
+<dialog id="driveDialog" class="evidenceDesk" aria-label="Google Drive 논문 가져오기">
+ <div class="between"><b>Google Drive</b><button id="driveClose">닫기 ×</button></div>
+ <h2>논문 PDF 한 편 가져오기</h2>
+ <p>최대 16 MiB까지 지원합니다. 가져온 PDF는 첨부 상태로 대기합니다. 공개 논문만 선택하고 원문 전송과 비용을 확인한 후 연구를 시작하세요.</p>
+ <label for="driveLink">공개 파일 링크</label>
+ <div class="cloudRow"><input type="url" id="driveLink" placeholder="https://drive.google.com/file/d/…" autocomplete="off"><button id="driveFetch" class="primary">첨부</button></div>
+ <details id="drivePrivate"><summary>내 계정에서 논문 찾기</summary>
+ <p>Drive API를 켠 Google Cloud 프로젝트의 데스크톱 앱 OAuth JSON을 선택하세요. Google의 읽기 권한은 전체 Drive에 적용됩니다. NEXUS는 검색한 PDF 목록과 선택한 파일만 가져옵니다. 연결은 이 탭에서만 사용하며 최대 약 58분간 서버 메모리에 유지합니다.</p>
+ <a href="https://console.cloud.google.com/auth/clients" rel="noreferrer" target="_blank">Google Cloud 클라이언트 설정 ↗</a>
+ <div id="driveLogin"><label class="field">데스크톱 앱 JSON<input type="file" id="driveClient" accept=".json,application/json"></label><button id="driveSign">Google에서 읽기 권한 승인</button></div>
+ <div id="driveBrowse" hidden><div class="cloudRow"><input type="search" id="driveQuery" placeholder="PDF 파일명" aria-label="Drive 검색"><button id="driveFind">검색</button><button id="driveOff">연결 해제</button></div>
+ <div id="driveResults"></div></div></details>
+ <p id="driveMsg" role="status"></p>
+</dialog>
+<dialog id="watchDialog" class="evidenceDesk" aria-label="연구 변화와 실행 기록">
+ <div class="between"><b>연구 변화</b><button id="watchClose">닫기 ×</button></div>
+ <h2 id="watchTitle"></h2>
+ <p id="watchText">첫 조회로 비교 기준을 만듭니다. 이후 앱을 실행할 때와 실행 중 6시간마다 OpenAlex에서 새 직접 인용, 공개 원문, 정정과 철회 정보를 확인합니다.</p>
+ <small>기준 논문과 관련 문헌 최대 20편, 최근 인용 15편을 확인합니다. 한 번에 한 연구의 공개 식별자만 보냅니다. 자동 조회에는 모델 비용이 들지 않습니다.</small>
+ <div class="row" id="watchControls"><button class="primary" id="watchOn">공개 색인 조회에 동의하고 켜기</button><button id="watchCheck" hidden>지금 확인</button><button id="watchOff" hidden>감지 끄기</button></div>
+ <p role="status" id="watchState"></p>
+ <div id="watchItems"></div>
+ <section id="recheckSection" hidden>
+ <button id="recheck" type="button">저장한 원문으로 지표 재검토</button>
+ <p class="small">현재 판본에서 채택된 관계의 근거 구절만 대조합니다. 이전 위키는 그대로 남고 API 비용은 없습니다.</p>
+ <div id="recheckList" aria-live="polite"></div>
+ </section>
+ <details><summary>변경 확인 내역</summary><div id="watchLog"></div></details>
+ <details id="tracePanel"><summary>이 설치본의 실행 기록</summary>
+ <small>최근 1,500개 사건을 보관 순서에 따라 표시합니다. 질문과 파일은 해시로 표시합니다. 연구 ID와 논문 번호가 포함되므로 공유 전 확인하세요.</small>
+ <button id="traceSave">실행 기록 내려받기</button><div id="traceLog"></div></details>
+</dialog>
 <dialog id="goalDialog" aria-label="연구 기준" class="evidenceDesk">
  <div class="between"><b>연구 기준</b><button id="goalClose">닫기 ×</button></div>
  <h2>어떤 근거를 우선할까요?</h2>
@@ -1931,6 +1985,11 @@ function relationCard(parent,r){
  card.style.setProperty?.('--tone',color);
  put(card,'strong',label,'verdict').style.color=color;
  put(card,'span',meaning,'meaning');
+ if(r.claim_check?.checks?.length){
+  const group=put(card,'div','','guardCheck');
+  put(group,'strong','원문에서 확인한 범위');
+  for(const m of r.claim_check.checks)put(group,'p',m.label+'  '+(m.state==='hold'?'보류':'검사 통과')+'　'+m.reason);
+ }
  const matrix=put(card,'div','','matrix');
  for(const side of ['target','source']){
   if(side==='source'){const join=put(matrix,'div',symbol,'join');join.title=label}
@@ -2375,7 +2434,7 @@ async function openProfile(operation={action:'show'}){
   for(const field of fields)field.disabled=false;
   $('goal').value=result.goal;$('directOnly').checked=result.direct;
   list.replaceChildren();log.replaceChildren();
-  status.textContent=(operation.action==='show'?'': '변경을 반영했습니다. ')+'로컬 문구 대조 · API 호출 없음 · 비워서 저장하면 관심 문구 해제';
+  status.textContent=(operation.action==='show'?'': '변경을 반영했습니다. ')+'로컬 문구 대조 및 연구 지표별 유사 표현 확인 · API 호출 없음 · 비워서 저장하면 관심 문구 해제';
   const here=result.run&&result.run===snapshot.run&&!demo;
   const rows=here?result.items:[];
   if(here){
@@ -3642,6 +3701,127 @@ canvas.onpointerup=e=>{
 canvas.onpointercancel=()=>{drag=null};
 canvas.onpointerleave=()=>{hover=null;$('tip').hidden=true;draw()};
 new ResizeObserver(()=>{const p=byId.get(selected);if(view==='graph'&&p&&!camera.active())zoomTo(p);else draw()}).observe(canvas);
+let driveTarget,driveTimer,watchTimer,driveTab=token();
+async function googlePdf(data){
+ const r=await fetch('/api/drive',{method:'POST',headers:{'Content-Type':'application/json','X-Nexus-Token':config.csrf,'X-Nexus-Session':driveTab},body:JSON.stringify(data),cache:'no-store',redirect:'error'});
+ if(!r.ok)throw Error((await r.json()).error||'Drive에 연결하지 못했습니다.');
+ return r.headers.get('content-type')?.startsWith('application/pdf')?await r.blob():await r.json()
+}
+async function driveAction(op,extras={},name='Drive.pdf'){
+ const msg=$('driveMsg');msg.textContent='확인 중…';
+ try{
+  const d=await googlePdf({op,...extras});
+  if(!$('driveDialog').open)return;
+  msg.textContent='';
+  if(['shared','get'].includes(op)){
+   const pdf=new File([d],name.toLowerCase().endsWith('.pdf')?name:name+'.pdf',{type:'application/pdf'});
+   if(driveTarget==='fit')chooseFitFile([pdf]);else file(pdf);
+   $('driveDialog').close();return
+  }
+  if(op==='list'){
+   const box=$('driveResults');box.replaceChildren();
+   msg.textContent=d.files.length?'최근 수정한 순서로 최대 30편을 표시합니다.':'내려받을 수 있는 PDF를 찾지 못했습니다.';
+   for(const f of d.files)put(box,'button',f.name+'  ('+(f.size/1048576).toFixed(1)+' MiB)').onclick=()=>driveAction('get',{id:f.id},f.name);
+   return
+  }
+  $('driveLogin').hidden=d.connected;$('driveBrowse').hidden=!d.connected;
+  if(d.connected){clearInterval(driveTimer);$('drivePrivate').open=true;await driveAction('list',{q:''})}
+  else if(op==='disconnect'){$('driveResults').replaceChildren();msg.textContent='이 탭의 Drive 연결을 해제했습니다.'}
+  else if(driveTimer)msg.textContent='새 창에서 Google 권한을 승인해 주세요.'
+ }catch(e){msg.textContent=e.message||'잠시 후 다시 시도하세요.'}
+}
+function showDrive(target){
+ driveTarget=target;$('driveDialog').showModal();driveAction('status')
+}
+$('driveSeed').onclick=()=>showDrive('seed');
+$('driveFit').onclick=()=>showDrive('fit');
+$('driveClose').onclick=()=>$('driveDialog').close();
+$('driveDialog').onclose=()=>{clearInterval(driveTimer);driveTimer=null;for(const key of ['driveLink','driveClient','driveQuery'])$(key).value='';$('driveResults').replaceChildren()};
+$('driveFetch').onclick=()=>driveAction('shared',{url:$('driveLink').value.trim()});
+$('driveFind').onclick=()=>driveAction('list',{q:$('driveQuery').value.trim()});
+$('driveOff').onclick=()=>driveAction('disconnect');
+$('driveSign').onclick=async()=>{
+ const input=$('driveClient'),f=input.files[0];
+ if(!f||f.size>14000){$('driveMsg').textContent='데스크톱 앱 JSON 파일을 선택하세요.';return}
+ const pop=window.open('about:blank','_blank');
+ if(!pop){$('driveMsg').textContent='Google 로그인 팝업을 허용해 주세요.';return}
+ try{
+  pop.opener=null;const obj=JSON.parse(await f.text());input.value='';
+  const d=await googlePdf({op:'connect',installed:obj.installed});
+  pop.location.replace(d.url);
+  $('driveMsg').textContent='새 창에서 Google 권한을 승인해 주세요.';
+  clearInterval(driveTimer);let tries=0;
+  driveTimer=setInterval(()=>{if(++tries>100){clearInterval(driveTimer);$('driveMsg').textContent='연결 시간이 지났습니다. 다시 시도하세요.'}else driveAction('status')},3000)
+ }catch(e){pop.close();$('driveMsg').textContent='데스크톱 OAuth 클라이언트 설정과 파일을 확인하세요.'}
+};
+const watchNames={citation:'새 직접 인용',retraction:'철회 표시',open:'원문 공개',correction:'정정 공지 후보'};
+async function watchState(action='show',item='',silent=false){
+ const modal=$('watchDialog'),msg=$('watchState');
+ const run=snapshot?.run,root=snapshot?.nodes?.[0]?.id;
+ if(!silent){clearTimeout(watchTimer);msg.textContent='확인 중…'}
+ try{
+  const w=await request('/api/watch',JSON.stringify({run,root,action,item,consent:action==='enable'}),'POST');
+  if(run!==snapshot?.run)return;
+  if(action!=='show'&&modal.open)showTrail();
+  $('watchOpen').textContent='연구 변화'+(w.items.length?' '+w.items.length:w.enabled?' •':'');
+  if(!modal.open)return;
+  const ok=!!run&&!demo&&snapshot.status==='done'&&!snapshot.studies;
+  $('watchTitle').textContent=ok?snapshot.seed:'한 연구를 완료한 뒤 감지할 수 있습니다';
+  $('watchControls').hidden=!ok;$('recheckSection').hidden=!ok;$('watchOn').hidden=w.enabled;
+  $('watchOn').textContent=w.active&&w.active!==root?'기존 감지를 끄고 이 연구 조회에 동의':'공개 색인 조회에 동의하고 켜기';
+  $('watchCheck').hidden=$('watchOff').hidden=!w.enabled;
+  $('watchCheck').disabled=w.busy;
+  msg.textContent=w.error||(w.busy?'공개 색인 확인 중…':!w.enabled?'자동 감지 꺼짐':!w.baseline?'비교 기준을 만드는 중…':new Date(w.checked).toLocaleString('ko-KR')+' 확인 완료. '+(w.items.length?'검토 대기 '+w.items.length+'건':'검토가 필요한 새 변화가 없습니다.'));
+  const items=$('watchItems');items.replaceChildren();
+  for(const it of w.items){
+   const card=put(items,'section','','proofLine');
+   put(card,'h4',watchNames[it.kind]);put(card,'strong',it.title);put(card,'p',it.reason);
+   const link=put(card,'a','공개 서지 열기 ↗');link.href=it.url;link.target='_blank';link.rel='noreferrer';
+   const row=put(card,'div','','row');
+   for(const [label,cmd] of [['검토 완료','resolve'],['거절','reject']])put(row,'button',label).onclick=async()=>{await watchState(cmd,it.id);const s=await request('/api/state');if(s?.run===run)render(s,true)};
+   put(row,'button','연구 채팅에 넣기').onclick=()=>{modal.close();if($('conversation').hidden)$('chatToggle').click();$('question').value='현재 연구에서 '+it.title+' 관련 근거를 확인해 줘.';$('question').focus()}
+  }
+  const history=$('watchLog');history.replaceChildren();
+  for(const event of [...w.events].reverse())put(history,'p',new Date(event.at).toLocaleString('ko-KR')+'  '+event.reason);
+  if(w.busy||['enable','check'].includes(action))watchTimer=setTimeout(()=>watchState(),1600)
+ }catch(e){if(!silent)msg.textContent=message(e)}
+}
+$('recheck').onclick=async()=>{
+ const run=snapshot?.run,box=$('recheckList'),btn=$('recheck');
+ const titles=new Map(snapshot.nodes.map(n=>[n.id,n.title]));
+ btn.disabled=true;box.textContent='저장한 원문과 대조 중…';
+ try{
+  const report=await request('/api/recheck',JSON.stringify({run}),'POST');
+  if(run!==snapshot?.run)return;
+  box.replaceChildren();
+  put(box,'strong','채택 '+report.reviewed+'건 중 '+report.held+'건은 재검토가 필요합니다.');
+  for(const item of report.results){
+   const row=put(box,'details'),check=item.claim_check;
+   put(row,'summary',(titles.get(item.source)||item.source)+' → '+(titles.get(item.target)||item.target));
+   put(row,'p',item.pages.source+' ↔ '+item.pages.target);
+   for(const c of check.checks)put(row,'p',c.label+' · '+(c.state==='pass'?'확인':'유보')+'　'+c.reason);
+   if(!check.checks.length)put(row,'p',check.reason)
+  }
+  await showTrail()
+ }catch(e){box.textContent=message(e)}finally{btn.disabled=false}
+};
+$('watchOpen').onclick=()=>{$('recheckList').replaceChildren();$('watchDialog').showModal();watchState();showTrail()};
+$('watchClose').onclick=()=>$('watchDialog').close();
+$('watchOn').onclick=()=>watchState('enable');
+$('watchOff').onclick=()=>watchState('disable');
+$('watchCheck').onclick=()=>watchState('check');
+async function showTrail(){
+ const box=$('traceLog');box.replaceChildren();
+ try{
+  const report=await request('/api/trail','{}','POST');
+  const names={watch_enable:'자동 감지 동의',watch_check:'색인 확인',watch_disable:'감지 중단',watch_reject:'변경 제안 거절',watch_resolve:'변경 검토 완료',recheck:'저장 원문 재검토',scope_checked:'승인 범위 확인',chat_plan:'채팅 계획',published:'검증 판본 저장',verified_read:'원문 독해 검증',stage:'단계',agent_tool:'도구 호출',candidate:'후보 비교',comparison:'논증 대조',dispatch:'작업 선택',cancelled:'중지 완료',error:'오류',compared:'첨부 대조',reuse:'재사용',duplicate:'중복 생략',resolve:'검토 완료',reject:'거절'};
+  if(report.storage_error)put(box,'p','일부 기록 저장에 실패했습니다.');
+  for(const e of [...report.events].reverse().slice(0,70))put(box,'p',new Date(e.at).toLocaleTimeString('ko-KR')+'   '+(names[e.action]||e.action)+'   '+(e.label||e.purpose||e.work||e.tool||e.reason||e.run||e.intent||e.root||e.operations?.join(' · ')||''));
+  if(!report.events.length)put(box,'p','아직 실행 기록이 없습니다.');
+  $('traceSave').onclick=()=>{const link=document.createElement('a');link.download='NEXUS-events.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+ }catch(e){put(box,'p',message(e))}
+}
+if(typeof window.setInterval==='function')window.setInterval(()=>{if(config&&snapshot?.run&&!document.hidden&&!$('watchDialog').open)watchState('show','',true)},60000);
 clearSecrets();poll();
 </script>
 </body>

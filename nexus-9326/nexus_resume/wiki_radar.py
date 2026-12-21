@@ -12,12 +12,51 @@ def normalized(value):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", value).casefold())
 
 
+# A bounded local vocabulary. Do not infer evidence for speed from parallelism,
+# or evidence for training from the speed of generation. Unrecognised qualifiers
+# (model, language, threshold, negation...) require the user's original wording.
+_METRICS = {
+    "학습 병렬성": r"(?:학습|훈련)(?:과정|단계|시)?(?:의|에서의|중)?병렬(?:처리|화)?(?:가능성|효율성?|정도|성)?|"
+                 r"(?:병렬처리|병렬화|병렬)(?:기반)?(?:학습|훈련)|trainingparallel(?:ism|ization|isability)|paralleltraining",
+    "학습 시간": r"(?:학습|훈련)(?:소요|에걸리는|에드는)?시간|(?:훈련|학습)(?:의)?속도|training(?:time|speed|duration)",
+    "번역 성능": r"(?:기계|자동)?번역(?:의|결과의)?(?:성능|품질|정확도|점수)|(?:machine)?translation(?:quality|performance|accuracy|score)",
+    "추론 지연": r"(?:추론|디코딩)(?:응답|소요)?(?:지연시간|지연|시간)|(?:inference|decoding)latency",
+    "메모리 사용량": r"(?:메모리|램)(?:사용량|소비량|소모량|점유율)|memory(?:use|usage|footprint|consumption)",
+    "해석 가능성": r"(?:해석|설명)(?:가능성|력)|interpretability|explainability",
+}
+
+
+def _metric(goal):
+    text = normalized(goal)
+    return next((key for key, pattern in _METRICS.items() if re.fullmatch(pattern, text)), None)
+
+
+def focus_key(goal):
+    return _metric(goal) or normalized(goal)
+
+
+def matches(goal, text):
+    """Map only complete supported goals. This is a relevance hint, not a verdict."""
+    phrase, body = normalized(goal), normalized(text)
+    if not phrase:
+        return False
+    if phrase in body:
+        return True
+    metric = _metric(goal)
+    if metric and re.search(_METRICS[metric], body):
+        return True
+    if metric == "번역 성능":
+        return bool(re.search(r"\b(?:sacrebleu|bleu|chrf|comet)\b",
+                              text, re.I | re.ASCII)) and bool(re.search(r"번역|translat|wmt", body))
+    return False
+
+
 def evaluate(report, goal="", direct=False):
     """Prioritize an explicit focus phrase, never infer a scientific verdict from a hit."""
     highlights = [s["claim"] for s in report["sources"] if s.get("id")==report["linked_work"] and s.get("claim")]
     limits = [*report["limits"], report.get("challenge","")]
     def hit(rows):
-        return next((s for s in rows if goal and normalized(goal) in normalized(s)), "")
+        return next((s for s in rows if matches(goal,s)), "")
     caution = hit(limits)
     evidence = hit(highlights + report["uses"])
     if report["verdict"] not in ("direct","partial") or not highlights:
@@ -91,11 +130,11 @@ class Desk:
             reason = "사용자가 편입을 거절했습니다." if state=="reject" else "사용자가 검토를 마쳤습니다."
         else:
             state,reason = evaluate(report,**profile)
-        version = digest([dict(profile,goal=normalized(profile["goal"])),report["pdf_sha256"],report.get("study_sha256"),state,reason])
+        version = digest([dict(profile,goal=normalized(focus_key(profile["goal"]))),report["pdf_sha256"],report.get("study_sha256"),state,reason])
         prior = self.data["last"].get(key,{})
         changed = version != prior.get("version")
         item = dict(root=root,work=report["linked_work"],title=report["title"],pdf=report["pdf_sha256"],
-                    state=state,reason=reason,**profile)
+                    state=state,reason=reason,metric=_metric(profile["goal"]) or "",**profile)
         if changed and record:
             data = deepcopy(self.data)
             data["last"][key] = dict(version=version,state=state)

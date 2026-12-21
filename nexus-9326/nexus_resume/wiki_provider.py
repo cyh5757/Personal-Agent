@@ -178,6 +178,14 @@ class WikiGuard(agent.Budget):
             self.counts["reserved_micro_usd"] += amount
 
     def settle(self, response):
+        if response.status_code == 429 and self.remote:
+            response.read()
+            try:
+                code=response.json()["error"]["code"]
+            except (ValueError,KeyError,TypeError):
+                code=None
+            if code in ("insufficient_quota", "billing_hard_limit_reached", "credit_balance_exhausted"):
+                raise ValueError("Provider quota exhausted")
         if response.status_code != 200:
             return
         response.read()

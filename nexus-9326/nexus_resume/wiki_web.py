@@ -19,7 +19,8 @@ import webbrowser
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from dataclasses import dataclass, field
-from . import wiki_cost, wiki_bridges, wiki_radar
+from . import wiki_cost, wiki_bridges, wiki_radar, wiki_drive, wiki_watch
+from .wiki_trail import Trail
 from . import ROOT, wiki_harness as harness, wiki_provider as providers
 from .research_protocol import compact, digest, now, public_text, read, require, save
 from .vision_papers import _MAX_PDF, _download
@@ -254,9 +255,20 @@ def describe(exc, phase):
         return "이 API 키로 선택한 모델에 접근할 수 없습니다. 상단의 모델 설정에서 다른 모델을 선택하세요."
     if kind == "ModelCallLimitExceededError":
         return "자동 선별 횟수에 도달했습니다. 이어 읽기에서 다음 원문을 직접 선택할 수 있습니다."
-    if kind in ("AuthenticationError", "PermissionDeniedError"):
+    if kind.endswith(("AuthenticationError", "PermissionDeniedError")):
         return "OpenAI 인증에 실패했습니다. API 키와 모델 사용 권한을 확인하세요."
-    if kind in ("RateLimitError", "APIConnectionError", "APITimeoutError"):
+    cause = exc
+    for _ in range(5):
+        if (str(cause) == "Provider quota exhausted"
+                or getattr(cause,"code",None) in ("credit_balance_exhausted","billing_hard_limit_reached","insufficient_quota")
+                or getattr(cause,"type",None) == "insufficient_quota"):
+            return "OpenAI API 잔액 또는 프로젝트 한도가 부족합니다. 결제 설정을 확인하거나 다른 API 키를 연결하세요."
+        cause = getattr(cause,"__cause__",None) or getattr(cause,"__context__",None)
+        if not cause:
+            break
+    if kind.endswith("RateLimitError"):
+        return "OpenAI가 요청을 제한했습니다(429). 잠시 후 다시 시도하거나 프로젝트 한도를 확인하세요."
+    if kind.endswith(("APIConnectionError", "APITimeoutError")):
         return "OpenAI 연결 또는 할당량을 확인한 뒤 다시 시도하세요."
     if phase in ("upload", "resolve"):
         return "공개 논문을 식별하지 못했습니다. 첫 쪽 DOI 또는 arXiv 번호와 OpenAlex 연결을 확인하세요."
@@ -294,6 +306,9 @@ class Studio:
         self.recording = None
         self.lock = threading.RLock()
         self.desk = wiki_radar.Desk(self.local)
+        self.trail = Trail(self.local)
+        self.watch = wiki_watch.Watch(self.desk, self.lock)
+        self.drive = wiki_drive.Drive()
         self.token = secrets.token_hex(32)
         self.stop_event = threading.Event()
         self.state = initial()
@@ -562,6 +577,56 @@ class Studio:
                 continue
         return sorted(reports, key=lambda r: r["at"])
 
+    def audit_previous(self, data):
+        from .wiki_claims import audit_prior
+        with self.lock:
+            folder = self.archive
+            if not folder or data.get("run") != folder.name or self.state["status"] != "done":
+                raise Problem(409,"저장된 단일 연구를 먼저 여세요.")
+        try:
+            verify(folder)
+            study = read(folder/"study.json")
+            nodes = {n["id"]:n for n in study["graph"]["nodes"]}
+            wanted = {row[side] for row in study["relations"] if row["accepted"]
+                      for side in ("source","target")}
+            docs = {uid:harness._document(study,nodes[uid],False) for uid in sorted(wanted)}
+            report = audit_prior(study,docs)
+        except (OSError, KeyError, ValueError, TypeError):
+            raise Problem(409,"저장 원문과 근거 위치를 검증하지 못했습니다. 이 컴퓨터에서 원문을 읽은 판본을 선택하세요.") from None
+        with self.lock:
+            if self.archive != folder:
+                raise Problem(409,"현재 판본에서 다시 확인하세요.")
+            self.trail.add("recheck",job=secrets.token_hex(8),run=folder.name,
+                           tool="audit_prior",result=digest(report),reviewed=report["reviewed"],held=report["held"])
+        return report
+
+    def monitoring(self,data):
+        with self.lock:
+            root=(self.state["nodes"] or [{}])[0].get("id","")
+            action=data.get("action")
+            if action=="show":
+                return self.watch.snapshot(root)
+            if (not root or not self.archive or self.state["status"]!="done"
+                    or data.get("run")!=self.archive.name or data.get("root")!=root):
+                raise Problem(409,"현재 연구 판본을 다시 확인하세요.")
+            if action in ("resolve","reject"):
+                result=self.watch.respond(root,data.get("item"),action)
+                self.state["excluded"]=self.desk.excluded(root)
+                self.state["seq"]+=1
+            elif action in ("enable","disable"):
+                if action=="enable" and data.get("consent") is not True:
+                    raise Problem(403,"공개 색인 자동 조회에 동의해 주세요.")
+                verify(self.archive)
+                result=self.watch.configure(read(self.archive/"study.json"),action=="enable")
+            elif action=="check" and self.watch.snapshot(root)["enabled"]:
+                result=self.watch.snapshot(root)
+            else:
+                raise Problem(409,"이 연구의 변경 감지를 먼저 켜세요.")
+            self.trail.add("watch_"+action,job=secrets.token_hex(8),root=root)
+        if action in ("enable","check"):
+            threading.Thread(target=self.watch.poll,daemon=True).start()
+        return result
+
     def profile(self,data):
         with self.lock:
             require(isinstance(data,dict),"Invalid profile")
@@ -578,6 +643,7 @@ class Studio:
                         action=="reopen" and data["work"] in self.desk.excluded(root)):
                     raise Problem(409,"현재 판본의 대조 보고서가 필요합니다.")
                 self.desk.update(action,root=root,work=data["work"])
+                self.trail.add(action,job=secrets.token_hex(8),run=data["run"],work=data["work"])
             else:
                 require(data=={"action":"show"},"Unknown profile operation")
             items=[self.desk.assess(root,r) for r in reports] if root and self.state["status"]=="done" else []
@@ -596,6 +662,7 @@ class Studio:
         if prior and data.get("refresh")!="1":
             result=self.select_study(prior)
             self.desk.update("reuse",fingerprint=token,run=prior)
+            self.trail.add("reuse",run=prior,input_sha256=token)
             return dict(result,reused=True)
         self.request_token=token
 
@@ -611,8 +678,10 @@ class Studio:
             signature = sha256(pdf).hexdigest()
             if any(x["pdf_sha256"] == signature for x in self.state["fits"]):
                 self.desk.update("duplicate",pdf=signature,run=self.archive.name)
+                self.trail.add("duplicate",run=self.archive.name,input_sha256=signature)
                 raise Problem(409, "이미 대조한 PDF입니다. 기존 보고서를 확인하세요.")
             key = authorize(data)
+            self.trail.approved("fit",key,self.archive.name,signature)
             self.stop_event = threading.Event()
             self.state.update(status="running", error=None)
             self.update(dict(phase="fit", label="새 논문 확인", detail="PDF 식별자를 공개 색인과 대조합니다."))
@@ -662,6 +731,8 @@ class Studio:
                 save(_local(self.reports / f"{folder.name}-{token}.json"), data)
                 self.state["fits"].append(dict(data, report=f"/fit/{token}.json"))
                 self.desk.assess(seed["id"],data)
+                self.trail.finish("compared",work=doc["linked_work"],result=token,verdict=data["verdict"],
+                                  tools=["fit_reader","fit_challenge"],report_sha256=token)
                 self.update(dict(phase="fit", label="새 논문 대조 완료", detail=data["reason"]),
                             status="done", error=None)
         except Exception as exc:
@@ -712,6 +783,11 @@ class Studio:
             meta = {k: event[k] for k in ("phase", "label", "detail")}
             s.update(meta, done=event.get("done", 0), total=event.get("total", 0))
             s.update(changes)
+            if self.trail.job:
+                self.trail.add("stage",phase=meta["phase"],label=meta["label"][:90])
+                if s["status"] not in ACTIVE:
+                    outcome="cancelled" if self.stop_event.is_set() else "error" if s.get("error") else "finished"
+                    self.trail.finish(outcome,phase=meta["phase"],run=s.get("run"),label=meta["label"][:90])
             for k in ("nodes", "edges", "ontology"):
                 if k in event:
                     s[k] = event[k]
@@ -744,6 +820,7 @@ class Studio:
             reuse=self._reuse(data,key,mode="folder",files=[sha256(f).hexdigest() for f in files],topic=topic,
                               profile=digest([self.desk.data[k] for k in ("goal","direct","decisions")]))
             if reuse:return reuse
+            self.trail.approved("collection",key,fingerprint=self.request_token)
             self.stop_event=threading.Event()
             self.state=dict(initial(),seq=self.state["seq"],status="running",topic=topic)
             self.update(dict(phase="upload",label="폴더 논문 정리",detail=f"공개 PDF {len(files)}편의 중복과 판본을 확인합니다."))
@@ -847,6 +924,7 @@ class Studio:
             reuse=self._reuse(data,key,mode=mode,topic=topic,query=query,depth=depth,focus=focus,
                               source=sha256(pdf).hexdigest() if pdf else arxiv)
             if reuse:return reuse
+            self.trail.approved("start",key,fingerprint=self.request_token)
             self.stop_event = threading.Event()
             self.state = dict(initial(), seq=self.state["seq"], status="running", topic=topic)
             if mode == "paper":
@@ -871,6 +949,7 @@ class Studio:
             if not options or (focus != "auto" and not any(x["id"] == focus for x in options)):
                 raise Problem(400, "아직 읽지 않은 원문을 선택하세요.")
             previous = self.snapshot()
+            self.trail.approved("more",key,self.archive.name,digest(focus))
             self.stop_event = threading.Event()
             self.state.update(status="running", result=None, download=None, steps=None, verdict=None, error=None,
                               events=self.state["events"][:], readings=self.state["readings"][:],
@@ -910,6 +989,7 @@ class Studio:
             require(digest(doc) == report.get("document_sha256",digest(doc)), "Changed attachment")
             item = dict(document=store_pdf(doc, harness.CACHE), report=report, report_sha256=digest(report), approved=True)
             harness.check_admission(item, study["topic"], digest(study), study["readings"])
+            self.trail.approved("admit",key,self.archive.name,digest(report))
             previous = self.snapshot()
             self.stop_event = threading.Event()
             self.state.update(status="running", result=None, download=None, steps=None, verdict=None, error=None)
@@ -959,7 +1039,11 @@ class Studio:
                 log={k:supervisor[k] for k in ("parent","action","why","plan","tools","found")}
                 save(_local(self.local/(dest.name+".dispatch.json")),dict(study=digest(study),record=log))
             info["supervisor"]=supervisor
+            prior=read(parent/"study.json") if parent else {}
+            self.trail.publication(dest,study,parent,prior,collecting=collecting)
             self.remember(dest)
+            if parent and self.watch.snapshot(study["graph"]["seed"])["enabled"]:
+                self.watch.configure(study,True)
             if not parent and not collecting and getattr(self,"request_token",None):
                 self.desk.update("complete",fingerprint=self.request_token,run=dest.name)
             if collecting:
@@ -1094,6 +1178,7 @@ class Studio:
                 raise Problem(409,"진행 중인 요청이 있습니다.")
             self.planning=cancel
             self.plan_turn=ref
+            plan_job=self.trail.approved("chat",grant,self.state.get("run"),digest(data["question"]),chat=True)
             self.plan_progress="화면과 요청 확인"
             self.dispatch_ticket=self.ticket_turn=None
         def report(label):
@@ -1108,6 +1193,7 @@ class Studio:
                 result=plan(model,state,data,lambda:self.library()["items"],preview,check,settings,report)
             with self.lock:
                 check()
+                self.trail.add("chat_plan",job=plan_job,operations=[s["op"] for s in result["steps"]])
                 for step in result["steps"]:
                     if step["op"]=="research":
                         step["ticket"]=secrets.token_hex(20)
@@ -1142,6 +1228,7 @@ class Studio:
                     or ticket[1].get("id","")!=focus):
                 raise Problem(409 if "ticket" in data else 403,"화면과 작업을 검증한 새 마스터 계획이 필요합니다.")
             intent=ticket[1]["mode"]
+            self.trail.approved(intent,grant,self.archive.name,digest(question))
             self.dispatch_ticket=None
             previous=self.snapshot()
             self.stop_event=threading.Event()
@@ -1190,6 +1277,8 @@ class Studio:
                 with self.lock:
                     self.state["supervisor"]=dict(self.state["supervisor"],
                         **{k:route[k] for k in ("action","why","plan","tools")},found=len(route["candidates"]))
+                    self.trail.add("dispatch",tools=route["tools"],intent=route["action"],found=len(route["candidates"]),
+                                   selected=route.get("ids",[])[:8])
                 if route["action"]=="clarify":
                     with self.lock:
                         self.state["supervisor"]=dict(self.state["supervisor"],clarify=route["why"])
@@ -1223,6 +1312,9 @@ class Studio:
                                 task=self.state["supervisor"]
                                 task["reviewed"]=task.get("reviewed",0)+1
                             admission=self._review_candidate(model,study,doc,pdf,event)
+                            with self.lock:
+                                self.trail.add("candidate",work=uid,pdf_sha256=doc["sha256"],
+                                               decision="admit" if admission else "hold")
                         except PermissionError:
                             raise
                         except (ValueError,OSError) as exc:
@@ -1376,6 +1468,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def guard(self):
         origin = "http://" + self.server.host
+        if (self.command=="GET" and self.headers.get_all("Host")==[self.server.host]
+                and urlsplit(self.path).path=="/google/callback"):
+            return  # One-time state and PKCE protect this cross-site navigation.
         if (self.headers.get_all("Host") != [self.server.host]
                 or self.headers.get("Origin", origin) != origin
                 or self.headers.get("Sec-Fetch-Site", "none") not in ("same-origin", "none")):
@@ -1412,6 +1507,30 @@ class Handler(BaseHTTPRequestHandler):
             # stale-token error so Windows does not reset a large, in-flight upload.
             if not secrets.compare_digest(self.headers.get("X-Nexus-Token",""),app.token):
                 raise Problem(403, "서버가 다시 시작됐습니다. 페이지를 새로고침하고 다시 시도하세요.")
+            if path in ("/api/drive","/api/watch","/api/trail","/api/recheck"):
+                require(self.headers.get_content_type()=="application/json","Expected JSON")
+                data=json.loads(body)
+                if path=="/api/recheck":
+                    return self.send(app.audit_previous(data))
+                if path=="/api/watch":
+                    return self.send(app.monitoring(data))
+                if path=="/api/trail":
+                    with app.lock:
+                        report=app.trail.report()
+                        report["watch"]=[{k:v for k,v in e.items() if k not in ("goal","title")}
+                                         for e in app.watch.data.get("events",[])]
+                        report["decisions"]=[{k:e[k] for k in ("at","action","root","work","pdf",
+                            "state","metric","previous","direct") if k in e}
+                            for e in app.desk.data.get("events",[]) if e.get("action") in
+                            ("assess","resolve","reject","reopen","cancelled")]
+                        return self.send(report)
+                try:
+                    result=app.drive.action(handle,self.server.host,data)
+                except wiki_drive.DriveError as exc:
+                    raise Problem(400,str(exc)) from None
+                if isinstance(result,bytes):
+                    return self.send(result,"application/pdf",filename="drive-paper.pdf")
+                return self.send(result)
             if path == "/api/profile":
                 require(self.headers.get_content_type()=="application/json","Expected JSON")
                 return self.send(app.profile(json.loads(body)))
@@ -1486,6 +1605,13 @@ class Handler(BaseHTTPRequestHandler):
                     raise Problem(401,"현재 탭에 OpenAI 키를 연결하세요.")
                 return self.send(app.supervise(data))
             raise Problem(404, "요청을 찾을 수 없습니다.")
+        if path=="/google/callback":
+            try:
+                ok=app.drive.callback(parse_qs(url.query))
+            except (ValueError, OSError, KeyError):
+                ok=False
+            msg="Drive 연결 완료. 창을 닫고 NEXUS로 돌아가세요." if ok else "연결이 취소되었거나 만료됐습니다. NEXUS에서 다시 시도하세요."
+            return self.send(msg.encode(),"text/plain; charset=utf-8")
         if path == "/":
             return self.send(Path(__file__).with_name("wiki_live.html").read_bytes(), "text/html; charset=utf-8")
         if path == "/api/chat/progress":
@@ -1543,6 +1669,20 @@ class Server(ThreadingHTTPServer):
         self.studio = studio
         super().__init__(("127.0.0.1", port), Handler)
         self.host = f"127.0.0.1:{self.server_port}"
+        self._shutdown_watch=threading.Event()
+        if hasattr(studio,"watch"):
+            threading.Thread(target=self._watch_loop,daemon=True).start()
+
+    def _watch_loop(self):
+        while not self._shutdown_watch.is_set():
+            self.studio.watch.poll()
+            if self._shutdown_watch.wait(6*3600):
+                return
+
+    def server_close(self):
+        if hasattr(self,"_shutdown_watch"):
+            self._shutdown_watch.set()
+        super().server_close()
 
     def handle_error(self, request, client_address):
         pass  # A browser disconnected. Never echo the request or tracebacks.

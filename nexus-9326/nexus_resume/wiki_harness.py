@@ -44,6 +44,8 @@ def _reading(note,docs=None):
 
 def _relation(row,docs=None):
     data=_fields(row,("source","target","kind","accepted","rationale","review"))
+    if row.get("claim_check"):
+        data["claim_check"]=_fields(row["claim_check"],("outcome","reason","checks","proof_sha256"))
     data["expanded_points"]={side:_point(p) for side,p in row["expanded_points"].items()}
     if docs:
         from .wiki_passages import excerpt
@@ -70,6 +72,9 @@ def _relation(row,docs=None):
             for review in r.get(key,[]):
                 decision(review["context"],review["answer"])
     collect(row)
+    if row.get("claim_check",{}).get("checks"):
+        data["decisions"].append(dict(role="claim_guard",reason=row["claim_check"]["reason"],
+                                      challenge="각 지표의 원문 위치와 실험 조건을 따로 확인하세요."))
     return data
 
 
@@ -161,7 +166,30 @@ def _status(s):
     return "contested" if s["pending"] or any(not r["accepted"] for r in s["relations"]) else "reviewed"
 
 
-def screen(s):
+def _guard(row,docs,admissions):
+    from .wiki_claims import check
+    if not row["accepted"]:
+        return row
+    receipt=check(row,docs,admissions)
+    if receipt["outcome"]=="hold":
+        row=hold(row,receipt["reason"])
+    return dict(row,claim_check=receipt)
+
+
+def _verify_guard(row,docs,admissions):
+    from .wiki_claims import check
+    certificate=row.get("claim_check")
+    if row["accepted"] or certificate is not None:
+        require(isinstance(certificate,dict),"Missing claim check")
+        base={k:v for k,v in row.items() if k!="claim_check"}
+        original=base["previous"] if base.get("hold") else base
+        result=check(original,docs,admissions,recorded=certificate.get("observed"))
+        require(result==certificate and original["accepted"] and
+                (result["outcome"]=="hold")==bool(base.get("hold")) and
+                (not base.get("hold") or base["hold"]==result["reason"]),"Changed metric check")
+
+
+def screen(s,docs=None):
     """Escalate secondary analyses when a proposed link requires independent observations."""
     secondary={n["linked_work"] for n in s["readings"] if re.search(
         r"\b(survey|review|primer|introduction to the debate|state of the art)\b|문헌\s*고찰|체계적\s*검토",
@@ -169,6 +197,8 @@ def screen(s):
     for i,row in enumerate(s["relations"]):
         if row["accepted"] and row["kind"]=="supports" and secondary.intersection([row["source"],row["target"]]):
             s["relations"][i]=hold(row,"문헌고찰·개관 논문이 포함되어 있습니다. 기존 결과를 재인용했을 가능성이 있어 독립적인 지지로 세지 않았습니다.")
+        elif docs is not None:
+            s["relations"][i]=_guard(row,docs,s.get("admissions",[]))
 
 
 def _tasks(s):
@@ -197,7 +227,10 @@ def _update(s,model):
 def _publish(s,dest,model):
     from .wiki import render
     from .wiki_roles import catalog
-    s["prompts"]=catalog()
+    # A follow-up may reuse a verified relation made under an earlier prompt.
+    current=catalog()
+    known={e["prompt"] for e in current}
+    s["prompts"]=current+[e for e in s.get("prompts",[]) if e["prompt"] not in known and e["role"]!="selector"]
     if s.get("focus",{}).get("agent"):
         s["prompts"].append(dict(role="selector",label="독해 순서 선정",mode="직렬 · 독해 직전",
             objective="확보한 미독 원문에서 연구 질문과 관련이 큰 논문을 고릅니다.",
@@ -335,7 +368,12 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
     pairs={}
     queued=[]
     old_notes={n["linked_work"]:(n,r) for n,r in zip(previous.get("readings",[]),previous.get("readers",[]))}
-    old_relations={(r["source"],r["target"]):r for r in previous.get("relations",[])}
+    old_relations={}
+    for row in previous.get("relations",[]):
+        # Replay the underlying review, then reapply the current admission limits at publication.
+        if row.get("claim_check"):
+            row=row["previous"] if row.get("hold") else {k:v for k,v in row.items() if k!="claim_check"}
+        old_relations[row["source"],row["target"]]=row
     focus=run.get("focus")
     prior={c["id"]:c for c in previous.get("coverage",[])} if focus else {}
 
@@ -594,10 +632,11 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
     def publish(_):
         progress("verify","최종 근거 검토","문헌고찰에서 재인용한 결과를 독립 근거로 세지 않았는지 확인합니다.")
         before=list(s["relations"])
-        screen(s)
+        screen(s,docs)
         for old,row in zip(before,s["relations"]):
-            if old is not row:
-                progress("verify","독립 근거 판단 유보",row["review"],relation=_relation(row,docs))
+            if old is not row and (not row["accepted"] or row.get("claim_check",{}).get("checks")):
+                progress("verify","독립 근거 판단 유보" if not row["accepted"] else "지표별 원문 대조",
+                         row.get("claim_check",{}).get("reason",row["review"]),relation=_relation(row,docs))
         accepted=sum(r["accepted"] for r in s["relations"])
         s["stop_reason"]=f"독해 {len(notes)}편 · 검토 동의 {accepted}건 · 판단 유보 {len(s['relations'])-accepted}건 · 미완료 비교 {len(s['pending'])}건"
         record("publish","위키 작성 및 검증",s["stop_reason"])
@@ -658,7 +697,7 @@ def build(seed,topic,folder,*,model,online=False,resume=None,pdf=None,max_depth=
         previous={k:v for k,v in previous.items() if previous["version"]==4 or k in ("graph","created","input_document")}
     _validate(seed,topic)
     provider=provider_id(model)
-    run=dict(provider=provider,max_depth=max_depth,max_expansions=max_expansions,neighbors=neighbors,
+    run=dict(provider=provider,claim_checks=1,max_depth=max_depth,max_expansions=max_expansions,neighbors=neighbors,
              max_reads=max_reads,parent_sha256=parent,at=now(),max_rechecks=max_rechecks,recheck_errors=[])
     if focus:
         run["focus"]=focus
@@ -669,7 +708,7 @@ def build(seed,topic,folder,*,model,online=False,resume=None,pdf=None,max_depth=
            mode="on_device" if provider.startswith("local:") else "test" if provider=="test" else "live",
            trace=[],rounds=[],plans=[],calls=[],coverage=[],readings=[],readers=[],relations=[],
            pending=[],human_review="pending",gaps=[],synthesis={},review={},blocker=None)
-    for key in ("graph","input_document","admissions"):
+    for key in ("graph","input_document","admissions","prompts"):
         if key in previous:
             s[key]=deepcopy(previous[key])
     if admission is not None:
@@ -763,6 +802,9 @@ def verify_harness(s,*,originals=False):
             "Missing, duplicate or unplanned comparison")
     for row in s["relations"]:
         a,b=row["source"],row["target"]
+        if run.get("claim_checks") or "claim_check" in row:
+            _verify_guard(row,docs,s.get("admissions",[]))
+            row={k:v for k,v in row.items() if k!="claim_check"}
         verify_comparison(s["topic"],row,notes[a],notes[b],expected[a,b],docs)
         if row.get("hold"):
             row=row["previous"]
