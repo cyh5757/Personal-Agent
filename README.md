@@ -2,11 +2,13 @@
 
 ## NEXUS Paper Map · 논문 연구실
 
-[Windows x64 실행본 · v15](https://github.com/cyh5757/Personal-Agent/raw/main/nexus-9326/releases/meto_NEXUS_Paper_Map_9326_v15.zip) · [10쪽 사용 안내](nexus-9326/distribution/guide.pdf) · [v15 실행 기록](nexus-9326/distribution/evidence/v15.md) · [실행 방법](nexus-9326/distribution/QUICKSTART.md)
+[Windows x64 실행본 · v15.1](https://github.com/cyh5757/Personal-Agent/raw/main/nexus-9326/releases/meto_NEXUS_Paper_Map_9326_v15_1.zip) · [10쪽 사용 안내](nexus-9326/distribution/guide.pdf) · [v15 실행 기록](nexus-9326/distribution/evidence/v15.md) · [실행 방법](nexus-9326/distribution/QUICKSTART.md)
 
 **NEXUS 논문 지도**는 연구 질문에 맞는 선행·후속 연구를 찾고, 두 논문의 근거 문장과 쪽수를 대조해 인용할 수 있는 범위를 보여 줍니다. 논문 한 편이나 연구 질문에서 시작해 채팅으로 더 읽거나 이전 판본을 열 수 있습니다.
 
-[v15 실제 OpenAI 실행](nexus-9326/distribution/evidence/live-v15.json)에서 지도는 19편에서 32편으로, 원문 독해는 3편에서 5편을 거쳐 8편으로 늘었습니다. 비교 23건 중 문헌 소개 1건을 확인하고 22건은 보류했습니다. [실행 사례별 안내](nexus-9326/distribution/evidence/v15.md)에서 실제 모델 호출과 공개 색인 조회, 로컬 재생을 구분했습니다. [이전 v14 실행](nexus-9326/distribution/evidence/live-v14.md)도 보관했습니다.
+ZIP의 **START.html → 실제 동작 보기**에서 실행과 채팅, 논문 대조, 편입 거절, 위키 저장을 2분 42초 동안 볼 수 있습니다. [영상의 별도 실행 기록](nexus-9326/distribution/evidence/screencast-v15.json)에는 19편 중 원문 3편을 읽고 세 쌍 모두 판단을 보류한 근거와 도구 호출을 남겼습니다.
+
+[설명서의 v15 실제 OpenAI 실행](nexus-9326/distribution/evidence/live-v15.json)에서 지도는 19편에서 32편으로, 원문 독해는 3편에서 5편을 거쳐 8편으로 늘었습니다. 비교 23건 중 문헌 소개 1건을 확인하고 22건은 보류했습니다. [실행 사례별 안내](nexus-9326/distribution/evidence/v15.md)에서 실제 모델 호출과 공개 색인 조회, 로컬 재생을 구분했습니다. [이전 v14 실행](nexus-9326/distribution/evidence/live-v14.md)도 보관했습니다.
 
 [논문 지도 소스와 배포 해시](nexus-9326/PAPER_MAP.md)
 

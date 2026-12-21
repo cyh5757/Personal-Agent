@@ -1,0 +1,436 @@
+{
+  "version": "15.1",
+  "recording": "실제 공개 논문과 OpenAI API로 실행한 별도 시연입니다. 설명서의 8편 독해 기록과 구분하세요.",
+  "source": "프로그램에서 내려받은 실행 기록과 결과 ZIP에서 발췌했습니다. 내부 실행 식별자와 반복 진행 이벤트를 제외했습니다. 시각은 UTC입니다.",
+  "video_sha256": "fc69f80e64fe2023112d9655a97915bdc67c6494c7edca513a4530e1415d3c2a",
+  "topic": "트랜스포머의 핵심 기여는 무엇이고, 후속 연구는 어떤 한계를 지적했나요?",
+  "seed": "1706.03762",
+  "actions": [
+    "필터 초기화하고 연도별로 보여 줘.",
+    "그럼 이어서 읽어 줘.",
+    "기준 논문을 직접 인용한 새 연구를 인터넷에서 찾아 원문을 검토한 뒤 위키에 추가해 줘."
+  ],
+  "outcome": "연도별 정렬 후 2편을 더 읽었습니다. 세 번째 요청에는 인터넷 검색 허용을 다시 물었고 검색으로 추가한 논문은 없습니다. 해당 문답은 영상에서 생략했습니다.",
+  "papers": [
+    {
+      "work": "W2626778328",
+      "title": "Attention Is All You Need"
+    },
+    {
+      "work": "W2949680570",
+      "title": "Can Active Memory Replace Attention?"
+    },
+    {
+      "work": "W2949335953",
+      "title": "Effective Approaches to Attention-based Neural Machine Translation"
+    }
+  ],
+  "comparison": "독해 3편 · 검토 동의 0건 · 판단 유보 3건 · 미완료 비교 0건",
+  "note": "kind는 최초 제안입니다. 지지 후보 두 건도 검토를 통과하지 못했습니다. 최종 채택 여부는 accepted에서 확인합니다.",
+  "reviews": [
+    {
+      "source": "W2626778328",
+      "target": "W2949680570",
+      "kind": "unresolved",
+      "review": "두 문헌은 같은 주제인 machine translation의 attention 계열 메커니즘을 다루지만, 첫 문헌은 Transformer가 오직 attention만으로 구성되고 더 높은 품질·parallelizability·짧은 training time를 보였다고 제시할 뿐이며, 둘째 문헌은 active memory의 한계와 이를 보완한 extended model을 설명한다. 따라서 후속 연구는 Transformer의 핵심 기여를 직접 평가하거나 반박하지 않고, 별도의 질문을 다룬다.",
+      "accepted": false
+    },
+    {
+      "source": "W2626778328",
+      "target": "W2949335953",
+      "kind": "supports",
+      "review": "두 문서는 모두 번역 성능 향상을 말하지만, 왼쪽은 recurrence·convolution을 제거한 Transformer의 전체 구조와 병렬화·학습시간 개선을 주장하고, 오른쪽은 global/local attention이라는 두 단순 attention 구조가 non-attentional system 대비 BLEU를 높였다고 보고할 뿐입니다. 따라서 ‘동일한 질문에 대한 상보적 근거’로 묶을 수는 있어도, 하나의 정밀한 동일 주장에 대한 supports로는 맞지 않습니다.",
+      "accepted": false
+    },
+    {
+      "source": "W2949680570",
+      "target": "W2949335953",
+      "kind": "supports",
+      "review": "왼쪽은 attention의 영향과 active memory의 한계를 말하지만, 오른쪽은 attention 기반 NMT의 구조와 효과를 설명할 뿐 서로 같은 ‘핵심 기여’나 ‘후속 한계 지적’의 대응 관계를 직접 뒷받침하지 않습니다.",
+      "accepted": false
+    }
+  ],
+  "attachment": "Very Deep Transformers for Neural Machine Translation",
+  "goal_checks": [
+    "번역 성능",
+    "훈련 과정의 병렬 처리 효율",
+    "번역 성능"
+  ],
+  "decision": "저장된 문구를 확인하지 못해 보류했습니다. 논문 내용 전체에 대한 부정 판정으로 해석할 수 없습니다. 마지막에 사용자가 편입을 거절했습니다.",
+  "output": "편입 전 위키 3편과 실행 기록을 각각 다운로드하고 API 연결을 해제했습니다.",
+  "events": [
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T03:52:57.862+00:00",
+      "input_sha256": "1ab6aab44cba597713deecb7f31b76089f3fae2ca3b91f09f22dd1a3d500653f",
+      "limit_usd": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "start"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.184+00:00",
+      "called": "2026-12-21T03:53:19.156+00:00",
+      "ok": true,
+      "result": "839af010c663c79b4f115e5453d1631b913a6265580246b98754240bf4b99a3b",
+      "role": "master",
+      "stage": "master",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.184+00:00",
+      "called": "2026-12-21T03:53:21.601+00:00",
+      "ok": true,
+      "result": "14084facfd6e13ce7fb1b61352532d95806d65c5265ad18eadb0c2f0013d00c9",
+      "role": "master",
+      "stage": "master",
+      "tool": "set_ontology"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.185+00:00",
+      "called": "2026-12-21T03:53:23.804+00:00",
+      "ok": true,
+      "result": "4490dde22561df0f203cd30ef38f89b89ef8f8b9a401b55a90472e5c491d15c8",
+      "role": "master",
+      "stage": "master",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.185+00:00",
+      "called": "2026-12-21T03:53:41.863+00:00",
+      "ok": false,
+      "result": "703db96d216c08144e2e6af67d923f81ad915fe4eea45324ccdfe89a9e79c342",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.186+00:00",
+      "called": "2026-12-21T03:53:43.316+00:00",
+      "ok": true,
+      "result": "cc604278e6e867a488b80a4729b229b6bf3c6dbc5db8494c20e7bc3e0d59fd04",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.186+00:00",
+      "called": "2026-12-21T03:53:45.413+00:00",
+      "ok": false,
+      "result": "c77def62b68f091057a62a506a850ec7883826c3afeae3e8d6a53d0c43e12d97",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.187+00:00",
+      "called": "2026-12-21T03:53:46.863+00:00",
+      "ok": true,
+      "result": "fb6c9f9310f46ef3bae4754be1e75ec6c9289c914abd900d7d58c87ce51aaa51",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:53:56.187+00:00",
+      "called": "2026-12-21T03:53:50.114+00:00",
+      "ok": true,
+      "result": "9d65a439238edc21b1f4d851a8fa7f1675ea6394ab5d1c716dcbe2334bde47e9",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "제공 PDF 1쪽",
+        "제공 PDF 8쪽"
+      ],
+      "at": "2026-12-21T03:53:56.188+00:00",
+      "result": "f5b4810ab04cfeb3077225a1e98f22127ebeeea9c7fe479e3f9969832ebbb886",
+      "tool": "verify_reader",
+      "work": "W2626778328"
+    },
+    {
+      "action": "published",
+      "at": "2026-12-21T03:53:56.189+00:00",
+      "new_readings": 1,
+      "papers": 19,
+      "study": "d1a9bcf607ad7503a5395dc8a7238cb159d5ba6aa40d704780bbf90daa4178e3"
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T03:54:41.784+00:00",
+      "input_sha256": "d528fbda5fb2ca1c49e3f5128e73f5d6739b483a19dc62222179f28b72616473",
+      "limit_usd": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "chat"
+    },
+    {
+      "action": "chat_plan",
+      "at": "2026-12-21T03:54:43.562+00:00",
+      "modes": [],
+      "operations": [
+        "map"
+      ],
+      "tools": [
+        "workspace_intent"
+      ]
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T03:54:52.802+00:00",
+      "input_sha256": "0090c11fa47fdf594ec30afc71a7bd3471cb70db820553e220bd5185d2442ce6",
+      "limit_usd": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "chat"
+    },
+    {
+      "action": "chat_plan",
+      "at": "2026-12-21T03:55:00.173+00:00",
+      "modes": [
+        "continue"
+      ],
+      "operations": [
+        "research"
+      ],
+      "tools": [
+        "write_todos",
+        "commit_steps",
+        "write_todos"
+      ]
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T03:55:00.197+00:00",
+      "input_sha256": "0090c11fa47fdf594ec30afc71a7bd3471cb70db820553e220bd5185d2442ce6",
+      "limit_usd": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "continue"
+    },
+    {
+      "action": "dispatch",
+      "at": "2026-12-21T03:55:00.573+00:00",
+      "found": 0,
+      "intent": "read",
+      "selected": [
+        "auto"
+      ],
+      "tools": [
+        "read_next"
+      ]
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "called": "2026-12-21T03:55:04.441+00:00",
+      "ok": true,
+      "result": "b11a5669a8336931447d108d3b2acadc571d41a77b62fad4d203ee73fba83077",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "called": "2026-12-21T03:55:06.141+00:00",
+      "ok": true,
+      "result": "e1e814ad4ebe8d6e30087a8026324aaceb2bd978abbd77ab70b69df9ce93c745",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "called": "2026-12-21T03:55:07.397+00:00",
+      "ok": true,
+      "result": "871b532557dfbb17194a7caf3b0c6bd1243ee04fb4c3bdfa9ff35cd84077e9c4",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "7쪽"
+      ],
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "result": "786f9d0c8817f04acc6347e5a489957af5aa12e0411679c290fe455aa019b024",
+      "tool": "verify_reader",
+      "work": "W2949680570"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "6쪽"
+      ],
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "result": "460437bced0010bfc0b4342b4bc93f0f4c64d078519ca5d11b18f1e248411b58",
+      "tool": "verify_reader",
+      "work": "W2949335953"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "dfe752cbe96a903be4aaf6f838ed48e4bf60a7577c79cd496780b0daaa72cfc1",
+      "source": "W2626778328",
+      "target": "W2949680570"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "5047d7fa564482ed8f53c2fad28091914c22e4d4041cb215671c418c9f144e55",
+      "source": "W2626778328",
+      "target": "W2949335953"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "370f470a268acbc59f6ffef6f0b0d258148fd97c7bb50064afe8105b7f9674c3",
+      "source": "W2949680570",
+      "target": "W2949335953"
+    },
+    {
+      "action": "published",
+      "at": "2026-12-21T03:55:44.906+00:00",
+      "new_readings": 2,
+      "papers": 19,
+      "study": "08cc5f5f49e2e91ee85c28e0e09a4d2b37885ef34b7747fe98574e66fee93ee7"
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T03:56:17.170+00:00",
+      "input_sha256": "f56c11d759de5ab0917f0ca5a24ccc1bd8b9fc4bf5f99db3a881c5e295ff3154",
+      "limit_usd": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "chat"
+    },
+    {
+      "action": "chat_plan",
+      "at": "2026-12-21T03:56:39.242+00:00",
+      "modes": [],
+      "operations": [
+        "ask"
+      ],
+      "tools": [
+        "write_todos",
+        "browse_history",
+        "preview_studies",
+        "inspect_papers",
+        "browse_history",
+        "commit_steps",
+        "write_todos"
+      ]
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T03:56:57.748+00:00",
+      "input_sha256": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "limit_usd": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "fit"
+    },
+    {
+      "action": "compared",
+      "at": "2026-12-21T03:57:03.972+00:00",
+      "report_sha256": "f7173d46393b989cc7564d647b367d4e912edb3f7566fd1b2929b0e8779180c6",
+      "result": "f7173d46393b989cc7564d647b367d4e912edb3f7566fd1b2929b0e8779180c6",
+      "tools": [
+        "fit_reader",
+        "fit_challenge"
+      ],
+      "verdict": "partial",
+      "work": "W3066373881"
+    },
+    {
+      "action": "reject",
+      "at": "2026-12-21T03:57:31.931+00:00",
+      "work": "W3066373881"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "assess",
+      "at": "2026-12-21T03:57:03.972+00:00",
+      "direct": false,
+      "metric": "",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "previous": null,
+      "root": "W2626778328",
+      "state": "review",
+      "work": "W3066373881"
+    },
+    {
+      "action": "assess",
+      "at": "2026-12-21T03:57:15.161+00:00",
+      "direct": false,
+      "metric": "번역 성능",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "previous": "review",
+      "root": "W2626778328",
+      "state": "hold",
+      "work": "W3066373881"
+    },
+    {
+      "action": "assess",
+      "at": "2026-12-21T03:57:22.647+00:00",
+      "direct": false,
+      "metric": "학습 병렬성",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "previous": "hold",
+      "root": "W2626778328",
+      "state": "hold",
+      "work": "W3066373881"
+    },
+    {
+      "action": "assess",
+      "at": "2026-12-21T03:57:28.465+00:00",
+      "direct": false,
+      "metric": "번역 성능",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "previous": "hold",
+      "root": "W2626778328",
+      "state": "hold",
+      "work": "W3066373881"
+    },
+    {
+      "action": "reject",
+      "at": "2026-12-21T03:57:31.929+00:00",
+      "root": "W2626778328",
+      "work": "W3066373881"
+    },
+    {
+      "action": "assess",
+      "at": "2026-12-21T03:57:31.932+00:00",
+      "direct": false,
+      "metric": "번역 성능",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "previous": null,
+      "root": "W2626778328",
+      "state": "reject",
+      "work": "W3066373881"
+    }
+  ]
+}
