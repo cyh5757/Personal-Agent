@@ -22,7 +22,7 @@ _METRICS = {
 }
 _NEGATIVE = re.compile(r"검증되지|검증하지|미검증|확인하지 못|측정하지|측정되지|입증하지|직접 보이지 않|"
                        r"not (?:directly )?(?:measur|test|evaluat|verif|establish)|did not (?:measure|evaluate|test)")
-_LESS = re.compile(r"줄[이였어인일]|단축|감소|절감|짧|하락|낮아|낮은|\b(?:less|shorter|reduc\w*|decreas\w*|lower|fell|drop\w*)\b")
+_LESS = re.compile(r"줄[이였어인일었]|단축|감소|절감|짧|하락|낮아|낮은|\b(?:less|shorter|reduc\w*|decreas\w*|lower|fell|drop\w*)\b")
 _MORE = re.compile(r"늘[어었]|증가|길어|높[아은였]|상승|\b(?:longer|increas\w*|higher|grew|rose)\b")
 _VALUE = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(%|퍼센트|bleu|초|시간|분|hours?\b|seconds?\b|minutes?\b|s\b|ms\b|gb\b|mb\b|배|x\b)")
 _SCORE = re.compile(r"\bbleu(?: score)?(?: of|가|는|에서|[:=])?\s*(\d+(?:\.\d+)?)")
@@ -133,7 +133,7 @@ def _evaluate(row,observed,limits):
                     expected.update(_direction(statement,metric))
                 expected.discard("unknown")
                 seen=set(data.get("directions",{}).get(metric,[]))
-                if expected and (seen or metric=="training_time") and (len(expected)>1 or expected!=seen):
+                if expected and (seen or metric=="training_time" or row["kind"]=="supports") and (len(expected)>1 or expected!=seen):
                     problems.append(name+"의 증감 방향이 다르거나 불명확합니다.")
         add(metric,label,problems)
     numbers={s:set(observed[s]["numbers"]) for s in _SIDES}

@@ -90,6 +90,21 @@ class DriveTests(TestCase):
 
 
 class Receipts(TestCase):
+    def test_selector_retries_are_recorded_once_without_arguments(self):
+        with TemporaryDirectory() as folder:
+            trail=Trail(Path(folder))
+            trail.job="approved"
+            prior=dict(id="old",tool="write_todos")
+            retry=dict(id="1",tool="plan_branch",ok=False,arguments="sensitive")
+            ok=dict(retry,id="2",ok=True)
+            study=dict(readings=[],graph=dict(nodes=[{}]),calls=[prior],
+                       focus=dict(agent=dict(calls=[prior,retry,ok])))
+            trail.publication(Path("v2"),study,Path("v1"),dict(calls=[prior]))
+            rows=[e for e in trail.rows if e["action"]=="agent_tool"]
+            self.assertEqual([e["ok"] for e in rows],[False,True])
+            self.assertTrue(all(e["stage"]=="selection" for e in rows))
+            self.assertNotIn("sensitive",json.dumps(rows))
+
     def test_minimal_tool_receipt_and_cancellation(self):
         with TemporaryDirectory() as folder:
             trail=Trail(Path(folder))

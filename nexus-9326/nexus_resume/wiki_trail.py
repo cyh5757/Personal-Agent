@@ -44,10 +44,17 @@ class Trail:
         if not self.job:
             return
         before = {r["linked_work"] for r in prior.get("readings", [])}
-        old = {r.get("id") for r in prior.get("calls", [])}
-        for call in study.get("calls", []):
+        def calls(record):
+            focus = (record.get("focus") or {}).get("agent") or {}
+            for route, rows in (("master",record.get("calls",[])), ("selection",focus.get("calls",[]))):
+                for row in rows:
+                    yield route,row
+        old = {r["id"] for _,r in calls(prior) if r.get("id")}
+        for route,call in sorted(calls(study), key=lambda pair:pair[1].get("at") or ""):
             if call.get("id") not in old:
-                self.add("agent_tool",tool=call.get("tool"),role=call.get("role"),
+                if call.get("id"):
+                    old.add(call["id"])
+                self.add("agent_tool",tool=call.get("tool"),role=call.get("role"),stage=route,
                          result=call.get("receipt"),called=call.get("at"),ok=call.get("ok"))
         for row in study.get("readings", []):
             if row["linked_work"] not in before:

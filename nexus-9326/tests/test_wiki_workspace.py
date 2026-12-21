@@ -137,6 +137,34 @@ class Workspace(unittest.TestCase):
         self.assertEqual(plan["runs"],["abc"])
         self.assertEqual(len(plan["steps"]),2)
 
+    def test_auto_continue_reviews_the_edition_without_fabricating_a_specific_target(self):
+        def drive(tools,ctx):
+            tools["commit_steps"](json.dumps([dict(op="research",mode="continue")]),"이어 읽기")
+        for approved in (True,False):
+            with patch.object(workspace.wiki_provider,"structured",return_value=({"allow":approved},{})) as check:
+                plan=self.invoke(drive)
+            self.assertEqual(check.call_args.args[2],workspace.CHECK_READING)
+            context=check.call_args.args[3]
+            self.assertTrue(context["current_edition"] and context["auto_batch"])
+            self.assertEqual(context["cached_unread_count"],1)
+            self.assertNotIn("public_target",context)
+            self.assertEqual(plan["steps"][0]["op"],"research" if approved else "ask")
+            if approved:
+                self.assertEqual(plan["steps"][0]["run"],"example")
+
+    def test_online_expansion_requires_independent_matching_scope(self):
+        for requested in ("citing","discover"):
+            def drive(tools,ctx):
+                tools["commit_steps"](json.dumps([dict(op="research",mode=requested)]),"확장")
+            for authorized in ("citing","discover","deny",None):
+                with patch.object(workspace.wiki_provider,"structured",return_value=({"authorization":authorized},{})) as check:
+                    result=self.invoke(drive)
+                payload=check.call_args.args[3]
+                self.assertEqual(payload["operation"],"expansion")
+                self.assertTrue(payload["target_is_seed"] and payload["current_edition"])
+                self.assertEqual(payload["public_target"],"Synthetic A")
+                self.assertEqual(result["steps"][0]["op"],"research" if authorized==requested else "ask")
+
     def test_review_denial_discards_every_change(self):
         def drive(tools,ctx):
             tools["commit_steps"](json.dumps([dict(op="research",mode="citing")]),"확장")

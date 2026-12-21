@@ -7,9 +7,9 @@ main{max-width:1030px;margin:auto;padding:30px 5vw 68px}header,nav{display:flex;
 a,small,b{color:#88ead5}a{text-underline-offset:4px}h1{font-size:clamp(27px,4vw,39px);line-height:1.4;margin:40px 0 12px}h2{font-size:22px;margin:8px 0}p{color:#bfcde3}button{font:inherit;background:#141e30;color:#d8e6ff;cursor:pointer;border:1px solid #39506d;border-radius:8px;padding:9px 15px}button[aria-pressed=true]{color:#09222b;background:#8de6d5}nav{gap:7px;margin:15px 0}button:focus-visible,a:focus-visible{outline:3px solid #fdd080;outline-offset:3px}
 section{border-top:1px solid #34435d;margin:32px 0;padding-top:23px}strong{color:white}#result{border-left:3px solid #83e1ca;padding:4px 16px;background:#101b2e;min-height:120px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 0;border-bottom:1px solid #2c3b50}td:last-child,th:last-child{text-align:right;color:#ffda94}li{margin-bottom:8px}
 </style></head><body><main>
-<header><b>NEXUS　/　v15</b><a href="START.html">첫 화면</a><a href="guide.pdf">10쪽 설명서</a><a href="demo.mp4">시연 2분 2초</a></header>
-<h1>이 논문을 학습 시간 단축의 근거로 써도 될까?</h1>
-<p>이 화면에서는 v15에서 확인한 기록을 열람합니다. 버튼을 눌러도 새 분석이나 결제가 발생하지 않습니다. v15의 새 유료 연구는 OpenAI 잔액 부족으로 분류 단계에서 중지됐습니다.</p>
+<header><b>NEXUS　/　v15</b><a href="START.html">첫 화면</a><a href="guide.pdf">10쪽 설명서</a><a href="demo.mp4">시연 2분 6초</a></header>
+<h1>연구 기준과 원문 근거에 따라 판단은 어떻게 달라질까?</h1>
+<p>이 화면에서는 v15에서 확인한 기록을 열람합니다. 버튼을 눌러도 새 분석이나 결제가 발생하지 않습니다.</p><section><small>실제 OpenAI 실행　/　공개 논문 예시</small><h2>연구 채팅으로 위키를 확장했습니다</h2><p>기준 논문과 관련 논문 두 편을 읽고, 채팅으로 두 편을 더 읽었습니다. 이어서 직접 인용한 연구를 검색해 위키에 추가했습니다. 최종 지도 32편 중 8편을 읽고, 23건을 비교해 문헌 소개 1건을 확인했습니다. 나머지 22건은 근거가 부족해 보류했습니다.</p><a href="evidence/live-v15.json">세 판본의 입력과 도구 호출 보기</a>　<a href="literature/index.html">인문학 해석 비교 예시</a></section>
 <section><small>01　개인화와 거절 · 기존 PDF 대조 보고서</small>
 <h2>같은 논문에 적용한 연구 기준을 선택하세요</h2>
 <p><a href="https://arxiv.org/abs/2008.07772">Very Deep Transformers for Neural Machine Translation</a></p>
@@ -25,7 +25,7 @@ section{border-top:1px solid #34435d;margin:32px 0;padding-top:23px}strong{color
 <section><small>03　연구 변화</small><h2>무엇이 바뀌었을 때 알려 줬을까요?</h2>
 <ol><li>실제 OpenAlex에서 문헌 20편의 상태와 인용 15편을 조회했습니다. 재조회 결과도 같아서 알리지 않았습니다. <a href="evidence/field-v15.json">두 응답의 해시</a></li>
 <li>모의 색인에서 관심 연구의 새 인용과 원문 공개를 확인했습니다. 거절과 완료를 반영한 뒤 같은 사건을 다시 넣었을 때 대기는 0건이었습니다. 정정 후보와 철회 표시가 추가되자 두 건을 제안했습니다. <a href="evidence/watch-v15.json">모의 사건 기록</a></li></ol></section>
-<footer><a href="evidence/v15.md">v15 검증 6건</a>　<a href="evidence/live-v14.md">v14의 OpenAI 실행 6건</a>　<a href="REVIEW.html#records">기존 기록표</a></footer>
+<footer><a href="evidence/v15.md">v15 검증 기록</a>　<a href="evidence/live-v14.md">v14의 OpenAI 실행 6건</a>　<a href="REVIEW.html#records">기존 기록표</a></footer>
 </main><script>
 const outcomes=[['검토 제안','깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인할 수 있습니다.'],['보류','적용 한계에 학습 병렬성 자체의 실험 근거가 없다고 명시돼 있습니다.'],['새 검토 제안 1회','번역 품질을 두 번 저장해도 같은 내용은 다시 제안하지 않았습니다.'],['거절 유지','사용자가 편입을 거절했습니다. 관심 문구를 비운 뒤에도 같은 논문을 다시 추천하지 않았습니다.']];
 const options=document.querySelectorAll('#options button');

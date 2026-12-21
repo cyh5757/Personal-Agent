@@ -1193,7 +1193,9 @@ class Studio:
                 result=plan(model,state,data,lambda:self.library()["items"],preview,check,settings,report)
             with self.lock:
                 check()
-                self.trail.add("chat_plan",job=plan_job,operations=[s["op"] for s in result["steps"]])
+                self.trail.add("chat_plan",job=plan_job,operations=[s["op"] for s in result["steps"]],
+                               modes=[s["mode"] for s in result["steps"] if s["op"]=="research"],
+                               tools=result.get("tools",[]))
                 for step in result["steps"]:
                     if step["op"]=="research":
                         step["ticket"]=secrets.token_hex(20)
