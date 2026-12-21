@@ -1,0 +1,1653 @@
+{
+  "version": "15.2",
+  "origin": "제출 앱에서 실제 OpenAI API로 수행한 공개 논문 연구입니다. 영상은 대기 시간과 일부 조작을 줄였습니다. 결과 ZIP의 전체 논문 원문과 비공개 경로, 세션 정보는 이 기록에 싣지 않았습니다.",
+  "input": {
+    "title": "Attention is not Explanation",
+    "topic": "어텐션 가중치는 모델의 예측을 설명할 수 있을까? Jain과 Wallace의 결론을 지지하거나 보완하는 근거와 Wiegreffe와 Pinter가 반박한 전제를 원문에서 대조해 줘.",
+    "scope": "넓게 읽기 / 첫 탐색만",
+    "chat": [
+      "현재 연구의 기준 논문을 직접 인용한 후속 논문을 인터넷으로 검색해 줘. 관련 원문을 읽고 현재 위키에 추가해서 지도를 확장해 줘. 공개 검색과 편입을 승인해.",
+      "지금 보고 있는 기준 논문을 인용한 새 논문을 인터넷에서 찾아 원문을 읽고 이 위키에 바로 추가해 줘."
+    ]
+  },
+  "before": {
+    "map_papers": 18,
+    "wiki_notes": 17,
+    "decisions": 7,
+    "by_kind": {
+      "complements": 3,
+      "refutes": 1,
+      "reports": 1,
+      "supports": 2
+    },
+    "withheld": 58,
+    "not_finished": 0,
+    "summary": "독해 17편 · 검토 동의 7건 · 판단 유보 58건 · 미완료 비교 0건"
+  },
+  "after": {
+    "map_papers": 28,
+    "wiki_notes": 20,
+    "decisions": 9,
+    "by_kind": {
+      "complements": 3,
+      "refutes": 1,
+      "reports": 2,
+      "supports": 3
+    },
+    "withheld": 81,
+    "not_finished": 0,
+    "summary": "독해 20편 · 검토 동의 9건 · 판단 유보 81건 · 미완료 비교 0건"
+  },
+  "add": [
+    {
+      "work": "W7242504572",
+      "title": "Looking Is Not Grounding: Better-Localized Attention Does Not Ensure Grounded VLM Behavior",
+      "url": "https://arxiv.org/abs/2612.03353"
+    },
+    {
+      "work": "W4415966298",
+      "title": "Seeing but Not Believing: Probing the Disconnect Between Visual Attention and Answer Correctness in VLMs",
+      "url": "https://arxiv.org/abs/2510.17771"
+    },
+    {
+      "work": "W4416359411",
+      "title": "Direct Visual Grounding by Directing Attention of Visual Tokens",
+      "url": "https://arxiv.org/abs/2511.12738"
+    }
+  ],
+  "note": "인용 검색 요청과 실제 확보한 문헌을 구별합니다. 검색 후보와 인접 논문을 확인하고 원문 근거가 있는 경우만 논증을 표시했습니다. comparison 이벤트의 최초 제안과 채택 여부는 다를 수 있습니다.",
+  "interaction": "첫 채팅은 연구 기준 창을 열었습니다. 같은 의도를 다시 표현하자 검색이 실행됐습니다. 검색 전후의 판정은 before와 after에, 추가된 지지 1건과 문헌 소개 1건은 new_relations에 있습니다.",
+  "review_note": "추가 지지로 분류한 W7242504572 → W3021385998은 자동 검토 사유에서 LSTM 실험을 귀속한 방향과 출처 요약이 맞지 않습니다. 재검토가 필요합니다. 앱의 실제 기록은 보존했습니다.",
+  "citation_check": {
+    "citation": {
+      "source": "W7242504572",
+      "target": "W2934842096",
+      "kind": "cites",
+      "proof": "https://api.openalex.org/works/W7242504572#referenced_works contains W2934842096",
+      "metadata_url": "https://api.openalex.org/works/W7242504572"
+    },
+    "proposal": "supports",
+    "accepted": false,
+    "reason": "두 원문은 모두 attention이 예측/행동을 설명하는지에 대한 문제를 다루지만, 출처는 VLM의 grounding과 attention localization에 관한 결과이고 대상은 NLP에서 attention weights가 예측의 설명이 아니라고 본 결과입니다. 출처가 “better-localized attention maps are not sufficient evidence of greater grounding competence”라고 하여 대상의 “meaningful explanation” 주장과 같은 좁은 전제를 직접 검증하지는 않으므로, 같은 결론의 독립적 증거로는 좁게 맞추기 어렵습니다."
+  },
+  "initial_relations": [
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3551쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=9",
+        "summary": "저자들은 학습된 어텐션과 직관적 중요도 척도 사이의 상관이 약하다고 요약하면서도, 사용한 어텐션 변형이 제한적이고 다른 사양이나 seq2seq 과제는 포함하지 않았다고 한계를 적는다."
+      },
+      "target": {
+        "work": "W2885396331",
+        "title": "Interpreting Recurrent and Attention-Based Neural Models: a Case Study on Natural Language Inference",
+        "page": "4952쪽",
+        "url": "https://aclanthology.org/D18-1537.pdf#page=1",
+        "summary": "중간층의 어텐션과 LSTM 게이트 신호에 saliency를 적용해 해석 전략을 제안하고, 기존의 attention/word saliency만으로는 보이지 않는 통찰을 보여준다고 한다."
+      },
+      "review": "두 원문은 같은 질문인 ‘어텐션이 예측을 설명하는가’에 대해 서로 보완적입니다. 전자는 표준 attention 가중치와 예측 사이의 대응이 약하고, counterfactual attention 분포가 출력에 영향을 주지 않는 경우가 많아 attention의 설명력에 회의적이라고 결론내립니다. 후자는 NLI 모델의 중간층을 해석하기 위해 attention과 LSTM gating 신호의 saliency를 시각화하는 방법을 제안하고, 몇몇 사례에서 모델 결정에 기여하는 핵심 정보를 드러낼 수 있다고 보고합니다. 따라서 전자는 설명 가능성의 한계를, 후자는 같은 문제에 대한 구체적 시각화 기반 해석 가능성을 제시하는 보완 관계로 읽을 수 있습니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "refutes",
+      "source": {
+        "work": "W2968210605",
+        "title": "Attention is not not Explanation",
+        "page": "11쪽",
+        "url": "https://aclanthology.org/D19-1002.pdf#page=1",
+        "summary": "저자들은 설명의 정의에 따라 결론이 달라지며, 어텐션이 설명으로 쓰일 수 있는지 판단하려면 모델 전체 요소를 함께 봐야 한다고 문제를 제기하고, 이를 위해 네 가지 대안적 검사를 제안한다."
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "저자들은 BiRNN 인코더에서 표준 어텐션이 그래디언트 기반 척도와 일관되게 상관되지 않고, 대체 어텐션도 같은 예측을 낼 수 있다고 본다."
+      },
+      "review": "TARGET 0의 핵심은 RNN/BI-RNN 기반 텍스트 분류·QA·NLI에서 표준 attention이 예측의 설명이 되려면 반사실적 attention을 바꾸면 예측도 함께 바뀌어야 한다는 점인데, SOURCE는 이런 전제를 문제 삼아 설명의 정의와 모델 전체 요소를 함께 봐야 한다고 직접 반박한다. 따라서 같은 주장군을 겨냥한 비판이며, 단순한 결과 재진술이 아니라 평가 기준 자체를 공격한다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W2941531368",
+        "title": "An Attentive Survey of Attention Models",
+        "page": "23쪽",
+        "url": "https://arxiv.org/pdf/1904.02874#page=23",
+        "summary": "어텐션은 내부 동작을 직접 들여다볼 수 있게 해 주기 때문에 해석가능성과 관련해 흥미롭고, 가중치의 크기가 입력의 관련성과 연결된다고 보는 가설을 소개한다."
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "저자들은 BiRNN 인코더에서 표준 어텐션이 그래디언트 기반 척도와 일관되게 상관되지 않고, 대체 어텐션도 같은 예측을 낼 수 있다고 본다."
+      },
+      "review": "TARGET 0이 표하는 가장 약한 명제는, RNN/BiRNN 인코더를 쓰는 텍스트 분류·QA·NLI에서 표준 attention의 설명력은 반례적 attention을 바꾸어도 예측이 같이 바뀌지 않아 일관되게 성립하지 않는다는 주장이다. SOURCE는 attention 가중치가 특징 중요도와 잘 맞지 않고, 랜덤/적대적 재배치로도 출력이 변하지 않는다는 선행연구를 들어 이 같은 비상관성과 민감도 실패를 요약하므로 같은 명제를 겨냥한다. 그러나 SOURCE는 해당 논문 결과를 인용·소개할 뿐 독립적 증거를 추가하지는 않는다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "supports",
+      "source": {
+        "work": "W3030406438",
+        "title": "Why Attention is Not Explanation: Surgical Intervention and Causal Reasoning about Neural Models.",
+        "page": "1780쪽",
+        "url": "https://aclanthology.org/2020.lrec-1.220.pdf#page=1",
+        "summary": "이 글은 최근 어텐션 기반 설명의 취약성을 검토하고, 그 결과를 바탕으로 어텐션 층에서 인과적 설명이 불가능하다고 주장한다."
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "저자들은 BiRNN 인코더에서 표준 어텐션이 그래디언트 기반 척도와 일관되게 상관되지 않고, 대체 어텐션도 같은 예측을 낼 수 있다고 본다."
+      },
+      "review": "두 텍스트 모두 어텐션이 예측을 정당한 설명으로 보장하지 못한다는 좁은 명제를 직접 뒷받침한다. 왼쪽은 개입을 통해 어텐션을 바꿔도 출력이 유지될 수 있어 인과적 설명을 부정하고, 오른쪽은 표준 어텐션에서 중요도 상관이 약하고 counterfactual 어텐션에서도 예측 변화가 일관되지 않음을 보고해 같은 결론을 지지한다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "supports",
+      "source": {
+        "work": "W3021385998",
+        "title": "Towards Transparent and Explainable Attention Models",
+        "page": "4207쪽",
+        "url": "https://aclanthology.org/2020.acl-main.387.pdf#page=2",
+        "summary": "저자는 LSTM hidden state가 서로 매우 비슷하면 attention weight가 의미를 잃어 같은 예측이 나올 수 있다고 주장한다. 그래서 random permutation에도 출력이 크게 변하지 않는다고 설명한다."
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "저자들은 BiRNN 인코더에서 표준 어텐션이 그래디언트 기반 척도와 일관되게 상관되지 않고, 대체 어텐션도 같은 예측을 낼 수 있다고 본다."
+      },
+      "review": "두 원문은 같은 정밀한 쟁점, 즉 attention 가중치가 예측을 충실하게 설명하는지에 대해 상호 보완적으로 같은 방향의 한계를 제시한다. SOURCE는 입력 표현이 서로 매우 비슷하면 attention 가중치가 의미가 약해지고 무작위 순열에도 최종 예측이 크게 변하지 않을 수 있다고 주장하며, TARGET는 표준 attention에서 counterfactual한 가중치 구성이 예측 변화로 이어져야 한다는 기대가 RNN 인코더를 쓴 텍스트 분류·QA·NLI에서 일관되게 관찰되지 않았다고 보고한다. 따라서 TARGET의 결론을 독립적으로 뒷받침하는 근거로 볼 수 있다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W3212604410",
+        "title": "A General Survey on Attention Mechanisms in Deep Learning",
+        "page": "16쪽",
+        "url": "https://arxiv.org/pdf/2203.14263#page=16",
+        "summary": "이 절에서는 저자들이 여러 자연어처리 과제에서 어텐션 가중치와 중요한 정보의 관계를 실험한 선행연구를 요약하며, 해당 연구가 어텐션 가중치가 중요한 특징과 잘 상관하지 않고 값만 바꾼 대체 어텐션 분포로도 같은 출력을 만들 수 있었다고 보고했다고 정리한다."
+      },
+      "target": {
+        "work": "W3021385998",
+        "title": "Towards Transparent and Explainable Attention Models",
+        "page": "4207쪽",
+        "url": "https://aclanthology.org/2020.acl-main.387.pdf#page=2",
+        "summary": "저자는 LSTM hidden state가 서로 매우 비슷하면 attention weight가 의미를 잃어 같은 예측이 나올 수 있다고 주장한다. 그래서 random permutation에도 출력이 크게 변하지 않는다고 설명한다."
+      },
+      "review": "두 원문은 같은 핵심 주장, 즉 주의 가중치가 예측의 충실한 설명이 아닐 수 있다는 점을 서로 다른 근거로 뒷받침한다. 왼쪽은 ‘중요한 특징과 잘 상관하지 않음’과 ‘완전히 다른 attention 값으로도 모델 출력이 동일함’을 제시하고, 오른쪽은 ‘입력 표현이 매우 비슷할 때 attention weights가 의미가 약하며 무작위 순열에도 최종 예측이 크게 변하지 않음’을 제시한다. 따라서 왼쪽은 상관도·적대적 분포, 오른쪽은 유사한 은닉상태·순열 실험이라는 서로 다른 분석 축에서 같은 질문을 보완적으로 다룬다고 볼 수 있다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2941531368",
+        "title": "An Attentive Survey of Attention Models",
+        "page": "24쪽",
+        "url": "https://arxiv.org/pdf/1904.02874#page=24",
+        "summary": "Jain and Wallace의 실험을 요약하며, 어텐션 가중치가 일반적인 특징 중요도 분석과 자주 상관되지 않고 무작위 순열이나 적대적 조정으로 가중치를 바꿔도 출력 예측이 바뀌지 않았다고 정리한다. 이 결과는 어텐션을 결정의 설명으로 보기 어렵다는 주장에 해당한다. [133]"
+      },
+      "target": {
+        "work": "W3030406438",
+        "title": "Why Attention is Not Explanation: Surgical Intervention and Causal Reasoning about Neural Models.",
+        "page": "1782쪽",
+        "url": "https://aclanthology.org/2020.lrec-1.220.pdf#page=3",
+        "summary": "Wiegreffe & Pinter의 반박은 일부 과제가 너무 쉬워 어텐션이 필요 없을 수 있고, 어텐션 조작의 약점은 나머지 모델을 고정한 채 공격했기 때문이라는 점으로 요약된다."
+      },
+      "review": "원문상 보완 관계로 볼 근거가 있다. 전자 요약은 어텐션 가중치가 전형적 특성 중요도와 자주 상관되지 않고, 무작위 치환·적대적 훈련을 해도 예측이 변하지 않는다는 결과를 제시해 ‘어텐션 가중치가 예측 설명으로 쓰일 수 있는가’라는 질문에 회의적 결론을 뒷받침한다. 후자 원문은 Wiegreffe와 Pinter(2019)가 첫 두 논문의 주장 범위를 제한하는 경험적 결과를 제시했다고 명시하며, 일부 분류 과제는 너무 쉬워 어텐션을 모두 균등화해도 성능 저하가 없고, 또 어텐션 조작의 취약성은 나머지 모델을 고정한 조작 조건에서 비롯된다고 설명한다. 따라서 후자는 전자의 결론을 단순 반복하기보다, 어떤 조건에서는 어텐션이 설명으로서 핵심적이지 않거나 해석 범위가 제한된다는 점을 보완적으로 제시한다.",
+      "basis": "공통 개념 · 반례, 어텐션 가중치"
+    }
+  ],
+  "new_relations": [
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W7242504572",
+        "title": "Looking Is Not Grounding: Better-Localized Attention Does Not Ensure Grounded VLM Behavior",
+        "page": "제공 PDF 1쪽",
+        "url": "https://arxiv.org/abs/2612.03353",
+        "summary": "저자들은 attention map의 위치를 맞추는 보조 손실로 AMR을 최대 약 12배까지 끌어올렸지만, 그 matched fine-tuning control과 비교해 counting, spatial reasoning, hallucination, multimodal reasoning에서 일관된 향상을 보지 못했다고 주장한다(2, 8-10, 34-39)."
+      },
+      "target": {
+        "work": "W4415966298",
+        "title": "Seeing but Not Believing: Probing the Disconnect Between Visual Attention and Answer Correctness in VLMs",
+        "page": "1쪽",
+        "url": "https://arxiv.org/pdf/2510.17771#page=1",
+        "summary": "초록에서 VLM이 정답을 틀릴 때도 올바른 시각적 증거를 이미 지각하는 경우가 많다고 보고, 이를 “seeing but not believing”이라 명명했다."
+      },
+      "review": "SOURCE가 TARGET의 문제의식을 소개하며, 관련 시각 증거가 있어도 오답이 가능하다는 점을 TARGET의 입장으로 보고한다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "supports",
+      "source": {
+        "work": "W7242504572",
+        "title": "Looking Is Not Grounding: Better-Localized Attention Does Not Ensure Grounded VLM Behavior",
+        "page": "제공 PDF 1쪽",
+        "url": "https://arxiv.org/abs/2612.03353",
+        "summary": "저자들은 attention map의 위치를 맞추는 보조 손실로 AMR을 최대 약 12배까지 끌어올렸지만, 그 matched fine-tuning control과 비교해 counting, spatial reasoning, hallucination, multimodal reasoning에서 일관된 향상을 보지 못했다고 주장한다(2, 8-10, 34-39)."
+      },
+      "target": {
+        "work": "W3021385998",
+        "title": "Towards Transparent and Explainable Attention Models",
+        "page": "4207쪽",
+        "url": "https://aclanthology.org/2020.acl-main.387.pdf#page=2",
+        "summary": "저자는 LSTM hidden state가 서로 매우 비슷하면 attention weight가 의미를 잃어 같은 예측이 나올 수 있다고 주장한다. 그래서 random permutation에도 출력이 크게 변하지 않는다고 설명한다."
+      },
+      "review": "왼쪽 원문은 LSTM 기반 모델에서 attention 가중치를 무작위로 순열해도 예측이 크게 변하지 않는다고 직접 관찰하며, 이는 가중치가 prediction에 더 큰 영향을 준다는 faithful explanation 전제를 약화한다. 오른쪽 원문은 faithful explanation을 ‘더 높은 attention weight가 더 큰 예측 영향력’을 뜻한다고 정의하므로, 같은 좁은 명제에 대해 왼쪽이 그 전제를 지지한다.",
+      "basis": "공통 개념 · 비교 실험, 어텐션 가중치, 충실성"
+    }
+  ],
+  "duplicate": "맨 마지막 reuse는 최초와 같은 논문, 질문, 범위로 시작해 저장된 첫 판본을 연 사건입니다. 추가 모델 호출은 없습니다. 확장판도 연구 기록에 남습니다.",
+  "trace_source": "앱에서 내려받은 실행 기록에서 반복 진행 이벤트와 로컬 실행 ID를 제외했습니다. 시각은 UTC입니다.",
+  "events": [
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T04:35:19.034+00:00",
+      "input_sha256": "8ae8f5435058238dc084479abb686004f22acf4447d3b3659cfa18153b38b395",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "start"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:37:53.311+00:00",
+      "called": "2026-12-21T04:35:36.219+00:00",
+      "ok": true,
+      "result": "e7f2ec09c60d9e0f8c04c1fd81e39115898c0ea018269dd4f0c8c5ddb5731c00",
+      "role": "master",
+      "stage": "master",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:37:53.312+00:00",
+      "called": "2026-12-21T04:35:37.721+00:00",
+      "ok": true,
+      "result": "9ff115dcbc66f3e86c163a97fff55018df38b49ef9a42a5350df4a1a0a388bed",
+      "role": "master",
+      "stage": "master",
+      "tool": "set_ontology"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:37:53.312+00:00",
+      "called": "2026-12-21T04:35:39.606+00:00",
+      "ok": true,
+      "result": "89730935f84ff0d96300ec14296187de94280552cc2d76cfec6f5d700a2bc71f",
+      "role": "master",
+      "stage": "master",
+      "tool": "write_todos"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "3543쪽",
+        "3551쪽"
+      ],
+      "at": "2026-12-21T04:37:53.312+00:00",
+      "result": "dd691b7de2d449e68d092618d8ed6bb1a29e6cfbd5a0dfa798d605ccbc75663c",
+      "tool": "verify_reader",
+      "work": "W2934842096"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4952쪽",
+        "4955쪽"
+      ],
+      "at": "2026-12-21T04:37:53.312+00:00",
+      "result": "e105d3a606f386fc804c58fc9c223ae0b8687b43662cab8300399a16efec2a95",
+      "tool": "verify_reader",
+      "work": "W2885396331"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "8쪽"
+      ],
+      "at": "2026-12-21T04:37:53.313+00:00",
+      "result": "efa5062f70668e91496e381a38c1822b34dc5acb1c98a90790cf92e810d6e8ac",
+      "tool": "verify_reader",
+      "work": "W1514535095"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "5쪽"
+      ],
+      "at": "2026-12-21T04:37:53.313+00:00",
+      "result": "70901ae7eac377be718acff57cc2703e6bd9a9d696a43b60b6eed11e8d5776ce",
+      "tool": "verify_reader",
+      "work": "W2517259736"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "8쪽"
+      ],
+      "at": "2026-12-21T04:37:53.313+00:00",
+      "result": "f600948e90b1bd765a5084387e1e1eec77a424dfb0fc0ecf0a9a3dd24225abc3",
+      "tool": "verify_reader",
+      "work": "W2253795368"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "6쪽"
+      ],
+      "at": "2026-12-21T04:37:53.313+00:00",
+      "result": "3eeb4accbbf4dc8ef0c64cfeb12bed9e83a6e5b5c66a1ad9bea052e02239dec3",
+      "tool": "verify_reader",
+      "work": "W2551396370"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "12쪽"
+      ],
+      "at": "2026-12-21T04:37:53.313+00:00",
+      "result": "b8085bfa267a2507458a4ead94920969ff22fa4cced89a87abab9662a33a8549",
+      "tool": "verify_reader",
+      "work": "W2586050494"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "11쪽",
+        "16쪽"
+      ],
+      "at": "2026-12-21T04:37:53.314+00:00",
+      "result": "4672ee38fa028b5f30d8dde01d4d5e49584c1341c3b7b9f8069618a934ec4c40",
+      "tool": "verify_reader",
+      "work": "W2968210605"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "23쪽",
+        "24쪽",
+        "24쪽",
+        "25쪽"
+      ],
+      "at": "2026-12-21T04:37:53.314+00:00",
+      "result": "1d7dc69489d3954e809971641264c312e4c5179213460865050f53d8e84a73e2",
+      "tool": "verify_reader",
+      "work": "W2941531368"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "2쪽",
+        "16쪽",
+        "16쪽"
+      ],
+      "at": "2026-12-21T04:37:53.314+00:00",
+      "result": "8c0f64bd4e34f822e96c14e9eef9ca9f810306f2c3ca1e5b745aca193300e56f",
+      "tool": "verify_reader",
+      "work": "W3212604410"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "7쪽",
+        "9쪽"
+      ],
+      "at": "2026-12-21T04:37:53.314+00:00",
+      "result": "23bf20fe3489372d0afe457525ed9c0790f72bbfbe2502fd87c81648de04d5b3",
+      "tool": "verify_reader",
+      "work": "W2987761193"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4쪽",
+        "7쪽"
+      ],
+      "at": "2026-12-21T04:37:53.315+00:00",
+      "result": "218f3e8c8d7d99ec86b71dd1c5782336c5cabec2af9b1dd283a032c2d329b60e",
+      "tool": "verify_reader",
+      "work": "W3037620288"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4190쪽",
+        "4194쪽"
+      ],
+      "at": "2026-12-21T04:37:53.315+00:00",
+      "result": "e5fe051c91136547afe8aa5a24410bf0acf6840df6f45efc15f3e850dba25e9e",
+      "tool": "verify_reader",
+      "work": "W3022265721"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1780쪽",
+        "1782쪽"
+      ],
+      "at": "2026-12-21T04:37:53.315+00:00",
+      "result": "340f39062b659b08f1fd6991f1698888c00a22a6ad40f79ccbc65c0e8128e502",
+      "tool": "verify_reader",
+      "work": "W3030406438"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "129쪽",
+        "136쪽"
+      ],
+      "at": "2026-12-21T04:37:53.316+00:00",
+      "result": "2d48ea4cb8b0b425720c55a050a979190f73752c64c8dcc8d2034decc3df2c3f",
+      "tool": "verify_reader",
+      "work": "W3157182824"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "3890쪽",
+        "3890쪽"
+      ],
+      "at": "2026-12-21T04:37:53.316+00:00",
+      "result": "a76d6823e569f38197d31895af74490b553a6b5c172699ddcfbec87c77177c6e",
+      "tool": "verify_reader",
+      "work": "W4285175926"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4207쪽",
+        "4210쪽"
+      ],
+      "at": "2026-12-21T04:37:53.316+00:00",
+      "result": "52fafd94982c5169559f63a468f1bf97872900b7d16bf7a6b10751839a18b1c0",
+      "tool": "verify_reader",
+      "work": "W3021385998"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.317+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "e736e7cf461b381f6ccdf06113712525df28c83725c9a2ee58a11aa95ae878ff",
+      "source": "W2934842096",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.317+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "29a6f5810dcc7a17cde058f650f33b09f811b13e3b3dd9d274cc2b933e46783f",
+      "source": "W2934842096",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.317+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "82c172ea406686bc0ca2e65358bb4d541493661c6c8fe15989521d3747cba0ff",
+      "source": "W2934842096",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.317+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "a05d9f7a308bda8639ca7508fa51d9b4066626a6f8b822ff1ff2e3798a00854b",
+      "source": "W2934842096",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.318+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "7ceb7eb69bc7334ed35df91df186937896baa0e5ed2cd317212e1d93eccd19e3",
+      "source": "W2934842096",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.318+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "8f55d01ee4dbd183b72c5c6a55f3f78ba6e8f551a7240c420fb2155d61e4263e",
+      "source": "W2934842096",
+      "target": "W2586050494"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.318+00:00",
+      "guard": "unassessed",
+      "kind": "refutes",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "7f69f1bd3de2b8bde85ccd42f76112bd764cb045bc82ec7c8abeade8e6032b2f",
+      "source": "W2968210605",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.318+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "4f2d01646f12c7003a76cbc03932f251c23ed09489ab40b2f9f4c633ae74930a",
+      "source": "W2941531368",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.319+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "4830a9b5fe2c7602ed5723c5335147835ebc4b79552ede0ccc2cbe50737a9d29",
+      "source": "W3212604410",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.319+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "19fe8f1d01809d391f3571a16b6d852c021c2b56a087c80476324cfad222d514",
+      "source": "W2987761193",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.319+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "35b50e5a306b04be5301906a53498a3cf2cab4ffb8b347de80b3403fd621bdf6",
+      "source": "W3037620288",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.319+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "5ac7feb2c3393859ceed70e11948e3099bcecb8582ed26f2d95a4badebba8402",
+      "source": "W3022265721",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.320+00:00",
+      "guard": "unassessed",
+      "kind": "supports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "dd5c69a38aefe89ec640263fd0c00ff8bff4a1d1026a9a681c78ad7b37d8db7b",
+      "source": "W3030406438",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.320+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "d6aefaa1cee1515e40e853f8ec8a394bfbe1f17147701e023a51808f7d079e0c",
+      "source": "W3157182824",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.321+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "3fbdb42addffa50c79799b13c2f3be8d777e4d8d227302505645a69015ff82c1",
+      "source": "W4285175926",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.321+00:00",
+      "guard": "unassessed",
+      "kind": "supports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "3b3075593a8358feb98a77c0b6a1d75598093aa9045d0bf04f56188094a54919",
+      "source": "W3021385998",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.321+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0e8c4c9ed3caa4b67f51e9ea2acb834f18828be446ffd1598e3fb4749a332e48",
+      "source": "W2987761193",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.321+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c29a6000e0f604ba278b2639ee4200fae5f757b395ed3878a31cfc725ef83a5b",
+      "source": "W2517259736",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.322+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "ef1392962773260fba6f494d4881e93df63bf1852c8369d446c098a459a1ead4",
+      "source": "W2253795368",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.322+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "6208376dafd9a2a0bc5b9bbd44bdd69dbb68aa8eccb7c1f7a7683796be8bf061",
+      "source": "W2586050494",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.322+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "a50ca833f15fa0cc8a3b5b90a4d309c5217df74f125894e6e4935c8a2aeaa4ed",
+      "source": "W2968210605",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.322+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "6837be2ccdc6c7f6e68bb11e4cdd622a4ad415f1bab13c8a8373cc990feb9666",
+      "source": "W3212604410",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.323+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "d59fe12dac6ac2b023c2d7bc70e32d1a58fbc2ab17426073f3ffc5d10a945af8",
+      "source": "W2987761193",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.323+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "be42cef7ad727decbbe74fdc585116ff616c7691f2381a1ce3499b6f7f7842af",
+      "source": "W3022265721",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.323+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "d78a3de4505e4b50672373559978e79bbf5c3a62662524889f9b7891d9b73991",
+      "source": "W4285175926",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.323+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0d89a6c2ac068ee0874ec962fbdc32eadec126b9cced4cfb4cd28d81beb341e7",
+      "source": "W2517259736",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.324+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "7c86eed7c468caed99e1a91ad28b854e51b62feedc029bef0f453ed1504bdb57",
+      "source": "W2941531368",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.324+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "47f36194957a86e216a1a47de2af1501fb66313bed4e9eaf351fac2838f2d361",
+      "source": "W4285175926",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.324+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "a5ed92f388fc313e46f2fd785635af73821f42936472e3485d50d57a4fc783d3",
+      "source": "W3021385998",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.325+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c3bc94709108b2a7d5066b937dd5217aef52e96a7b3df6b864be71d59596f421",
+      "source": "W3212604410",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.325+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "38baa238e12af8c536b8ff28fbb43a2786b1b992c34efacb43241a0e2d93299a",
+      "source": "W3212604410",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.325+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "b5b3cd160a628e5878b65531ca23cedb7ed78221129afe429ff4c130ebe4e52d",
+      "source": "W3037620288",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.326+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "8488aebd584f4dbcbf50658bb75f1a1089481f494548532e1f5d399d29f5b960",
+      "source": "W3022265721",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.326+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "a28d74e4182e9cca00da2f7397c1c564e8489e3ec7b297d24fa8f31384604862",
+      "source": "W4285175926",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.326+00:00",
+      "guard": null,
+      "kind": "contrasts",
+      "reason": "",
+      "result": "85e8f86e627e7736edcc4489f918619a99623c6d60d51e0b547b5ac01942372e",
+      "source": "W3021385998",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.326+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c57106a36a99b044b44f36ea7beb0119aa8e75dd7ba2bbd0b6efa064b8159e7b",
+      "source": "W3212604410",
+      "target": "W2941531368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.327+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "a95826d481e476a1d76c180a95f5c0da11c2039ade9e312d17e342cda23efc0c",
+      "source": "W4285175926",
+      "target": "W2941531368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.327+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "da9519109884182f87e0241e82d8e9b39c70a66fbac45d9de0547211a6d73fa4",
+      "source": "W2941531368",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.327+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "c19d4e6a55468073cad55b78ab20cfc1395483f7c420de849cd76b131acff390",
+      "source": "W3212604410",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.327+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "fcdfddda9349f72273a45499c091feba3e467fe42e9f3a66447b771d411fcefc",
+      "source": "W3037620288",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.328+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "d5e68966c0ba4b33eaf23c75fd632eaedd4a6bde848257c7567883ecf54fa1d4",
+      "source": "W4285175926",
+      "target": "W3022265721"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.328+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "5c59155c57737177015df0d1f52d283cd3bd0ab22219b90f388f25454e17589e",
+      "source": "W4285175926",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.328+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "8271aa8d7fab03100a6d188c8764c522112b947c4769c09dbb0393d4db21f01a",
+      "source": "W4285175926",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.329+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "d5ed4029bb402133ea6933819a9ad0fb29154798c20ea0e4896794d4782c9a22",
+      "source": "W2885396331",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.329+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "04c3ef3effa4d1fc049c73dd2a283ec06c89083f53057571bd27ae0370d81f55",
+      "source": "W3037620288",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.329+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "ebdb07048d15707f583c8c11f38e1917add66cdafe02bf9e34b769adeb947f2c",
+      "source": "W3037620288",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.329+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "e8cfa69d2485518bd4f30c4f6fdf9483dea0de49416a3f654c14a14a6f7c42b4",
+      "source": "W3037620288",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.329+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "184cbf4e24f8127193ed6ff420a7a51aa879648f566a476c1d6baaf6c6e16838",
+      "source": "W2517259736",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.329+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c11d41600e03e09e5d4a6a469e3d08a6f3b599f38b133321878332097e840c9e",
+      "source": "W2253795368",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.331+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0dc5c1f56337c503aa56c8b639f937ea97dbf82d8077c4922093803d2dc66f9e",
+      "source": "W2586050494",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.331+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "6370e866583d798cd4871c09fe6d6b77c84787f1b973aead7292aca0410603c8",
+      "source": "W2586050494",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.331+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "ead156f229ce9f42d399d7069fc5a50319ee47cc0e74f1908aaeaf271ea808cf",
+      "source": "W3030406438",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.331+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "bda94e8bc176d71c1cecbdd9e5c0af80aec8323aa718c959d93eb164245f8dc3",
+      "source": "W3157182824",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.332+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "273ee63c2891dfd137fa6051548f86a71cc579b49be73e3887239ec4a0e4bae0",
+      "source": "W2941531368",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.332+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "bf364e17ae71b81d19b6d14bd2af877140e2b4efd0efa0b0e2ec50bad257eeee",
+      "source": "W2941531368",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.332+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "74b7a6d38a52735cc99560f8c76d1384ba629d192d4d4b63b3b4b4c1eba98755",
+      "source": "W4285175926",
+      "target": "W3212604410"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.332+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "8985625ef69288443327f53b18c32fb161722171a1c1946541cb53faf1ddc495",
+      "source": "W3212604410",
+      "target": "W3157182824"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.333+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "e54fad6609fd7d5366c9f5efc8732eb781832370ea798f5f508220574f2667ef",
+      "source": "W3037620288",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.333+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "e75ebb801d1e285d114f6f6926e627bebfb21b2d35c2d349933de2dc02a0a110",
+      "source": "W3022265721",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.333+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "d34ee669765b8caaac19e9fc76267444aae1e3fa17e801678717dfb6bdecc619",
+      "source": "W3022265721",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.333+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "e83ce519f2161700fe792c0b562bbbdac822e3f0345f8d6082db8c48501028af",
+      "source": "W3157182824",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.334+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "2a0ea5d0f93d488f116a17f2f6c47aac4fe402a4ec8b5e650e64560f9cd14507",
+      "source": "W4285175926",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.334+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0f3b86a4c1f5aba726d85827407a9fa96aa61f2871df4e8e876c5855c56a8bc0",
+      "source": "W3021385998",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.334+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c871c28fbfd1baed34370bf05dd8ab8493791f2fbc80827c9879999097636b3c",
+      "source": "W2987761193",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:37:53.334+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "ee71b2a8e8a5afeb24d5a845f8ad39141da70aae886ac903ec6c72e6390dda21",
+      "source": "W3030406438",
+      "target": "W2987761193"
+    },
+    {
+      "action": "published",
+      "at": "2026-12-21T04:37:53.339+00:00",
+      "new_readings": 17,
+      "papers": 18,
+      "study": "f26d76ac77781e907ee808cb1a78121d1eb48e23cea170aa8b67620dbbb88271"
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T04:39:16.181+00:00",
+      "input_sha256": "5803f9e0f0884d6740a06d79ac8ce7996ca54b8a520bfe482767268be7386e1c",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "chat"
+    },
+    {
+      "action": "chat_plan",
+      "at": "2026-12-21T04:39:34.839+00:00",
+      "modes": [],
+      "operations": [
+        "panel"
+      ],
+      "tools": [
+        "write_todos",
+        "browse_history",
+        "preview_studies",
+        "inspect_papers",
+        "commit_steps",
+        "write_todos"
+      ]
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T04:40:06.738+00:00",
+      "input_sha256": "0503f13430bd5fe58685b8138239192d9fc37d4a8aa94ca5b04f726b3c5bdace",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "chat"
+    },
+    {
+      "action": "chat_plan",
+      "at": "2026-12-21T04:40:15.739+00:00",
+      "modes": [
+        "citing"
+      ],
+      "operations": [
+        "research"
+      ],
+      "tools": [
+        "write_todos",
+        "commit_steps",
+        "write_todos"
+      ]
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T04:40:15.746+00:00",
+      "input_sha256": "0503f13430bd5fe58685b8138239192d9fc37d4a8aa94ca5b04f726b3c5bdace",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "citing"
+    },
+    {
+      "action": "dispatch",
+      "at": "2026-12-21T04:40:24.626+00:00",
+      "found": 30,
+      "intent": "discover",
+      "selected": [
+        "W7242504572",
+        "W7248879189",
+        "W7252414535"
+      ],
+      "tools": [
+        "write_todos",
+        "scan_recent",
+        "prioritize",
+        "write_todos"
+      ]
+    },
+    {
+      "action": "candidate",
+      "at": "2026-12-21T04:40:30.662+00:00",
+      "decision": "admit",
+      "pdf_sha256": "93debf62f01910bafcac628e1791561621d296a1d57c5a189f88b97874b1496f",
+      "work": "W7242504572"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:42:14.699+00:00",
+      "called": "2026-12-21T04:40:42.649+00:00",
+      "ok": true,
+      "result": "8c6852279fd8b06025f34c5b638ee9dff2fa2b683d702ba3a34051f48498d027",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:42:14.699+00:00",
+      "called": "2026-12-21T04:40:44.840+00:00",
+      "ok": false,
+      "result": "c23f02b44c179b7778c305a9e142fd60023011fd51693a653ce8f85714d9a856",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:42:14.700+00:00",
+      "called": "2026-12-21T04:40:46.696+00:00",
+      "ok": false,
+      "result": "c77def62b68f091057a62a506a850ec7883826c3afeae3e8d6a53d0c43e12d97",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:42:14.700+00:00",
+      "called": "2026-12-21T04:40:48.238+00:00",
+      "ok": true,
+      "result": "68447d308960111dc1815996de8b004980827edee3aaa49bab6b069eac0cfa9d",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T04:42:14.700+00:00",
+      "called": "2026-12-21T04:40:49.666+00:00",
+      "ok": true,
+      "result": "6507993d82069a1791b0e81b3407cc138ff73eb334e81c2b350bd00e7e0c8b30",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "제공 PDF 1쪽",
+        "제공 PDF 1쪽"
+      ],
+      "at": "2026-12-21T04:42:14.701+00:00",
+      "result": "5f2e81f3b8235e3a8a41c44f51bbc892b7798c95f73099fce935521f4c3dc757",
+      "tool": "verify_reader",
+      "work": "W7242504572"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "16쪽"
+      ],
+      "at": "2026-12-21T04:42:14.701+00:00",
+      "result": "6876f46e0df4ef94f04a7d2b39225e9c27eb5a1cced08285f7e46c536d58e47f",
+      "tool": "verify_reader",
+      "work": "W4415966298"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "7쪽"
+      ],
+      "at": "2026-12-21T04:42:14.702+00:00",
+      "result": "13088a7b7e2e3cbc8d0fb895b3ea1dbee32a4c51abe1b95ac9ce97c2d78c4e6d",
+      "tool": "verify_reader",
+      "work": "W4416359411"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.702+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "91d36be9642c89277aa7f131a125f7aa7f104d19a129e2685e7e73ced5c3a9d6",
+      "source": "W7242504572",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.703+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "450e8feae4f06c03332da3373edc68de6909a35f70c25feaaf779a554209a31b",
+      "source": "W7242504572",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.703+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "79a532ca07059e93e88452f3351403bba95d9ad3ff26c23967f0f99d3b6c1502",
+      "source": "W4416359411",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.704+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "e1a968ca2f91a07ad96f55e5a7d32f516856b19437b7f7d2bf12e325f2daf45a",
+      "source": "W7242504572",
+      "target": "W4415966298"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.704+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "88ff520bcbd5f53251b84a38b37b7b2168b775844f512c9ce23a9d299def4fcc",
+      "source": "W7242504572",
+      "target": "W4416359411"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.704+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "cab7a63b65070d837f40c7f88ef255dcc387ba88a34cb05e7940982d20e4a5f5",
+      "source": "W4415966298",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.705+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "16777181876b277695e6ba38e3741e6919e3dd7b7a482c65eb97d5e3d23716cc",
+      "source": "W4415966298",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.706+00:00",
+      "guard": null,
+      "kind": "refutes",
+      "reason": "",
+      "result": "ddc849938eafbe4ddf4aa802e8bb752f16137ff52b5526bd8ba6136fe39d0be3",
+      "source": "W4416359411",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.706+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "987550ca5547bf1901f628f7c46887a128c2bbbc757561a68dd2d5ae0b566036",
+      "source": "W4415966298",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.707+00:00",
+      "guard": null,
+      "kind": "refutes",
+      "reason": "",
+      "result": "f732e51f1130af215460af45a161e57f3244ddc7dedbb207aa0bd446b7531afa",
+      "source": "W4416359411",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.707+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "87f1538943d79b79cea204b376f075d2898b0b2140aeb8b53439b42794ccc99e",
+      "source": "W7242504572",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.707+00:00",
+      "guard": "unassessed",
+      "kind": "supports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "8c86642c394add7e60512bb175da77e0cbe74963abc68a56db020cfa1d26d965",
+      "source": "W7242504572",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.708+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "bdf1caaaeda46b9eb3646768174e3f1d70485547e95babe8599f344493c2cd5e",
+      "source": "W7242504572",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.708+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "9f008ad4654febcfcb0ee555cd3d235f997879fcea8ad842503232597ebe5d61",
+      "source": "W7242504572",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.708+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "de53fab52a999e485d7b38eb90fb5c8f21bb7405fbda3d143591bb530ae30aeb",
+      "source": "W7242504572",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.709+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "a6a63ea9ec230998d98562216ebbdf7d05ff43c3f4eb02e1d3943359545ec26a",
+      "source": "W7242504572",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.709+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "00a882f1c6de1b6467a8cbca634c021edcd2bf397e0a9547040d6372d2919b2a",
+      "source": "W7242504572",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.710+00:00",
+      "guard": null,
+      "kind": "refutes",
+      "reason": "",
+      "result": "1fbb5aee4d2aa806982d1be1da85a7174571935602e56c454154cd6f360cf74a",
+      "source": "W7242504572",
+      "target": "W2586050494"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.710+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "b5b59966b64b32dd412571d0397bbd8a280668518b9d38d7c2283cbc9b09ff74",
+      "source": "W7242504572",
+      "target": "W2941531368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.710+00:00",
+      "guard": null,
+      "kind": "qualifies",
+      "reason": "",
+      "result": "afba66a29fde6aea3fa27caa34a7d62ceceebbed7afd8c2601592941306928b7",
+      "source": "W7242504572",
+      "target": "W3212604410"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.711+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "31dca87c5eb379bae131003819bea7da5a81419de1e0cf202a3715551bebc3c6",
+      "source": "W7242504572",
+      "target": "W2987761193"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.711+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "be5897d6430a91d56f15a530975df64b3472514d77b57c3b139e4bc52061192f",
+      "source": "W7242504572",
+      "target": "W3037620288"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.711+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "5a7f01e5d278ba30ca960abee7c828a5a5208f7ab273b16c68a2cd96e5405449",
+      "source": "W7242504572",
+      "target": "W3022265721"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.712+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "05e95d4f6dd1f1d500acbe399ca7445798c826caab3e5986c9aecca3a0f6d4d7",
+      "source": "W7242504572",
+      "target": "W3157182824"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T04:42:14.712+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "161530af458810b0b552720cfe2439f30d034e73400ed25634777ad1e38a01c4",
+      "source": "W7242504572",
+      "target": "W4285175926"
+    },
+    {
+      "action": "published",
+      "at": "2026-12-21T04:42:14.722+00:00",
+      "new_readings": 3,
+      "papers": 28,
+      "study": "36a1cd28501bcdb915bf38645bcb9625c1295edc12cf01bc84407b072d9ebb6e"
+    },
+    {
+      "action": "reuse",
+      "at": "2026-12-21T04:43:23.193+00:00",
+      "input_sha256": "8ae8f5435058238dc084479abb686004f22acf4447d3b3659cfa18153b38b395"
+    }
+  ],
+  "video_sha256": "5f2daf20897f74e4bd8e1dc47a5940fb84fa5f4fe0dda9cba6618240150e9ff1"
+}

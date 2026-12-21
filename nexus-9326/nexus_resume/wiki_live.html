@@ -640,6 +640,37 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
 .guardCheck{padding:12px 0;border-top:1px solid #34415a;line-height:1.6;font-size:14px}
 .guardCheck p{margin:5px 0}.guardCheck strong{color:#8be6cc}
 @media(max-width:900px){#watchOpen{font-size:12px;padding:4px 6px}}
+#emptyMap{display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;height:100%;padding:24px}
+#emptyMap svg{width:44px;height:44px;color:var(--mint)}
+#emptyMap h2{font-size:22px;margin:0}
+#emptyMap p{color:var(--muted);margin:0}
+#workspace:has(#emptyMap:not([hidden]))>:not(#emptyMap){display:none}
+#emptyStart,#openExample{border-radius:8px;padding:10px 16px;font-weight:600}
+#emptyStart{background:var(--mint);color:#0c2327}
+#openExample{color:var(--mint);border:1px solid #30515c}
+#examples{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--edge);margin-top:20px;padding-top:17px}
+#examples :is(#replay,#demoLink,#openExample){font-size:13px;margin:0;width:auto;line-height:1.5;padding:7px 12px}
+#initialStats{display:none}
+#drawer.firstStudy{inset:58px 0 0;width:auto;height:auto;max-height:none;border:0;box-shadow:none;background:radial-gradient(ellipse at 45% 0%,#122132 0,transparent 64%),#0a0e18;padding:clamp(16px,4vh,56px) 24px 38px}
+body:has(#drawer.firstStudy) :is(#shade,header .search,#restart){display:none}
+#drawer.firstStudy>.between,#drawer.firstStudy #setup{max-width:938px;margin:auto}
+#drawer.firstStudy #setup{display:grid;grid-template-columns:1.12fr 1fr;gap:20px 0}
+#drawer.firstStudy #setup h1{font-size:26px;letter-spacing:-.04em;grid-column:1/-1;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+#drawer.firstStudy #initialStats{display:inline;font-size:13px;color:#aabbcf;font-weight:500;letter-spacing:0}
+#drawer.firstStudy :is(.inputs,.options){background:#111827;padding:24px 26px;min-width:0;border:1px solid #2a364f}
+#drawer.firstStudy .inputs{border-radius:15px 0 0 15px}
+#drawer.firstStudy .options{border-left:0;border-radius:0 15px 15px 0;background:#101624}
+#drawer.firstStudy .options>.group:first-child{margin-top:0}
+#drawer.firstStudy #examples{grid-column:1/-1;border:0;margin:0;padding:0}
+#drawer.firstStudy #forceFreshLine{display:none}
+#drawer.firstStudy #topic{min-height:84px;font-size:14px}
+#drawer.firstStudy #setup .drop{min-height:100px}
+@media(max-width:860px){
+ #drawer.firstStudy{padding:14px;top:54px}
+ #drawer.firstStudy #setup{grid-template-columns:100%;gap:14px}
+ #drawer.firstStudy :is(.inputs,.options){padding:16px;border:1px solid #2a364f;border-radius:12px}
+ #drawer.firstStudy #setup h1{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -664,7 +695,8 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
 <aside id="drawer" aria-label="연구 관리" hidden>
  <div class="between"><div class="kicker">DEEP AGENTS</div><button class="icon" id="dismiss" aria-label="연구 관리 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
  <form id="setup" autocomplete="off" method="post">
-  <h1>새 연구 시작</h1>
+  <h1>새 연구 시작 <span id="initialStats">논문 지도 0편 · 지식 위키 0편 · 논증 관계 0건</span></h1>
+  <div class="inputs">
   <div id="sources" class="row">
    <button id="paperMode" type="button" aria-pressed="true">PDF · 링크</button>
    <button id="titleMode" type="button" aria-pressed="false">논문명</button>
@@ -709,6 +741,8 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
    </div>
    <textarea rows="3" id="topic" maxlength="1000" placeholder="비워 두면 핵심 기여와 선행·후속 연구 흐름을 조사합니다."></textarea>
   </div>
+  </div>
+  <div class="options">
   <div class="group">
    <div class="between">
     <label for="focus">독해 범위</label>
@@ -729,11 +763,16 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
    <div class="between" title="이 설치본의 누적 예약액으로, 실제 청구액과 차이가 있을 수 있습니다."><button type="button" class="text budgetLink">남은 금액 / 한도 조정</button><b class="accent amount">—</b></div>
    <label class="check"><input id="approved" type="checkbox" required><span>추출한 원문과 표·그림 미리보기를 이 컴퓨터에 보관하고 제목 검색어를 OpenAlex에, 논문 텍스트와 질문·계획을 OpenAI에 보내며, 누적 <span class="limitNow">$10</span>까지 사용을 승인합니다.</span></label>
    <div class="error" id="formError" role="alert"></div>
-   <label class="check"><input type="checkbox" id="forceFresh"><span>같은 조건으로 완료한 연구도 새로 조사하기 · 추가 비용 발생</span></label>
+   <label class="check" id="forceFreshLine"><input type="checkbox" id="forceFresh"><span>같은 조건으로 완료한 연구도 새로 조사하기 · 추가 비용 발생</span></label>
    <button id="start" class="primary" disabled>연구 시작<svg aria-hidden="true"><use href="#go"/></svg></button>
   </div>
-  <button id="replay" type="button" hidden>▷ &nbsp; NeurIPS 실행 기록 재생 · 키 없이 체험</button>
-<a id="demoLink" class="row" target="_blank" rel="noopener noreferrer" hidden>예시 위키 열기<svg aria-hidden="true"><use href="#out"/></svg></a> </form>
+  </div>
+  <div id="examples">
+   <button id="openExample" type="button" hidden>예시 지도 보기</button>
+   <button id="replay" type="button" hidden>▷ &nbsp; 예시 실행 기록 재생</button>
+   <a id="demoLink" class="row" target="_blank" rel="noopener noreferrer" hidden>예시 위키 열기<svg aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+ </form>
  <section id="playback" hidden>
   <h1>실행 기록 재생</h1>
   <p>NeurIPS 2017 · 실제 로그를 빠르게 재생합니다. 새 호출이나 비용은 없습니다.</p>
@@ -742,7 +781,7 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
   <p id="playDetail"></p>
   <div id="playAudit" hidden></div>
   <div class="row"><button class="secondary" id="pause">일시 정지</button><button class="secondary" id="skip">끝으로</button></div>
-  <button id="back" class="primary">새 연구 시작</button>
+  <button id="back" class="primary">재생 종료 · 내 연구로 돌아가기</button>
   <a id="playResult" class="secondary" target="_blank" rel="noopener noreferrer" hidden>완성된 위키 열기 ↗</a>
   <p>당시 로그의 발견·독해 건수와 제목을 바탕으로 재구성했습니다. 재생이 끝나면 자동 검토한 논증을 볼 수 있습니다.</p>
   <h2>주요 기록</h2><div id="playHistory"></div>
@@ -787,6 +826,7 @@ dialog.evidenceDesk{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh
  </section>
 </aside>
 <section id="workspace" aria-label="연구 결과">
+ <div id="emptyMap"><svg aria-hidden="true"><use href="#logo"/></svg><h2>아직 연구한 논문이 없습니다</h2><p>PDF를 놓거나 논문 제목을 입력해 첫 지도를 만드세요.</p><button id="emptyStart" type="button">새 연구 시작</button></div>
  <nav aria-label="보기 전환">
   <button data-view="graph" aria-pressed="true"><svg aria-hidden="true"><use href="#map"/></svg>논문 지도<span class="count" id="nPapers"></span></button>
   <button data-view="wiki" aria-pressed="false"><svg aria-hidden="true"><use href="#book"/></svg>지식 위키<span class="count" id="nWiki"></span></button>
@@ -1374,6 +1414,7 @@ function setSource(mode){
 for(const k of ['paper','title','plan','folder'])$(k+'Mode').onclick=()=>{setSource(k);$({paper:'arxiv',title:'seedTitle',plan:'topic',folder:'fileSearch'}[k]).focus()};
 $('seedTitle').oninput=()=>{$('approved').checked=false;guide()};
 function drawer(show,setup=false){
+ $('drawer').classList.toggle('firstStudy',show&&setup&&snapshot.status==='idle'&&!demo);
  $('drawer').hidden=$('shade').hidden=!show;
  $('workspace').inert=show;
  if(show){
@@ -1435,7 +1476,7 @@ async function openStudy(run,focus){
  }catch(e){$('libraryNote').textContent=message(e)}
  finally{opening=sending=false}
 }
-$('manage').onclick=()=>snapshot.studies?$('libraryOpen').onclick():drawer(true);
+$('manage').onclick=()=>demo&&!recording?returnToWorkspace():snapshot.studies?$('libraryOpen').onclick():drawer(true);
 $('dismiss').onclick=$('shade').onclick=()=>drawer(false);
 $('liveLine').onclick=()=>snapshot.phase==='fit'&&fitRun?showFitPanel():drawer(true);
 function newStudy(){
@@ -1445,7 +1486,7 @@ function newStudy(){
  setSource('paper');
  $('switchFit').hidden=!fitRun||!selectedFile;
 }
-$('restart').onclick=newStudy;
+$('emptyStart').onclick=$('restart').onclick=newStudy;
 $('useSeed').onclick=()=>{const f=fitFile;if(f){newStudy();file(f)}};
 $('switchFit').onclick=()=>{const f=selectedFile;if(f){showFitPanel(true);chooseFitFile([f])}};
 function notice(text){
@@ -1807,7 +1848,26 @@ $('replay').onclick=async()=>{
 };
 $('pause').onclick=()=>{paused=!paused;clearTimeout(timer);$('pause').textContent=paused?'계속 재생':'일시 정지';if(!paused)playFrame()};
 $('skip').onclick=()=>{clearTimeout(timer);paused=false;frame=recording.events.length-1;playFrame()};
-$('back').onclick=()=>{stopReplay();resetStudy();drawer(true,true);request('/api/demo').then(s=>{if(!recording&&!sending&&demo)render(s,false,true)}).catch(()=>{})};
+$('openExample').onclick=async()=>{
+ if(sending||recording||active(snapshot.status))return;
+ const current=session;
+ $('openExample').disabled=true;
+ try{
+  const example=await request('/api/demo');
+  if(current!==session||sending||recording||active(snapshot.status)||$('drawer').hidden)return;
+  resetStudy();drawer(false);render(example,false,true);
+ }catch{$('formError').textContent='예시 지도를 열지 못했습니다. 새 연구는 계속할 수 있습니다.'}
+ finally{$('openExample').disabled=false}
+};
+async function returnToWorkspace(){
+ const current=recording,version=session;
+ try{
+  const state=await request('/api/state?after=-1');
+  if(version!==session||recording!==current||sending||!demo)return;
+  stopReplay();resetStudy();drawer(false);render(state,true);
+ }catch{notice('연구 상태를 불러오지 못했습니다. 연결을 확인해 주세요.')}
+}
+$('back').onclick=returnToWorkspace;
 function render(state,fresh=false,example=false){
  if(!state)return;
  if(!example){
@@ -1816,8 +1876,17 @@ function render(state,fresh=false,example=false){
   amount(state.spent,state.usage,state.limit);
   if(!fresh&&snapshot.studies&&state.status==='done'&&state.seq>0)return;
   if(!fresh&&!$('setup').hidden&&!$('drawer').hidden&&state.run&&state.run===snapshot.run&&state.status==='done'&&!active(snapshot.status))return;
-  if(state.status==='idle')return;
+  if(state.status==='idle'){
+   snapshot={status:'idle',seq:state.seq,nodes:[],readings:[],relations:[],edges:[],events:[]};
+   demo=false;papers=[];notes.clear();byId.clear();links=[];relations=[];seed=null;
+   $('nPapers').textContent=$('nWiki').textContent=$('nRelations').textContent=0;
+   $('emptyMap').hidden=false;$('manage').hidden=true;$('liveLine').hidden=true;
+   $('restart').hidden=false;$('forceFresh').checked=false;
+   drawer(true,true);return;
+  }
  }
+ $('emptyMap').hidden=true;
+ $('drawer').classList.remove('firstStudy');
  const sameStudyFit=state.phase==='fit'&&state.run&&state.run===snapshot.run;
  const newEdition=state.run&&snapshot.run&&state.run!==snapshot.run&&!active(snapshot.status);
  if(!chatTask&&!example&&!sameStudyFit&&(fresh||demo||newEdition||(!active(snapshot.status)&&active(state.status)))){
@@ -1867,8 +1936,8 @@ function render(state,fresh=false,example=false){
  relations=state.relations.filter(r=>byId.has(r.source)&&byId.has(r.target));
  rebuildLinks(state);
  showSteps();updateFit();
- $('manage').hidden=example&&!recording;
- $('manage').textContent=state.studies?'개별 연구 열기':recording?'재생 관리':active(state.status)?'진행 상황':state.status==='done'&&state.steps?.options?.length?'이어 읽기 · 결과':'연구 관리';
+ $('manage').hidden=false;
+ $('manage').textContent=state.studies?'개별 연구 열기':recording?'재생 관리':example?'예시 닫기':active(state.status)?'진행 상황':state.status==='done'&&state.steps?.options?.length?'이어 읽기 · 결과':'연구 관리';
  $('liveLine').hidden=example||!(active(state.status)||state.status==='error'||state.status==='cancelled');
  $('liveLine').textContent=[state.label,state.total?state.done+' / '+state.total:'',state.detail,'자세히 →'].filter(Boolean).join('　');
  if(!example&&active(state.status)&&fresh&&state.phase!=='fit')drawer(false);
@@ -1911,8 +1980,8 @@ async function poll(){
    for(const m of config.models||[])put($('engine'),'option',m.label).value=m.id;
    let preferred='';try{preferred=window.sessionStorage.getItem('nexus-model')}catch{}
    chooseModel(preferred||config.defaultModel);
-   if(!$('topic').value)$('topic').value=config.defaultTopic||'';
    amount(config.spent,config.usage,config.limit);localLink('demoLink',config.demo);
+   $('openExample').hidden=!config.demo;
    $('replay').hidden=!config.replay;
    $('sample').hidden=!config.sample;$('start').disabled=false;
   }
@@ -1922,17 +1991,7 @@ async function poll(){
     const cfg=await request('/api/config');
     if(cfg.csrf!==config.csrf){config.csrf=cfg.csrf;last=-1;apiStatus(cfg.connected);amount(cfg.spent,cfg.usage,cfg.limit)}
    }
-   if(state&&!sending&&state.seq>last){
-    if(state.status==='idle'&&!demo)drawer(true,true);
-    if(state.status==='idle'&&config.demo&&!demo){
-     // A missing optional example must never block research or clear the user's form.
-     try{
-      const example=await request('/api/demo');
-      if(!sending&&state.seq>last)render(example,false,true);
-     }catch{$('captionTitle').textContent='예시를 열지 못했습니다. 새 연구를 시작할 수 있습니다.'}
-    }
-    if(!sending)render(state);
-   }
+   if(state&&!sending&&state.seq>last)render(state);
   }
   connected(true);
  }catch{connected(false)}

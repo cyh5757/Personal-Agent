@@ -70,7 +70,7 @@ function snapshot(seq, status, reads=1) {
   const relations=reads===2?[{...edges[0],kind:'supports',accepted:true,rationale:'분석'}]:[];
   return {seq,status,seed:nodes[0].title,nodes,readings,edges,relations,events:[],spent:.2,label:'독해 중'};
 }
-async function open() {
+async function open(example=true, initial=snapshot(0,'idle')) {
   const ids = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), m => [m[1],element()]));
   const get = id=>ids.get(id);
 
@@ -83,7 +83,7 @@ async function open() {
   const calls=[];
   const routes={
     '/api/config':{csrf:'test',limit:10,spent:.2,demo:'/demo/index.html'},
-    '/api/state?after=-1':snapshot(0,'idle'),
+    '/api/state?after=-1':initial,
     '/api/demo':snapshot(0,'done'),
     '/api/start':snapshot(1,'running'),
     '/api/stop':snapshot(3,'stopping'),
@@ -100,9 +100,46 @@ async function open() {
   const app=build(document,win,{origin:'http://127.0.0.1'},
     class {observe(){}},fetch,noop);
   await app.poll();
-  assert.equal(get('nPapers').textContent,2);
+  assert.ok(!calls.some(c=>c.url==='/api/demo'));
+  if(example){
+    await get('openExample').onclick();
+    assert.equal(get('nPapers').textContent,2);
+  }
   return {...app,get,calls,tabs,routes,events,win};
 }
+
+test('first launch has no papers, questions or example requests until explicit opt-in',async()=>{
+  const {get,calls}=await open(false);
+  for(const id of ['nPapers','nWiki','nRelations'])assert.equal(get(id).textContent,0);
+  assert.equal(get('emptyMap').hidden,false);
+  assert.equal(get('topic').value,'');
+  get('dismiss').onclick();
+  get('emptyStart').onclick();
+  assert.equal(get('drawer').hidden,false);
+  assert.equal(calls.length,2);
+  await get('openExample').onclick();
+  assert.equal(get('emptyMap').hidden,true);
+  assert.equal(get('drawer').hidden,true);
+  assert.equal(calls.filter(c=>c.url==='/api/demo').length,1);
+  assert.equal(get('manage').hidden,false);
+  assert.equal(get('manage').textContent,'예시 닫기');
+  await get('manage').onclick();
+  assert.equal(get('nPapers').textContent,0);
+  assert.equal(calls.at(-1).url,'/api/state?after=-1');
+});
+
+test('existing research opens on restart without loading an example',async()=>{
+  const {get}=await open(false,snapshot(1,'done'));
+  assert.equal(get('nPapers').textContent,2);
+  assert.equal(get('emptyMap').hidden,true);
+  assert.equal(get('context').textContent,'완료');
+  get('restart').onclick();
+  await get('openExample').onclick();
+  assert.equal(get('context').textContent,'예시 연구');
+  await get('manage').onclick();
+  assert.equal(get('context').textContent,'완료');
+  assert.equal(get('emptyMap').hidden,true);
+});
 
 async function enable(app){
  app.routes['/api/config'].connected=true;app.apiStatus(true);
@@ -440,6 +477,10 @@ test('reconstructed replay supports local reading history without enabling paid 
   action().children[0].onclick();
   assert.equal(get('article').children[1].textContent,'논문 A');
   assert.equal(calls.length,count);
+  await get('back').onclick();
+  assert.equal(get('nPapers').textContent,0);
+  assert.equal(get('emptyMap').hidden,false);
+  assert.equal(calls.at(-1).url,'/api/state?after=-1');
 });
 
 test('post-run review is distinct from recorded frames even when event sequence numbers skip',async()=>{
