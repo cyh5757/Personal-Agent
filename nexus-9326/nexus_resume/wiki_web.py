@@ -657,7 +657,8 @@ class Studio:
 
     def _reuse(self,data,key,**inputs):
         require(data.get("refresh","0") in ("0","1"),"Invalid refresh")
-        token=digest(dict(inputs,model=key.model,effort=key.effort))
+        from .wiki_support import POLICY
+        token=digest(dict(inputs,model=key.model,effort=key.effort,support_policy=POLICY))
         prior=self.desk.data["completed"].get(token)
         if prior and data.get("refresh")!="1":
             result=self.select_study(prior)

@@ -18,6 +18,7 @@ from .wiki_queue import Cancelled, check_stop, director, pool, process
 from .wiki_read import CACHE, fetch
 from .wiki_scout import choose, reading_choices, verify_plan, verify_reading_choice
 from .wiki_store import make_pages,write_pages
+from . import wiki_support
 
 
 class Step(TypedDict):
@@ -72,10 +73,24 @@ def _relation(row,docs=None):
             for review in r.get(key,[]):
                 decision(review["context"],review["answer"])
     collect(row)
+    if row.get("support_check"):
+        audit=row["support_check"]
+        data["support_check"]=_fields(audit,("outcome","reason"))
+        for key in ("source","target","direction"):
+            vote=audit["votes"].get(key)
+            if vote:
+                decision(vote["context"],vote["answer"])
     if row.get("claim_check",{}).get("checks"):
         data["decisions"].append(dict(role="claim_guard",reason=row["claim_check"]["reason"],
                                       challenge="각 지표의 원문 위치와 실험 조건을 따로 확인하세요."))
     return data
+
+
+def _provisional(row,docs):
+    if wiki_support.candidate(row):
+        message="두 논문의 원문과 결론 방향을 각각 검증하고 있습니다."
+        row=dict(row,accepted=False,kind="unresolved",review=message,rationale=message)
+    return _relation(row,docs)
 
 
 class _Progress:
@@ -371,6 +386,7 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
     old_relations={}
     for row in previous.get("relations",[]):
         # Replay the underlying review, then reapply the current admission limits at publication.
+        row=wiki_support.underlying(row)
         if row.get("claim_check"):
             row=row["previous"] if row.get("hold") else {k:v for k,v in row.items() if k!="claim_check"}
         old_relations[row["source"],row["target"]]=row
@@ -556,8 +572,9 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
             return compare(model,s["topic"],left,right,docs,pairs[key])
         def completed(key,row,reason,done):
             if row:
-                progress("compare","독립 검토 동의" if row["accepted"] else "판단 유보",row["review"],
-                         done=before+done,total=len(pairs),relation=_relation(row,docs))
+                data=_provisional(row,docs)
+                label="지지 후보 검증 대기" if wiki_support.candidate(row) else "독립 검토 동의" if row["accepted"] else "판단 유보"
+                progress("compare",label,data["review"],done=before+done,total=len(pairs),relation=data)
             else:
                 progress("compare","비교 보류",f"{key[0]} → {key[1]} · {reason}",done=before+done,total=len(pairs))
         results=progress.batch(model,group,check,"논증",completed,threads=6)
@@ -577,7 +594,8 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
         progress("recheck",label,f"추가 검토 대상 {total}쌍",done=0,total=total)
         def completed(i,row,reason,done):
             if row:
-                progress("recheck",label,row["review"],done=done,total=total,relation=_relation(row,docs))
+                data=_provisional(row,docs)
+                progress("recheck",label,data["review"],done=done,total=total,relation=data)
             else:
                 progress("recheck",label,reason,done=done,total=total)
         results=progress.batch(model,order,worker,label,completed,threads=5)
@@ -633,8 +651,21 @@ def _run(s,model,folder,pdf,read_limit,online,previous,progress):
         progress("verify","최종 근거 검토","문헌고찰에서 재인용한 결과를 독립 근거로 세지 않았는지 확인합니다.")
         before=list(s["relations"])
         screen(s,docs)
+        todo=[i for i,r in enumerate(s["relations"]) if wiki_support.candidate(r)]
+        if todo:
+            def assess(i):
+                return wiki_support.assess(model,s["relations"][i],docs)
+            def checked(i,cert,reason,done):
+                progress("verify","두 원문과 결론 방향 대조",cert["reason"] if cert else wiki_support.INCOMPLETE,
+                         done=done,total=len(todo))
+            outcomes=progress.batch(model,todo,assess,"지지 근거 검증",checked,threads=4)
+            for i in todo:
+                s["relations"][i]=wiki_support.apply(s["relations"][i],outcomes[i][0])
         for old,row in zip(before,s["relations"]):
-            if old is not row and (not row["accepted"] or row.get("claim_check",{}).get("checks")):
+            if row.get("support_check"):
+                progress("verify","두 원문 검증 완료" if row["accepted"] else "지지 판단 보류",
+                         row["support_check"]["reason"],relation=_relation(row,docs))
+            elif old is not row and (not row["accepted"] or row.get("claim_check",{}).get("checks")):
                 progress("verify","독립 근거 판단 유보" if not row["accepted"] else "지표별 원문 대조",
                          row.get("claim_check",{}).get("reason",row["review"]),relation=_relation(row,docs))
         accepted=sum(r["accepted"] for r in s["relations"])
@@ -697,7 +728,7 @@ def build(seed,topic,folder,*,model,online=False,resume=None,pdf=None,max_depth=
         previous={k:v for k,v in previous.items() if previous["version"]==4 or k in ("graph","created","input_document")}
     _validate(seed,topic)
     provider=provider_id(model)
-    run=dict(provider=provider,claim_checks=1,max_depth=max_depth,max_expansions=max_expansions,neighbors=neighbors,
+    run=dict(provider=provider,claim_checks=1,support_policy=wiki_support.POLICY,max_depth=max_depth,max_expansions=max_expansions,neighbors=neighbors,
              max_reads=max_reads,parent_sha256=parent,at=now(),max_rechecks=max_rechecks,recheck_errors=[])
     if focus:
         run["focus"]=focus
@@ -729,6 +760,8 @@ def verify_harness(s,*,originals=False):
     verify_network(s["graph"])
     run=s["runs"][-1]
     plan=s["director"]
+    if run.get("support_policy") or any(p["role"]=="support_direction" for p in s.get("prompts",[])):
+        require(run.get("support_policy")==wiki_support.POLICY,"Changed support policy")
     if s.get("prompts"):
         available={digest(entry["prompt"]) for entry in s["prompts"]}
         def check_prompts(obj):
@@ -802,6 +835,8 @@ def verify_harness(s,*,originals=False):
             "Missing, duplicate or unplanned comparison")
     for row in s["relations"]:
         a,b=row["source"],row["target"]
+        if run.get("support_policy") or "support_check" in row:
+            row=wiki_support.verify(row,docs,ids)
         if run.get("claim_checks") or "claim_check" in row:
             _verify_guard(row,docs,s.get("admissions",[]))
             row={k:v for k,v in row.items() if k!="claim_check"}

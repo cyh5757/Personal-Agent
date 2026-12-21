@@ -1,12 +1,14 @@
 # NEXUS Paper Map
 
-[Windows x64 실행본 · v15.2](releases/meto_NEXUS_Paper_Map_9326_v15_2.zip) · [10쪽 사용 안내](distribution/guide.pdf) · [v15 실행 기록](distribution/evidence/v15.md) · [실행 방법](distribution/QUICKSTART.md)
+[Windows x64 실행본 · v15.3](https://github.com/cyh5757/Personal-Agent/releases/download/v15.3/meto_NEXUS_Paper_Map_9326_v15_3.zip) · [GitHub Releases](https://github.com/cyh5757/Personal-Agent/releases/tag/v15.3) · [10쪽 사용 안내](distribution/guide.pdf) · [v15 실행 기록](distribution/evidence/v15.md) · [실행 방법](distribution/QUICKSTART.md)
 
 **NEXUS 논문 지도**는 연구 질문에 맞는 선행·후속 연구를 찾고, 두 논문의 근거 문장과 쪽수를 대조해 인용할 수 있는 범위를 보여 줍니다. 논문 한 편이나 연구 질문에서 시작해 채팅으로 더 읽거나 이전 판본을 열 수 있습니다.
 
-**Start NEXUS.exe**를 처음 열면 논문 지도와 지식 위키가 비어 있습니다. 예시 지도는 직접 선택할 때만 열리며, 완료한 연구가 있으면 마지막으로 열었던 검증된 판본을 복원합니다.
+Windows 10·11 x64에서는 **실행본 ZIP**을 새 폴더에 전부 풀고 **Start NEXUS.exe**를 더블클릭하세요. Python이 포함돼 있습니다. 새 연구에는 인터넷 연결과 본인 OpenAI API 키가 필요하며 사용자가 승인한 범위에서 비용이 발생합니다. 키 없이 예시나 영상을 보려면 **START.html**을 여세요.
 
-ZIP의 **START.html → 실제 동작 보기**에서 빈 연구실에 논문 제목을 넣고 지지·보완·반박의 근거를 대조하는 과정을 볼 수 있습니다. 채팅으로 공개 논문을 더 찾아 지도는 18편에서 28편으로, 위키는 17편에서 20편으로 늘었습니다. [2분 58초 영상의 입력과 원문 근거](distribution/evidence/debate-v15.json)에는 검색 도구, 전후 판정과 같은 조건으로 다시 요청했을 때의 재사용 기록이 있습니다.
+처음 실행하면 논문 지도와 지식 위키가 비어 있습니다. 예시 지도는 직접 선택할 때만 열리며, 완료한 연구가 있으면 마지막으로 열었던 검증된 판본을 복원합니다.
+
+ZIP의 **START.html → 실제 동작 보기**에서 빈 연구실에 논문 제목을 넣고 지지·보완·반박의 근거를 대조하는 과정을 볼 수 있습니다. 첫 채팅에서 피인용 논문 검색과 위키 추가를 요청해 지도는 18편에서 28편으로, 위키는 17편에서 20편으로 늘었습니다. [2분 58초 영상의 입력과 원문 근거](distribution/evidence/verification-v15.json)에는 검색 도구와 실행 결과, 같은 입력의 재사용 기록, 이전 지지 오판을 다시 검토한 결과가 담겨 있습니다.
 
 [설명서의 v15 실제 OpenAI 실행](distribution/evidence/live-v15.json)에서 지도는 19편에서 32편으로, 원문 독해는 3편에서 5편을 거쳐 8편으로 늘었습니다. 비교 23건 중 문헌 소개 1건을 확인하고 22건은 보류했습니다. [실행 사례별 안내](distribution/evidence/v15.md)에서 실제 모델 호출과 공개 색인 조회, 로컬 재생을 구분했습니다. [이전 v14 실행](distribution/evidence/live-v14.md)도 보관했습니다.
 
@@ -61,6 +63,10 @@ ZIP의 `START.html → v15 검증 사례 열기`에서 키 없이 같은 PDF에 
 - [지표 재검토](nexus_resume/wiki_claims.py)와 [목표 판단](nexus_resume/wiki_radar.py)은 저장한 구절과 보고서의 한계를 확인합니다.
 - [공개 색인 감지](nexus_resume/wiki_watch.py)는 동의한 한 연구만 조회합니다. [합성 입력으로 검증한 변경](distribution/evidence/watch-v15.json)과 [실제 OpenAlex 조회](distribution/evidence/field-v15.json)를 구분했습니다.
 - [실행 기록](nexus_resume/wiki_trail.py)과 [Drive 첨부](nexus_resume/wiki_drive.py)를 추가했습니다. Google Cloud의 데스크톱 앱 설정은 각 사용자가 관리합니다.
+
+## v15.3 제출 파일 확인
+
+`meto_NEXUS_Paper_Map_9326_v15_3.zip`은 89,514,684바이트입니다. SHA-256 `e164b33def387cc838a855e084408834a570d3b10abc569c8df34d9edfb36eb7`
 
 ## v15.2 제출 파일 확인
 

@@ -2133,7 +2133,8 @@ function comparisonDesk(list){
 }
 const roleNames={organizer:'논증 비교',referee:'독립 반대 검토',context:'문맥 재독해',skeptic:'반례 검토',
  speaker:'발화 주체 판독',attribution:'인용 대상 대조',voice:'인용 행위 판독',warrant:'추론 범위 확인',
- comparison:'공통 명제 도출',boundary:'지지 범위 검증'};
+ comparison:'공통 명제 도출',boundary:'지지 범위 검증',support_source:'제안 논문 출처 검증',
+ support_target:'대상 논문 출처 검증',support_direction:'지지 방향 검증'};
 function agentFlow(list){
  const live=active(snapshot.status),audit=snapshot.audit||{},ont=snapshot.ontology||{},events=snapshot.events||[];
  const phase=snapshot.phase;

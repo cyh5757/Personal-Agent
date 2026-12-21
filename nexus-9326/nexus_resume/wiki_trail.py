@@ -62,9 +62,11 @@ class Trail:
                 self.add("verified_read",work=row["linked_work"],tool="verify_reader",
                          result=digest(row),anchors=[str(p.get("label") or p.get("page") or p.get("location") or "")[:60] for p in points[:6]])
         new = {r["linked_work"] for r in study.get("readings", [])} - before
+        old_checks = {(r["source"], r["target"]):r.get("support_check") for r in prior.get("relations", [])}
         for r in study.get("relations", []):
-            if r["source"] in new or r["target"] in new:
-                check = r.get("claim_check") or {}
+            audit = r.get("support_check")
+            if r["source"] in new or r["target"] in new or audit!=old_checks.get((r["source"],r["target"])):
+                check = audit or r.get("claim_check") or {}
                 self.add("comparison",source=r["source"],target=r["target"],result=digest(r),
                          accepted=r.get("accepted"),kind=r.get("kind"),guard=check.get("outcome"),
                          reason=str(check.get("reason") or "")[:180])
