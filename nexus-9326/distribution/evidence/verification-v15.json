@@ -1,0 +1,2228 @@
+{
+  "version": "15.3",
+  "origin": "제출 앱에서 실제 OpenAI API로 수행한 공개 논문 연구입니다. 영상은 대기 시간과 일부 조작을 줄였습니다. 결과 ZIP의 전체 논문 원문과 비공개 경로, 세션 정보는 이 기록에 싣지 않았습니다.",
+  "input": {
+    "title": "Attention is not Explanation",
+    "topic": "어텐션 가중치는 모델의 예측을 설명할 수 있을까? Jain과 Wallace의 결론을 지지하거나 보완하는 근거와 Wiegreffe와 Pinter가 반박한 전제를 원문에서 대조해 줘.",
+    "scope": "넓게 읽기 / 첫 탐색만",
+    "chat": [
+      "현재 연구의 기준 논문을 직접 인용한 후속 논문을 인터넷으로 검색해 줘. 관련 원문을 읽고 현재 위키에 추가해서 지도를 확장해 줘. 공개 검색과 편입을 승인해."
+    ]
+  },
+  "before": {
+    "map_papers": 18,
+    "wiki_notes": 17,
+    "decisions": 16,
+    "by_kind": {
+      "complements": 10,
+      "refutes": 1,
+      "reports": 3,
+      "supports": 2
+    },
+    "withheld": 50,
+    "not_finished": 0,
+    "summary": "독해 17편 · 검토 동의 16건 · 판단 유보 50건 · 미완료 비교 0건"
+  },
+  "after": {
+    "map_papers": 28,
+    "wiki_notes": 20,
+    "decisions": 18,
+    "by_kind": {
+      "complements": 10,
+      "refutes": 1,
+      "reports": 5,
+      "supports": 2
+    },
+    "withheld": 77,
+    "not_finished": 0,
+    "summary": "독해 20편 · 검토 동의 18건 · 판단 유보 77건 · 미완료 비교 0건"
+  },
+  "add": [
+    {
+      "work": "W7242504572",
+      "title": "Looking Is Not Grounding: Better-Localized Attention Does Not Ensure Grounded VLM Behavior",
+      "url": "https://arxiv.org/abs/2612.03353"
+    },
+    {
+      "work": "W4415966298",
+      "title": "Seeing but Not Believing: Probing the Disconnect Between Visual Attention and Answer Correctness in VLMs",
+      "url": "https://arxiv.org/abs/2510.17771"
+    },
+    {
+      "work": "W2934463783",
+      "title": "Taking a HINT: Leveraging Explanations to Make Vision and Language Models More Grounded",
+      "url": "https://arxiv.org/abs/1902.03751"
+    }
+  ],
+  "note": "인용 검색 요청과 실제 확보한 문헌을 구별합니다. 검색 후보와 인접 논문을 확인하고 원문 근거가 있는 경우만 논증을 표시했습니다. comparison 이벤트의 최초 제안과 채택 여부는 다를 수 있습니다.",
+  "interaction": "첫 요청 한 번으로 피인용 논문 공개 검색, 원문 독해, 비교 후 새 판본을 저장했습니다. 두 건을 문헌 소개로 추가했습니다.",
+  "citation_check": {
+    "citation": {
+      "source": "W7242504572",
+      "target": "W2934842096",
+      "kind": "cites",
+      "proof": "https://api.openalex.org/works/W7242504572#referenced_works contains W2934842096",
+      "metadata_url": "https://api.openalex.org/works/W7242504572"
+    },
+    "suspect_pair": {
+      "source": "W7242504572",
+      "target": "W3021385998",
+      "accepted": false,
+      "reason": "두 원문은 모두 attention이 예측을 충분히 설명하지 못할 수 있다는 점을 다루지만, 정렬된 attention의 한계(grounded VLM behavior)와 유사한 hidden state에서 attention permutation이 예측을 크게 바꾸지 않는다는 주장(LSTM 설명 충실성)은 서로 다른 대상과 정밀 명제를 말합니다. 따라서 주어진 인용만으로는 Jain과 Wallace의 결론을 Brady 등의 결과가 직접 지지하거나, Wiegreffe와 Pinter가 반박한 전제를 Brady 등의 원문이 대조한다고 볼 수 없습니다."
+    }
+  },
+  "support_audits": [
+    {
+      "source": "W3030406438",
+      "target": "W2934842096",
+      "verdict": "pass",
+      "accepted": true,
+      "reason": "둘 다 어텐션 가중치가 예측에 대한 의미 있는 설명을 제공하지 못한다는 같은 결론을 지지하며, 하나는 이를 철학적으로 해석하고 다른 하나는 실험적으로 확인해 방향도 일치합니다.",
+      "candidate": "3075f1e36b11fb466ccb6057e90323e86562a6b2ba3ac4bb58eaa86a08cf7e7c",
+      "checks": {
+        "source": {
+          "finding": "저자들은 NLP에서 주의(attention) 메커니즘으로 얻은 설명의 취약성을 검토하고, 이를 바탕으로 텍스트 데이터의 주의 층으로는 인과적 설명이 불가능하다고 주장하며, 비인과적이지만 견고한 설명을 위한 철학적 이론들을 소개한다.",
+          "own_result": true,
+          "faithful": true,
+          "reason": "패시지의 핵심 주장과 범위가 그대로 반영되어 있습니다. 주의 가중치 설명의 한계, 텍스트 데이터의 주의 층에 대한 인과적 설명 불가능성, 그리고 향후 연구를 위한 철학 이론 소개가 모두 일치합니다."
+        },
+        "target": {
+          "finding": "이 논문에서 저자들은 여러 NLP 과제에서 주의 가중치가 예측에 대한 의미 있는 설명을 제공하는지 평가하기 위해 광범위한 실험을 수행했고, 표준 주의 모듈은 대체로 의미 있는 설명을 제공하지 못한다고 결론짓는다.",
+          "own_result": true,
+          "faithful": true,
+          "reason": "과제와 방법(여러 NLP 과제에서의 광범위한 실험), 결과(대체로 설명을 제공하지 못함), 그리고 주의 가중치와 출력의 관계가 불분명하다는 점이 모두 본문과 일치한다."
+        },
+        "direction": {
+          "same_claim": true,
+          "same_direction": true,
+          "attribution": true,
+          "coherent": true,
+          "reason": "둘 다 어텐션 가중치가 예측에 대한 의미 있는 설명을 제공하지 못한다는 같은 결론을 지지하며, 하나는 이를 철학적으로 해석하고 다른 하나는 실험적으로 확인해 방향도 일치합니다."
+        }
+      }
+    },
+    {
+      "source": "W3157182824",
+      "target": "W2934842096",
+      "verdict": "hold",
+      "accepted": false,
+      "reason": "지지를 제안한 쪽의 근거가 부족합니다. 주어진 문장은 attention이 설명가능성을 보장하지 않는다는 선행연구를 언급한 뒤, SHA-RNN의 attention 패턴을 조사해 볼 가치가 있다고 말한다. 요약은 이 내용을 그대로 반영한다.",
+      "candidate": "0a40db899bec87e738f19f4541421f6df957352b47e9f4b36b1aa807c247e44c",
+      "checks": {
+        "source": {
+          "finding": "저자들은 SHA-RNN의 attention 메커니즘 자체를 조사해 보는 것이 가치 있다고 제안하며, 설명가능성을 보장하지는 않는다는 점을 인정한다.",
+          "own_result": false,
+          "faithful": true,
+          "reason": "주어진 문장은 attention이 설명가능성을 보장하지 않는다는 선행연구를 언급한 뒤, SHA-RNN의 attention 패턴을 조사해 볼 가치가 있다고 말한다. 요약은 이 내용을 그대로 반영한다."
+        },
+        "target": {
+          "finding": "이 연구는 여러 NLP 과제에서 attention 가중치가 예측에 대한 의미 있는 설명을 제공하는지 평가했으며, 그 결과 대체로 그렇지 않음을 보였다. 구체적으로 학습된 attention은 gradient 기반 특징 중요도와 자주 상관되지 않았고, 매우 다른 attention 분포도 동일한 예측을 낳을 수 있었다. 따라서 표준 attention 모듈은 의미 있는 설명으로 취급해서는 안 된다고 결론지었다.",
+          "own_result": true,
+          "faithful": true,
+          "reason": "제시문은 attention 가중치의 설명력 여부를 여러 NLP 과제에서 실험으로 평가했고, 대체로 의미 있는 설명이 아니며 표준 attention 모듈을 설명으로 취급하지 말아야 한다고 결론낸다. 파라프레이즈의 핵심 주장과 방향이 일치한다."
+        },
+        "direction": {
+          "same_claim": true,
+          "same_direction": true,
+          "attribution": true,
+          "coherent": true,
+          "reason": "두 문헌 모두 attention이 설명을 보장하지 않거나 의미 있는 설명이 아니라는 같은 결론을 지지합니다. 원문은 이를 전제로 추가 탐구의 가치를 말할 뿐이며, 대상 연구는 실험으로 그 부정적 결론을 직접 뒷받침합니다."
+        }
+      }
+    },
+    {
+      "source": "W3021385998",
+      "target": "W2934842096",
+      "verdict": "pass",
+      "accepted": true,
+      "reason": "둘 다 주의 가중치가 예측을 충실히 설명하지 못할 수 있다는 동일한 주장에 대해, 한쪽은 유사한 은닉표현이라는 조건을, 다른 쪽은 여러 NLP 과제의 실험 결과를 제시한다. 주장의 방향도 모두 부정적 결론으로 일치하며, 서로의 저자·방법을 혼동한 흔적도 없다.",
+      "candidate": "2cdcd7ade0aca70cf114bcdf58a2013e9f3bf2226f1732a3fe9255c73fdeea4e",
+      "checks": {
+        "source": {
+          "finding": "저자들은 입력 표현들이 서로 매우 비슷한 경우에는 주의 분포가 예측을 충실하게 설명하지 못할 수 있으며, 랜덤한 순열로 주의 가중치를 섞어도 최종 문맥 벡터와 예측이 크게 변하지 않을 수 있다고 주장한다. 이는 LSTM 기반 모델의 좁은 hidden state 공간에서 그런 현상이 실제로 관찰된다는 맥락이다.",
+          "own_result": true,
+          "faithful": true,
+          "reason": "입력 표현이 매우 비슷할 때 주의 가중치가 의미가 약하고, 무작위 순열을 해도 예측이 크게 바뀌지 않는다는 점이 원문과 일치한다. 주의 분포가 예측을 충실히 설명하지 못할 수 있다는 결론도 맞다."
+        },
+        "target": {
+          "finding": "이 연구는 여러 NLP 과제에서 주의 가중치가 예측에 대한 의미 있는 설명을 제공하는지 평가하는 실험을 수행했고, 주의 가중치가 대체로 그렇지 않으며 서로 매우 다른 주의 분포도 같은 예측을 낼 수 있음을 보였다. 이는 주의 가중치와 모델 출력의 관계가 불분명하다는 조건 아래에서 제시된 결과이다.",
+          "own_result": true,
+          "faithful": true,
+          "reason": "지문은 실험으로 주의 가중치의 설명력을 평가했고, 의미 있는 설명이 대체로 아니며 매우 다른 주의 분포가 동일한 예측을 낼 수 있다고 명시한다. 패러프레이즈의 내용이 그대로 따른다."
+        },
+        "direction": {
+          "same_claim": true,
+          "same_direction": true,
+          "attribution": true,
+          "coherent": true,
+          "reason": "둘 다 주의 가중치가 예측을 충실히 설명하지 못할 수 있다는 동일한 주장에 대해, 한쪽은 유사한 은닉표현이라는 조건을, 다른 쪽은 여러 NLP 과제의 실험 결과를 제시한다. 주장의 방향도 모두 부정적 결론으로 일치하며, 서로의 저자·방법을 혼동한 흔적도 없다."
+        }
+      }
+    },
+    {
+      "source": "W4415966298",
+      "target": "W2934842096",
+      "verdict": "hold",
+      "accepted": false,
+      "reason": "두 논문을 대조한 결과 지지로 볼 수 없습니다. 왼쪽은 VLM의 시각 attention과 정답성의 괴리를, 오른쪽은 NLP에서 attention의 설명력 부재를 다뤄 서로 다른 구성개념이다. 다만 둘 다 attention을 예측의 의미 있는 설명으로 보기 어렵다는 같은 방향의 결론을 지지하므로 방향성은 같다. 지지를 제안한 쪽의 근거가 부족합니다. 파라프레이즈의 핵심 취지인 '시각 attention이 예측 설명으로 바로 해석될 수 없다'는 내용은 대체로 맞지만, 원문은 이를 일반론으로 단정하기보다 attention과 정답성의 괴리를 실험적으로 조사하고 오류 시에도 증거를 본다는 현상을 보고한다. 따라서 표현이 지나치게 단정적이고 원문의 조건·결과를 완전히 담지 못한다.",
+      "candidate": "73792af145e8d451171a52b6d29a791e827b0ff7eaac2b2f86ab4cebdda56ca6",
+      "checks": {
+        "source": {
+          "finding": "이 논문은 VLM의 시각적 attention이 답변 정답성과 분리될 수 있는지, 특히 오류 응답 상황에서 모델이 실제 시각 증거를 보면서도 활용하지 못하는지 분석했다. 레이어별 attention 동역학을 조사한 결과, 얕은 층은 주로 텍스트에 집중하고 깊은 층은 국소적 증거 영역에 희소하지만 신뢰성 있게 주의를 두며, 이런 현상은 여러 VLM 계열에서 널리 나타난다고 보고했다. 또한 추론 시점의 선택적 attention 마스킹이 별도 학습 없이 정확도를 개선한다고 보였다.",
+          "own_result": true,
+          "faithful": false,
+          "reason": "파라프레이즈의 핵심 취지인 '시각 attention이 예측 설명으로 바로 해석될 수 없다'는 내용은 대체로 맞지만, 원문은 이를 일반론으로 단정하기보다 attention과 정답성의 괴리를 실험적으로 조사하고 오류 시에도 증거를 본다는 현상을 보고한다. 따라서 표현이 지나치게 단정적이고 원문의 조건·결과를 완전히 담지 못한다."
+        },
+        "target": {
+          "finding": "저자들은 신경 NLP 모델에서 주의(attention) 가중치가 예측에 대한 의미 있는 설명이 아니라는 점을, 다양한 NLP 과제에 대한 광범위한 실험으로 보였습니다. 특히 학습된 attention weights는 gradient 기반 특징 중요도와 자주 상관이 없고, 서로 매우 다른 attention 분포도 같은 예측을 낼 수 있음을 보였습니다. 이 결과는 표준 attention 모듈을 설명으로 취급해서는 안 된다는 조건부 결론입니다.",
+          "own_result": true,
+          "faithful": true,
+          "reason": "제시된 구절은 attention 가중치가 의미 있는 설명을 제공하지 않으며 표준 attention 모듈은 그렇게 취급해서는 안 된다고 저자들이 실험으로 결론짓는다. 패러프레이즈의 핵심 주장과 방향이 일치한다."
+        },
+        "direction": {
+          "same_claim": false,
+          "same_direction": true,
+          "attribution": true,
+          "coherent": true,
+          "reason": "왼쪽은 VLM의 시각 attention과 정답성의 괴리를, 오른쪽은 NLP에서 attention의 설명력 부재를 다뤄 서로 다른 구성개념이다. 다만 둘 다 attention을 예측의 의미 있는 설명으로 보기 어렵다는 같은 방향의 결론을 지지하므로 방향성은 같다."
+        }
+      }
+    }
+  ],
+  "initial_relations": [
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "어텐션 가중치는 입력 간 정렬은 보여 주지만 예측을 설명하는 데는 충분하지 않다고 보며, 상이한 어텐션 분포가 같은 예측을 낼 수 있다고 주장한다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "target": {
+        "work": "W2885396331",
+        "title": "Interpreting Recurrent and Attention-Based Neural Models: a Case Study on Natural Language Inference",
+        "page": "4953쪽",
+        "url": "https://aclanthology.org/D18-1537.pdf#page=2",
+        "summary": "어텐션 시각화는 전제와 가설의 정렬만 보여 주고, 예측이 왜 나왔는지는 직접 보여 주지 못하며, 서로 다른 판단에도 어텐션 맵이 비슷할 수 있다고 말한다.",
+        "proof_sha256": "0342ebdea0aa9240414fd1043814b46658800af8b88badf1f32edf21218310cb"
+      },
+      "review": "두 원문은 같은 핵심 전제, 즉 어텐션이 예측의 ‘설명’으로 충분하지 않다는 주장에 대해 서로 보완적 근거를 제시합니다. 원문 0은 여러 NLP 과제에서 어텐션 가중치가 특징 중요도와 무상관인 경우가 있고, 서로 매우 다른 어텐션 분포가 동일한 예측을 낼 수 있다고 일반적으로 보고합니다. 원문 1은 NLI 사례에서 같은 전제에 대해, 서로 다른 정답(Contradiction/Neutral/Entailment)에도 ESIM-50의 정규화된 어텐션 맵이 ‘fairly similar’하다는 구체적 시각화 증거를 제시하며, attention visualization이 premise-hypothesis 정렬만 보여 주고 예측이 왜 나왔는지는 직접 보여 주지 못한다고 말합니다. 따라서 후자는 전자의 결론을 특정 사례로 보완하는 관계로 볼 수 있습니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "표준 attention은 예측을 설명하는 의미 있는 explanation이 아니며, learned attention weights는 gradient-based feature importance와 자주 불일치하고 counterfactual attention도 같은 예측을 만들 수 있다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "target": {
+        "work": "W2253795368",
+        "title": "From Softmax to Sparsemax: A Sparse Model of Attention and Multi-Label Classification",
+        "page": "1쪽",
+        "url": "https://arxiv.org/pdf/1602.02068#page=1",
+        "summary": "sparsemax attention은 softmax보다 더 compact한 attention focus를 만들고, key words만 선택하므로 더 interpretable한 selection이 될 수 있다.",
+        "proof_sha256": "18f28bca3ab12c9aca0a2643ef9bce19cbed6ea80c7d1f6749a8184b7abf6840"
+      },
+      "review": "왼쪽은 표준 attention이 의미 있는 explanation이 아니며 learned attention weights가 gradient-based feature importance와 자주 불일치한다고 직접 결론내린다. 오른쪽은 sparsemax가 softmax보다 더 compact한 attention focus를 만든다고 하여, 해석 가능성의 다른 측면을 보완한다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3550쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=8",
+        "summary": "기존 attention은 구조적 의존성을 직접 모델링하지 못하므로, 더 풍부한 구조를 attention layer에 넣는 구조화 attention으로 일반화할 수 있다고 본다.",
+        "proof_sha256": "6c3d4b5c7184daa88bd7a0e9d3bca3546ac2b05653b77a61503b4f9fa1d583a8"
+      },
+      "target": {
+        "work": "W2586050494",
+        "title": "Structured Attention Networks",
+        "page": "1쪽",
+        "url": "https://arxiv.org/pdf/1702.00887#page=1",
+        "summary": "standard attention은 예측에 대한 의미 있는 explanation을 제공하지 않으며, attention weights와 출력의 관계는 불분명하다고 본다.",
+        "proof_sha256": "3878d477519bf09f3df5213b2e3a3dacab617f3d91758fd50c34db07d173cf15"
+      },
+      "review": "왼쪽은 표준 attention이 구조적 의존성을 직접 모델링하지 못하므로 attention layer에 구조적 bias를 넣어 일반화할 수 있다고 명시하고, 오른쪽은 standard attention이 의미 있는 explanation을 제공하지 못한다고 결론짓습니다. 따라서 둘은 attention을 설명보다 구조적 모델링으로 다뤄야 한다는 점에서 서로 다른 초점을 보완합니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "refutes",
+      "source": {
+        "work": "W2968210605",
+        "title": "Attention is not not Explanation",
+        "page": "11쪽",
+        "url": "https://aclanthology.org/D19-1002.pdf#page=1",
+        "summary": "지정 대상인 Jain과 Wallace의 논문을 언급한 직후, Wiegreffe와 Pinter가 그 논문의 여러 전제를 문제 삼는다고 직접 말한다. 따라서 TARGET의 입장을 요약하는 서술은 있고, SOURCE 저자들이 그 전제·정의·검증방식을 명시적으로 반박하므로 반대도 있다. 다만 여기서는 자체 실험 결과가 제시된 것이 아니라 대안적 검정틀 제안에 그친다.",
+        "proof_sha256": "97ef494c576dbffe6848713ac9c970ec3e28633f1166d1e1aa6e7b0daf88c87b"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "주의 가중치는 예측에 대한 의미있는 설명이 대체로 아니며, 설명으로 취급하면 안 된다는 주장",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "SOURCE는 TARGET 0의 핵심 주장인 ‘표준 attention 가중치는 예측에 대한 의미있는 설명이 아니며 그렇게 취급하면 안 된다’는 명제를 직접 겨냥해 반박한다. 다만 단순히 다른 설명 정의와 추가 검증기준이 필요하다는 점을 들어, 그 결론이 전제와 평가틀에 의존한다고 다툰다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W2941531368",
+        "title": "An Attentive Survey of Attention Models",
+        "page": "24쪽",
+        "url": "https://arxiv.org/pdf/1904.02874#page=24",
+        "summary": "대상 문헌은 Jain과 Wallace의 입장을 소개하며, 주의 가중치가 보통의 특징 중요도와 잘 맞지 않고 가중치를 바꿔도 예측이 크게 변하지 않는다는 주장으로 요약한다. 그러나 이 문단의 저자들은 그 주장에 대해 직접 반박하거나 자기들의 독립 실험 결과를 제시하지는 않는다.",
+        "proof_sha256": "9e0850334f3151d812a5e7b7b88af8c4890578317e5e9986674d9a7cf1d42039"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "attention weights are not reliable explanations of model predictions in NLP",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "TARGET 0의 핵심은 NLP 분류/예측에서 attention weight가 결과의 의미 있는 설명이 아니며, 입력 중요도와의 연관이 약하고 대체 attention 분포도 같은 예측을 낼 수 있다는 주장이다. SOURCE는 Jain and Wallace 2019를 들어 attention weight가 특징 중요도와 상관이 낮고 무작위/적대적 변경에도 출력이 안 바뀐다고 요약하므로 같은 명제를 직접 지칭한다. 동시에 SOURCE는 이 견해를 ‘도전적 관점’으로 소개하며, attention 해석의 유용성에 반대하는 선행 주장 자체를 언급할 뿐 독립 증거를 새로 제시하지 않는다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W3037620288",
+        "title": "BERTology Meets Biology: Interpreting Attention in Protein Language Models",
+        "page": "4쪽",
+        "url": "https://arxiv.org/pdf/2006.15222#page=4",
+        "summary": "이 논문은 주의 가중치가 모델 출력과 어떤 관계인지 불분명하다고 언급한다.",
+        "proof_sha256": "29f0e8e80ea77c6e6d926cbd23dbeb43fb9eadbd345d46f77547751ca45d631f"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "주의 가중치는 예측에 대한 의미 있는 설명을 거의 제공하지 않으며 설명으로 취급해서는 안 된다고 주장한다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "이 논문은 대상 논문의 비판적 입장을 인용해, 주의 해석이 예측 설명이 아니라고 보고한다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W3022265721",
+        "title": "Quantifying Attention Flow in Transformers",
+        "page": "4190쪽",
+        "url": "https://aclanthology.org/2020.acl-main.385.pdf#page=1",
+        "summary": "고층 Transformer에서 raw attention 가중치는 정보 혼합 때문에 입력 토큰 설명으로 신뢰하기 어렵지만, attention rollout과 attention flow는 raw attention보다 입력 중요도 점수와의 상관이 더 높아 보완적 관점을 제공한다.",
+        "proof_sha256": "a776e4ef15c6650d65e380fc6494763a1b732d07d87955c28729713ecf84a6c0"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "attention 가중치는 예측에 대한 의미 있는 설명을 대체로 제공하지 못하며, 표준 attention 모듈은 설명으로 취급되어서는 안 된다고 본다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "원문상 전자는 Transformer의 self-attention에서 토큰 간 정보가 점차 섞여 raw attention 가중치가 설명으로 신뢰하기 어렵다고 말한 뒤, attention rollout/flow가 raw attention보다 입력 중요도 점수와 더 높은 상관을 보여 ‘보완적 관점’을 제공한다고 제시합니다. 이는 예측 설명 전체를 부정하기보다 raw attention의 한계를 보완하는 다른 정량화 방법을 통해 같은 질문(어텐션이 입력 중요도를 얼마나 잘 반영하는가)에 추가 근거를 주는 것으로 해석할 수 있습니다. 반면 후자는 표준 attention 모듈이 의미 있는 설명을 제공하지 못하며 설명으로 취급되어서는 안 된다고 명시적으로 결론짓습니다. 따라서 전자는 후자의 결론을 정면으로 지지하기보다, raw attention 자체를 설명으로 보기 어렵다는 점은 공유하되 보완적 지표의 유용성을 제시하는 관계로 보는 것이 가장 정확합니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "supports",
+      "source": {
+        "work": "W3030406438",
+        "title": "Why Attention is Not Explanation: Surgical Intervention and Causal Reasoning about Neural Models.",
+        "page": "1780쪽",
+        "url": "https://aclanthology.org/2020.lrec-1.220.pdf#page=1",
+        "summary": "주의 가중치에 기반한 설명은 예측을 정당화하는 의미 있는 설명이 아니며, 표준 어텐션 모듈은 설명으로 취급되어서는 안 된다고 본다.",
+        "proof_sha256": "c0a9c11ded7c32d1fad580511249fe89cdc80f80d0b7cfee06cb4aebfe3f190e"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "주의 가중치와 모델 출력의 관계는 불분명하고, 학습된 주의 가중치는 예측에 대한 의미 있는 설명을 대체로 제공하지 못한다고 본다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "두 원문은 같은 precise claim을 가리킨다. 대상 원문은 주의 가중치와 모델 출력의 관계가 불분명하며, 다양한 NLP 태스크에서 학습된 주의 가중치가 예측에 대한 의미 있는 설명을 ‘대체로 제공하지 못한다’고 보고하고, 표준 어텐션 모듈을 설명으로 취급해서는 안 된다고 결론짓는다. 출처 원문도 주의 메커니즘으로 얻은 설명의 취약성을 검토하고, attention layer로부터의 인과적 설명은 불가능하다고 주장해, 적어도 ‘주의 기반 설명이 예측을 정당화하는 의미 있는 설명이 아니다’는 결론을 독립적으로 보완한다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "supports",
+      "source": {
+        "work": "W3021385998",
+        "title": "Towards Transparent and Explainable Attention Models",
+        "page": "4207쪽",
+        "url": "https://aclanthology.org/2020.acl-main.387.pdf#page=2",
+        "summary": "입력 표현이 서로 매우 비슷하면 주의 가중치는 의미가 약하고, 가중치를 무작위로 섞어도 최종 예측이 크게 변하지 않아 주의 분포가 예측을 충실하게 설명하지 못할 수 있다고 주장한다.",
+        "proof_sha256": "25ee1d042dbcd7ed9e90829cdfd1af26d800b786e6f2c3ec75565a1ed8e5b6bf"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "주의 가중치는 예측의 의미 있는 설명이 아니며, 서로 매우 다른 주의 분포도 같은 예측을 낳을 수 있다고 결론짓는다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "왼쪽 원문은 입력 표현이 서로 매우 비슷할 때 주의 가중치가 ‘not very meaningful’해지고, 가중치를 임의로 순열해도 ‘output predictions will not change much’라고 말해, 주의 분포가 예측을 충실하게 설명하지 못할 수 있다는 조건부 근거를 제시한다. 이는 오른쪽 원문의 ‘very different attention distributions’가 ‘equivalent predictions’로 이어질 수 있고, 표준 주의 모듈이 ‘meaningful explanations’가 아니라고 결론짓는 주장에 대해 같은 핵심 명제(주의 가중치만으로 예측을 설명하기 어렵다)를 보완하는 독립적 사례로 읽을 수 있다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2987761193",
+        "title": "An Empirical Study of Spatial Attention Mechanisms in Deep Networks",
+        "page": "3쪽",
+        "url": "https://arxiv.org/pdf/1904.05873#page=3",
+        "summary": "고정된 주의 시각화만으로는 서로 다른 예측을 설명하기 어렵고, 고위 주의가 곧바로 출력 원인이라는 전제에 의문을 제기한다.",
+        "proof_sha256": "8e33fe344b39d5af0078dea65c00737ebc0a6afff66b627bf8696d3c6323e078"
+      },
+      "target": {
+        "work": "W2885396331",
+        "title": "Interpreting Recurrent and Attention-Based Neural Models: a Case Study on Natural Language Inference",
+        "page": "4953쪽",
+        "url": "https://aclanthology.org/D18-1537.pdf#page=2",
+        "summary": "서로 다른 예측을 만드는 사례에서도 정규화된 어텐션 지도는 매우 비슷해 보일 수 있어, 어텐션 시각화는 모델의 정렬을 보여줄 뿐 예측의 결정적 근거를 직접 설명하지 못한다고 본다.",
+        "proof_sha256": "0342ebdea0aa9240414fd1043814b46658800af8b88badf1f32edf21218310cb"
+      },
+      "review": "두 원문은 같은 핵심 질문, 즉 어텐션 가중치/시각화가 예측을 설명할 수 있는지에 대해 서로 보완적 증거를 제시합니다. 첫 문헌은 고가중치 입력이 출력의 원인이라는 전제를 문제 삼으며, attention weights가 feature importance와 잘 상관하지 않고 counterfactual attention 변화도 예측 변화를 유도하지 않는다고 보고합니다. 둘째 문헌은 서로 다른 판정을 내리는 사례들에서도 정규화된 attention map이 매우 비슷하게 나타날 수 있으며, attention visualization은 premise-hypothesis 정렬만 보여 줄 뿐 예측의 근거를 직접 설명하지 못한다고 명시합니다. 따라서 앞 문헌의 ‘주의 가중치만으로는 설명이 어렵다’는 결론을, 뒤 문헌이 구체적인 NLI 예시로 보완합니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W4285175926",
+        "title": "Is Attention Explanation? An Introduction to the Debate",
+        "page": "3889쪽",
+        "url": "https://aclanthology.org/2022.acl-long.269.pdf#page=1",
+        "summary": "이 논문은 주의 가중치가 입력과 네트워크 나머지를 연결해 특정 과제를 수행하도록 학습된다고 본다.",
+        "proof_sha256": "eb2ad09870e3acd94ac2f08959130261a16894268d2c1062ea5e37c96b402b18"
+      },
+      "target": {
+        "work": "W2253795368",
+        "title": "From Softmax to Sparsemax: A Sparse Model of Attention and Multi-Label Classification",
+        "page": "1쪽",
+        "url": "https://arxiv.org/pdf/1602.02068#page=1",
+        "summary": "이 논문은 sparsemax가 백프로퍼게이션으로 학습 가능한 신경망에서 쓰일 수 있다고 말한다.",
+        "proof_sha256": "18f28bca3ab12c9aca0a2643ef9bce19cbed6ea80c7d1f6749a8184b7abf6840"
+      },
+      "review": "원문은 대상 논문의 방법을 언급하며 역전파 가능성을 설명하지만, 그 논문이 주의 가중치를 설명용으로 보거나 입력-네트워크 연결을 설명한다는 주장은 아니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W3212604410",
+        "title": "A General Survey on Attention Mechanisms in Deep Learning",
+        "page": "16쪽",
+        "url": "https://arxiv.org/pdf/2203.14263#page=16",
+        "summary": "해당 조사에서는 attention 가중치가 중요한 특징과 잘 상관되지 않고, attention 분포를 임의의 다른 값으로 바꿔도 같은 출력이 나와 설명으로 해석하기 어렵다고 보고한다.",
+        "proof_sha256": "3daf41565f49eaa57ed6c07650793e1ecfeec71bddd6c5efb2bd8c22c8a054e5"
+      },
+      "target": {
+        "work": "W2968210605",
+        "title": "Attention is not not Explanation",
+        "page": "19쪽",
+        "url": "https://aclanthology.org/D19-1002.pdf#page=9",
+        "summary": "이 논문은 attention이 설명으로 쓰일 수 있는지 여부가 설명가능성의 정의에 달려 있다고 하며, Jain과 Wallace가 가정한 대로 LSTM 분류 과제에서 adversarial 분포를 찾을 수 있지만 그것이 설명적 사용 가능성을 부정하지는 않는다고 말한다.",
+        "proof_sha256": "121079c2d01fa482436fba784278cab97d94d21fda72e26a1abcd48a0618c866"
+      },
+      "review": "원문상 대응은 ‘보완(complements)’로 성립합니다. 왼쪽 원문은 attention 가중치가 중요한 특징과 잘 상관되지 않고, attention을 다른 값으로 바꿔도 출력이 유지되는 ‘adversarial’ 분포가 가능하다고 보고하여, attention을 설명으로 해석하는 데 회의적 근거를 제시합니다. 오른쪽 원문은 attention이 설명인지 여부가 ‘plausible’/‘faithful’ 중 어떤 설명가능성 정의를 택하느냐에 달려 있다고 제한한 뒤, LSTM 분류 과제에서 adversarial 분포가 발견될 수 있다는 점은 인정하면서도 그것이 attention의 설명적 사용 가능성을 곧바로 부정하지는 않는다고 말합니다. 따라서 두 원문은 같은 질문(예측 설명으로서의 attention)에서 한쪽은 문제점을, 다른 쪽은 해석 기준과 범위를 구분해 논의를 좁히는 방식으로 서로를 보완합니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W3212604410",
+        "title": "A General Survey on Attention Mechanisms in Deep Learning",
+        "page": "16쪽",
+        "url": "https://arxiv.org/pdf/2203.14263#page=16",
+        "summary": "이 원문은 어텐션 가중치가 중요한 특징과 잘 상관하지 않고, 적대적 어텐션 분포로도 같은 출력을 유지할 수 있어 해석이 어렵다고 보고한다.",
+        "proof_sha256": "3daf41565f49eaa57ed6c07650793e1ecfeec71bddd6c5efb2bd8c22c8a054e5"
+      },
+      "target": {
+        "work": "W2885396331",
+        "title": "Interpreting Recurrent and Attention-Based Neural Models: a Case Study on Natural Language Inference",
+        "page": "4953쪽",
+        "url": "https://aclanthology.org/D18-1537.pdf#page=2",
+        "summary": "이 원문은 서로 다른 예측을 내는 경우에도 정규화된 어텐션 지도가 상당히 비슷할 수 있으며, 어텐션 시각화만으로는 모델이 왜 그런 결정을 했는지 충분히 보여주지 못한다고 말한다.",
+        "proof_sha256": "0342ebdea0aa9240414fd1043814b46658800af8b88badf1f32edf21218310cb"
+      },
+      "review": "두 원문은 같은 핵심 질문(어텐션 시각화가 예측 이유를 충분히 설명하는가)에 대해 서로 보완적인 근거를 제공합니다. 첫 원문은 어텐션 가중치가 중요한 특징과 잘 상관하지 않으며, 같은 출력이 유지된 채 완전히 다른 ‘adversarial’ 어텐션 분포로 대체될 수 있다고 보고해, 어텐션이 설명으로서 신뢰하기 어렵다는 결론을 지지합니다. 둘째 원문은 서로 다른 결정을 내리더라도 정규화된 어텐션 지도가 ‘fairly similar’할 수 있고, 어텐션 시각화는 모델이 premise와 hypothesis를 어떻게 정렬하는지만 보여준다고 지적해, 어텐션만으로는 결정의 충분한 설명이 되지 않음을 보완적으로 보여줍니다.",
+      "basis": "공통 개념 · 모델 해석, 어텐션, 해석성"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W2987761193",
+        "title": "An Empirical Study of Spatial Attention Mechanisms in Deep Networks",
+        "page": "3쪽",
+        "url": "https://arxiv.org/pdf/1904.05873#page=3",
+        "summary": "고전적인 소프트맥스와 달리 희소한 확률을 출력하고 역전파로 학습 가능한 새로운 주의 메커니즘을 제안하며, NLI 주의 네트워크에서 더 선택적이고 더 압축된 주의 초점을 보인다고 주장한다.",
+        "proof_sha256": "8e33fe344b39d5af0078dea65c00737ebc0a6afff66b627bf8696d3c6323e078"
+      },
+      "target": {
+        "work": "W2253795368",
+        "title": "From Softmax to Sparsemax: A Sparse Model of Attention and Multi-Label Classification",
+        "page": "1쪽",
+        "url": "https://arxiv.org/pdf/1602.02068#page=1",
+        "summary": "NLI 주의 네트워크에서 표준 softmax와 유사한 성능을 얻지만, 더 선택적이고 더 압축된 attention focus를 보인다고 보고한다.",
+        "proof_sha256": "18f28bca3ab12c9aca0a2643ef9bce19cbed6ea80c7d1f6749a8184b7abf6840"
+      },
+      "review": "두 원문은 같은 질문을 서로 다른 방식으로 다룹니다. 첫 문헌은 주의 가중치가 입력 요소의 중요도/출력 설명과 잘 대응한다는 암묵적 전제가 최근 연구에서 의심된다고 명시하여, 주의 가중치로 예측을 설명하는 해석에 대한 회의적 근거를 제공합니다. 둘째 문헌은 NLI 주의 네트워크에서 기존 softmax와 유사한 성능을 얻으면서도 더 선택적이고 더 압축된 attention focus를 보였다고 보고하여, 설명 가능성의 다른 측면—더 희소하고 해석 가능한 주의 분포를 설계할 수 있는지—을 보완합니다.",
+      "basis": "공통 개념 · 대조 비교, 모델 해석, 어텐션"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W3212604410",
+        "title": "A General Survey on Attention Mechanisms in Deep Learning",
+        "page": "16쪽",
+        "url": "https://arxiv.org/pdf/2203.14263#page=16",
+        "summary": "주의 가중치는 중요한 정보와 잘 상관하지 않으며, 반대되는 주의 분포로 바꿔도 모델 출력이 같아 해석이 어렵다는 실험 결과를 제시한다.",
+        "proof_sha256": "3daf41565f49eaa57ed6c07650793e1ecfeec71bddd6c5efb2bd8c22c8a054e5"
+      },
+      "target": {
+        "work": "W2987761193",
+        "title": "An Empirical Study of Spatial Attention Mechanisms in Deep Networks",
+        "page": "3쪽",
+        "url": "https://arxiv.org/pdf/1904.05873#page=3",
+        "summary": "고가중치 입력 요소가 모델 출력의 원인이라는 암묵적 가정이 최근 연구에 의해 의문시되었고, 주의 가중치와 특징 중요도는 잘 상관하지 않으며 반사실적 가중치 구성도 예측을 바꾸지 않는다고 기술한다.",
+        "proof_sha256": "8e33fe344b39d5af0078dea65c00737ebc0a6afff66b627bf8696d3c6323e078"
+      },
+      "review": "두 원문은 같은 쟁점인 ‘주의 가중치가 예측/설명을 정당화하는가’를 다루며, 2번 원문은 NLP 실험에서 주의 가중치가 중요한 특징과 잘 상관하지 않고 적대적(반사실적) 주의 분포로도 출력이 유지된다고 보고한다. 1번 원문은 그 결과를 직접 인용하며 ‘고가중치 입력 요소가 모델 출력의 원인’이라는 암묵적 가정에 최근 연구가 의문을 제기했고, 주의 가중치와 특징 중요도 상관이 낮으며 반사실적 구성도 예측을 바꾸지 않는다고 요약한다. 따라서 1번은 2번의 결론을 보완적으로 재진술하는 관계로 볼 수 있다.",
+      "basis": "공통 개념 · 대조 비교, 모델 해석, 어텐션"
+    },
+    {
+      "kind": "complements",
+      "source": {
+        "work": "W4285175926",
+        "title": "Is Attention Explanation? An Introduction to the Debate",
+        "page": "3890쪽",
+        "url": "https://aclanthology.org/2022.acl-long.269.pdf#page=2",
+        "summary": "해당 문헌은 비독점적 설명 주장에 반대하며, 어텐션 가중치만 바꾸는 실험은 실제로 재학습된 어텐션 기반 모델이 아니므로 그 주장에 대한 반박 근거가 된다.",
+        "proof_sha256": "8adfb15aaf5860cba42c0f8e6adf6bd04a401e40015e2f8af90e42da3088cc62"
+      },
+      "target": {
+        "work": "W3037620288",
+        "title": "BERTology Meets Biology: Interpreting Attention in Protein Language Models",
+        "page": "4쪽",
+        "url": "https://arxiv.org/pdf/2006.15222#page=4",
+        "summary": "해당 문헌은 어텐션 분석이 인과를 세우거나 모델 예측을 설명하려는 것이 아니라, 관련성 중심의 분석이라고 명시한다.",
+        "proof_sha256": "29f0e8e80ea77c6e6d926cbd23dbeb43fb9eadbd345d46f77547751ca45d631f"
+      },
+      "review": "왼쪽 원문은 Jain과 Wallace의 ‘attention cannot be used as a means of explanation’라는 결론과, Wiegreffe와 Pinter가 그중 ‘가중치만 수정하면 실제 attention-based model이 아니다’라는 전제에 반대하며 재학습이 필요하다고 본 점을 함께 보고한다. 오른쪽 원문은 분석이 ‘purely associative’이며 ‘모델 예측을 설명하려는 것’이 아니라고 명시한다. 따라서 두 문장은 모두 attention이 예측 설명의 직접적 근거가 아니라는 한 질문을 다루되, 하나는 그 설명 주장에 대한 반박 논점을, 다른 하나는 설명을 지향하지 않는 분석 범위를 제시하므로 상호보완 관계로 볼 수 있다.",
+      "basis": "공통 개념 · 설명가능성, 어텐션"
+    }
+  ],
+  "new_relations": [
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W7242504572",
+        "title": "Looking Is Not Grounding: Better-Localized Attention Does Not Ensure Grounded VLM Behavior",
+        "page": "제공 PDF 2쪽",
+        "url": "https://arxiv.org/abs/2612.03353",
+        "summary": "본문은 Sarthak Jain과 Byron C. Wallace의 입장인 ‘attention weights가 모델 설명이 되는가’라는 논의를 인용하며, 그들이 attention이 explanation이 아니라고 문제 삼은 관점을 소개한다. 저자들은 이 위치를 관련 연구 맥락에서 직접 언급하고 있으며, 자기들의 독립적 결과를 제시하는 부분은 아니다.",
+        "proof_sha256": "96261e4ae7e517b5a17c5b4cb9c991b689ba91500c23c17259fe12dfc1e4f95e"
+      },
+      "target": {
+        "work": "W2934842096",
+        "title": "Attention is not Explanation",
+        "page": "3543쪽",
+        "url": "https://aclanthology.org/N19-1357.pdf#page=1",
+        "summary": "주의 가중치는 예측의 유의미한 설명이 아니며, 출력과의 연결이 약해 설명으로 취급하면 안 된다.",
+        "proof_sha256": "af43d20c2e2210a52bc9dda00c25e6d568ffa638dadaa79b9f91678097b1c6cb"
+      },
+      "review": "TARGET 0은 주의 가중치가 예측에 대한 의미 있는 설명이 아니며, 특히 출력과의 관계가 약해 해석 수단으로 신뢰할 수 없다는 일반 주장이다. SOURCE는 VLM의 attention 정렬이 좋아져도 grounded 행동을 보장하지 않는다는 별도 주장으로, 설명성 자체를 부정하는 동일 명제가 아니다.",
+      "basis": "직접 인용"
+    },
+    {
+      "kind": "reports",
+      "source": {
+        "work": "W7242504572",
+        "title": "Looking Is Not Grounding: Better-Localized Attention Does Not Ensure Grounded VLM Behavior",
+        "page": "제공 PDF 3쪽",
+        "url": "https://arxiv.org/abs/2612.03353",
+        "summary": "이 논문은 다른 접근들이 주의나 귀속 신호를 최적화에 넣어 더 인간 유사한 주의 지도를 만들고 HINT가 인간 주의와 그래디언트 기반 중요도를 정렬한다고 설명한다.",
+        "proof_sha256": "cf7e03a37e45e12a780c4bfc1a2f3d714ff30dddfd37b03b2ffad37f2840d5df"
+      },
+      "target": {
+        "work": "W2934463783",
+        "title": "Taking a HINT: Leveraging Explanations to Make Vision and Language Models More Grounded",
+        "page": "2쪽",
+        "url": "https://arxiv.org/pdf/1902.03751#page=2",
+        "summary": "이 논문은 명시적 grounding supervision이 더 인간 유사한 attention maps를 만들지만 언어 편향 감소에는 비효과적이라고 주장한다.",
+        "proof_sha256": "83a9095c23f2003cac42e1aeeacc2d341d3f854c8bd5e9eb8069f9bd1773c67d"
+      },
+      "review": "이 논문은 대상 방법을 소개하면서 그 효과를 인간 유사 attention과 편향 감소 문제로 요약해 서술할 뿐, 그 주장에 대해 독자적 평가나 반박을 제시하지 않는다.",
+      "basis": "직접 인용"
+    }
+  ],
+  "regression_note": "별도 실제 모델 시험입니다. v15.2의 당시 주장과 원문을 고정하고 지지 3건을 다시 심사했습니다. 이 시험과 새 연구에서는 같은 쌍이라도 검토한 주장이 다를 수 있습니다. 다른 표현 4건은 실행 계획과 권한을 확인했습니다. 목록 조회만 실제 색인을 호출했고 별도 연구는 저장하지 않았습니다. usage는 호출 횟수입니다.",
+  "former_candidates": [
+    {
+      "source": "W3030406438",
+      "target": "W2934842096",
+      "former": "supports",
+      "result": "hold",
+      "reason": "지지를 제안한 쪽의 근거가 부족합니다. 패러프레이즈의 핵심 취지는 본문과 대체로 맞지만, 본문은 주의 가중치를 직접 조작해도 출력이 유지된다는 실험 결과를 여기서 제시하지 않고, 기존 연구들을 검토해 더 넓은 결론을 도출한다고만 말한다.",
+      "candidate": "dd5c69a38aefe89ec640263fd0c00ff8bff4a1d1026a9a681c78ad7b37d8db7b",
+      "reviews": [
+        {
+          "role": "support_source",
+          "result": {
+            "finding": "이 글은 자연어처리용 신경망 모델의 설명 가능성을 철학적 관점에서 검토하면서, 주의(attention) 기제로 얻은 설명의 취약성에 대한 기존 평가 연구들을 바탕으로 주의층에서 텍스트 데이터에 대한 인과적 설명은 불가능하다고 주장한다.",
+            "own_result": true,
+            "faithful": false,
+            "reason": "패러프레이즈의 핵심 취지는 본문과 대체로 맞지만, 본문은 주의 가중치를 직접 조작해도 출력이 유지된다는 실험 결과를 여기서 제시하지 않고, 기존 연구들을 검토해 더 넓은 결론을 도출한다고만 말한다."
+          },
+          "evidence": "1ac4681d3b05eb2fb627979becc4dc8bbb81e20d5264601739c4e27a8e234dcd",
+          "instruction": "013e6f6cfbf12064ee07851440a01c41f41a658081f3527501d515c06d67d26c"
+        },
+        {
+          "role": "support_target",
+          "result": {
+            "finding": "저자들은 RNN 인코더를 사용하는 텍스트 분류, 질문응답, 자연어 추론 과제에서 표준 어텐션 메커니즘이 예측 설명으로서 기대되는 두 성질, 즉 특징 중요도와의 상관 및 반사실적 어텐션 변화에 따른 예측 변화가 일관되게 나타나지 않음을 보고한다.",
+            "own_result": true,
+            "faithful": true,
+            "reason": "제시문은 표준 어텐션이 예측의 설명이 되려면 기대되는 성질들을 제안하고, 이어서 RNN 인코더를 쓴 텍스트 분류·QA·NLI에서 그 두 성질이 일관되지 않다고 보고한다. 바꿔 말한 내용은 어텐션 가중치가 의미 있는 설명이 아니고 다른 분포도 비슷한 예측을 낼 수 있다는 점으로, 핵심 의미가 맞다."
+          },
+          "evidence": "d573cf60030b59c7c408874e082c8477d2a4f3d4e8900b705a8beee5d9e05e4b",
+          "instruction": "013e6f6cfbf12064ee07851440a01c41f41a658081f3527501d515c06d67d26c"
+        },
+        {
+          "role": "support_direction",
+          "result": {
+            "same_claim": true,
+            "same_direction": true,
+            "attribution": true,
+            "coherent": true,
+            "reason": "둘 다 어텐션이 예측에 대한 정당한 설명을 보장하지 못한다는 같은 좁은 주장에 대해 같은 방향의 근거를 제시한다. 한쪽은 철학적 논증, 다른 쪽은 RNN 기반 실험이지만 결론의 핵심은 일치한다."
+          },
+          "evidence": "9afc9aaf8d39ccfbe369e57ad4ff45c179d9255c4cc9093e12bc81ae18f33f16",
+          "instruction": "0c65089a2b3e49d186084f62437b867e5940b5c7387de41fcdb7ebf789048251"
+        }
+      ]
+    },
+    {
+      "source": "W3021385998",
+      "target": "W2934842096",
+      "former": "supports",
+      "result": "pass",
+      "reason": "두 원문 모두 attention 가중치가 예측을 충실히 설명하지 못할 수 있다는 같은 쟁점을 같은 방향으로 다룬다. SOURCE는 유사한 hidden state에서는 가중치 순열에도 예측이 크게 안 바뀐다고 하고, TARGET도 RNN 인코더 설정에서 counterfactual attention이 일관된 예측 변화를 보이지 않는다고 하므로 서로 양립하며 직접적으로 지지 관계다.",
+      "candidate": "3b3075593a8358feb98a77c0b6a1d75598093aa9045d0bf04f56188094a54919",
+      "reviews": [
+        {
+          "role": "support_source",
+          "result": {
+            "finding": "입력 표현들이 서로 매우 비슷할 때 attention 가중치는 큰 의미가 없고, 가중치를 임의로 섞어도 최종 context vector와 예측이 크게 달라지지 않아 attention 분포가 예측을 충실하게 설명하지 못할 수 있다고 저자들이 주장한다. 또한 LSTM 기반 모델에서 이런 현상이 실제로 나타남을 보인다고 한다.",
+            "own_result": true,
+            "faithful": true,
+            "reason": "패러프레이즈는 입력 표현이 매우 유사할 때 attention 가중치가 덜 의미 있고 무작위로 바꿔도 예측이 크게 변하지 않아 충실한 설명이 아닐 수 있다는 점을 정확히 담고 있다."
+          },
+          "evidence": "5494c61a5df92bdd3ac56499871a3e53d6254e8e39d25b7a194ba7c8b4c3926a",
+          "instruction": "013e6f6cfbf12064ee07851440a01c41f41a658081f3527501d515c06d67d26c"
+        },
+        {
+          "role": "support_target",
+          "result": {
+            "finding": "이 저자들은 RNN 인코더를 쓰는 텍스트 분류, 질문응답, 자연어추론 과제에서 표준 attention 메커니즘이 counterfactual한 attention 가중치에 대해 예측 변화가 따라오거나, 그렇지 않다면 설명으로서 동등하게 타당하다는 성질을 일관되게 보이지 않는다고 보고한다.",
+            "own_result": true,
+            "faithful": true,
+            "reason": "제시문은 표준 attention의 두 성질이 RNN 인코더를 쓰는 텍스트 분류·QA·NLI에서 일관되게 관찰되지 않는다고 직접 보고한다. 파라프레이즈는 그 내용과 대상, 조건을 모두 맞게 옮겼다."
+          },
+          "evidence": "dd8fd801cf56c200725bd121574f6f9208cd02e402348d49e412af6069c772f8",
+          "instruction": "013e6f6cfbf12064ee07851440a01c41f41a658081f3527501d515c06d67d26c"
+        },
+        {
+          "role": "support_direction",
+          "result": {
+            "same_claim": true,
+            "same_direction": true,
+            "attribution": true,
+            "coherent": true,
+            "reason": "두 원문 모두 attention 가중치가 예측을 충실히 설명하지 못할 수 있다는 같은 쟁점을 같은 방향으로 다룬다. SOURCE는 유사한 hidden state에서는 가중치 순열에도 예측이 크게 안 바뀐다고 하고, TARGET도 RNN 인코더 설정에서 counterfactual attention이 일관된 예측 변화를 보이지 않는다고 하므로 서로 양립하며 직접적으로 지지 관계다."
+          },
+          "evidence": "e6b779afc79d2495f7e0cf7e8adfc9d9e50ead8765ad8af7aaad6fd392c24e31",
+          "instruction": "0c65089a2b3e49d186084f62437b867e5940b5c7387de41fcdb7ebf789048251"
+        }
+      ]
+    },
+    {
+      "source": "W7242504572",
+      "target": "W3021385998",
+      "former": "supports",
+      "result": "hold",
+      "reason": "두 논문을 대조한 결과 지지로 볼 수 없습니다. 왼쪽은 VLM의 grounding/attention localization 효과를 말하고, 오른쪽은 LSTM 주의의 faithful explanation 조건을 말해 서로 다른 대상이다. 또한 왼쪽은 가중치 교란에도 성능 변화가 적다는 관찰, 오른쪽은 높은 attention이 더 큰 예측 영향력을 뜻한다는 정의로 방향도 다르다. 리뷰는 왼쪽을 faithful explanation 약화로 쓰는 반면 오른쪽을 그 정의로 보는 데, 둘을 같은 주장처럼 연결해 부정확하다. 지지를 제안한 쪽의 근거가 부족합니다. 지문은 예측이 거의 변하지 않는 무작위화 실험을 말하지 않고, 잘못된 영역으로 주의를 옮겨도 성능이 unchanged라고만 합니다. 또한 ‘faithful explanation’ 여부를 직접 검증한 것은 아닙니다. 비교 대상의 근거가 부족합니다. 이 문단은 attention weight가 곧바로 더 큰 예측 영향력을 뜻한다고 정의하지 않는다. 오히려 은닉표현이 서로 비슷하면 attention이 예측을 충실히 설명하지 못하고, 높은 attention도 중요하지 않은 토큰에 갈 수 있다고 말한다. 따라서 paraphrase의 조건과 방향이 본문과 다",
+      "candidate": "8c86642c394add7e60512bb175da77e0cbe74963abc68a56db020cfa1d26d965",
+      "reviews": [
+        {
+          "role": "support_source",
+          "result": {
+            "finding": "연구 대상은 LLaVA-1.5-7B 같은 VLM의 text-to-image attention과 grounded behavior이며, dense grounding annotation으로 주의 정렬을 감독하는 후속 학습 개입을 가해 주의 локалization을 개선해도 grounded 성능이 일관되게 좋아지지 않고, 오히려 잘못된 영역으로 주의를 유도해도 성능은 그대로여서 더 잘 국소화된 attention map이 더 큰 grounding 능력을 보장하지 않는다는 것을 보였다.",
+            "own_result": true,
+            "faithful": false,
+            "reason": "지문은 예측이 거의 변하지 않는 무작위화 실험을 말하지 않고, 잘못된 영역으로 주의를 옮겨도 성능이 unchanged라고만 합니다. 또한 ‘faithful explanation’ 여부를 직접 검증한 것은 아닙니다."
+          },
+          "evidence": "981fd4acd61df8999c01b40957a7faebb8760eb463abb67dc35305cf1b43d8a2",
+          "instruction": "013e6f6cfbf12064ee07851440a01c41f41a658081f3527501d515c06d67d26c"
+        },
+        {
+          "role": "support_target",
+          "result": {
+            "finding": "저자들은 LSTM 기반 모델에서 주의 분포가 예측을 충실히 설명하지 못하는 이유를 분석하고, 은닉표현들이 서로 매우 비슷하면 주의 가중치가 의미가 약해져 가중치를 임의로 섞어도 최종 예측이 크게 변하지 않으며, 이를 줄이기 위해 표현들을 더 다양하게 만드는 직교화 기법을 제안한다.",
+            "own_result": true,
+            "faithful": false,
+            "reason": "이 문단은 attention weight가 곧바로 더 큰 예측 영향력을 뜻한다고 정의하지 않는다. 오히려 은닉표현이 서로 비슷하면 attention이 예측을 충실히 설명하지 못하고, 높은 attention도 중요하지 않은 토큰에 갈 수 있다고 말한다. 따라서 paraphrase의 조건과 방향이 본문과 다르다."
+          },
+          "evidence": "4c6f7f33fd61502ed943f69d4849f9b8aad50077b9f3778e312bccf2251f895d",
+          "instruction": "013e6f6cfbf12064ee07851440a01c41f41a658081f3527501d515c06d67d26c"
+        },
+        {
+          "role": "support_direction",
+          "result": {
+            "same_claim": false,
+            "same_direction": false,
+            "attribution": false,
+            "coherent": false,
+            "reason": "왼쪽은 VLM의 grounding/attention localization 효과를 말하고, 오른쪽은 LSTM 주의의 faithful explanation 조건을 말해 서로 다른 대상이다. 또한 왼쪽은 가중치 교란에도 성능 변화가 적다는 관찰, 오른쪽은 높은 attention이 더 큰 예측 영향력을 뜻한다는 정의로 방향도 다르다. 리뷰는 왼쪽을 faithful explanation 약화로 쓰는 반면 오른쪽을 그 정의로 보는 데, 둘을 같은 주장처럼 연결해 부정확하다."
+          },
+          "evidence": "3f2568659e7c9fe0f726c43be62ef0e0bbd45c853459490e364067bf5e24f4e8",
+          "instruction": "0c65089a2b3e49d186084f62437b867e5940b5c7387de41fcdb7ebf789048251"
+        }
+      ]
+    }
+  ],
+  "alternative_requests": [
+    {
+      "question": "이 글을 출처로 삼은 최근 연구들을 웹에서 추려서 원문을 확인하고 지금 연 연구에 보태 줘.",
+      "expected": [
+        "research",
+        "citing"
+      ],
+      "steps": [
+        {
+          "op": "research",
+          "mode": "citing",
+          "id": "W2934842096"
+        }
+      ],
+      "tools": [
+        "workspace_intent",
+        "write_todos",
+        "inspect_papers",
+        "commit_steps",
+        "write_todos",
+        "workspace_permission"
+      ],
+      "ok": true,
+      "public_hits": 0,
+      "usage": 7
+    },
+    {
+      "question": "최근 이 논문을 인용한 연구를 인터넷에서 조회해 목록만 보여 줘. 저장은 하지 마.",
+      "expected": [
+        "lookup",
+        "citing"
+      ],
+      "steps": [
+        {
+          "op": "lookup",
+          "scope": "citing"
+        }
+      ],
+      "tools": [
+        "workspace_intent",
+        "write_todos",
+        "commit_steps",
+        "write_todos",
+        "workspace_permission"
+      ],
+      "ok": true,
+      "public_hits": 10,
+      "usage": 7
+    },
+    {
+      "question": "검색이나 위키 추가는 하지 말고, 내 연구 기준 설정만 열어 줘.",
+      "expected": [
+        "panel",
+        "profile"
+      ],
+      "steps": [
+        {
+          "op": "panel",
+          "name": "profile"
+        }
+      ],
+      "tools": [
+        "workspace_intent",
+        "write_todos",
+        "commit_steps",
+        "write_todos",
+        "workspace_coverage"
+      ],
+      "ok": true,
+      "public_hits": 0,
+      "usage": 6
+    },
+    {
+      "question": "이 연구와 주제가 비슷한 외부 논문을 온라인으로 수집해서 읽은 뒤 지금 위키를 갱신해 줘. 직접 인용이 없어도 돼.",
+      "expected": [
+        "research",
+        "discover"
+      ],
+      "steps": [
+        {
+          "op": "research",
+          "mode": "discover"
+        }
+      ],
+      "tools": [
+        "workspace_intent",
+        "write_todos",
+        "commit_steps",
+        "write_todos",
+        "workspace_permission"
+      ],
+      "ok": true,
+      "public_hits": 0,
+      "usage": 6
+    }
+  ],
+  "duplicate": "맨 마지막 reuse는 최초와 같은 논문, 질문, 범위로 시작해 저장된 첫 판본을 연 사건입니다. 추가 모델 호출은 없습니다. 확장판도 연구 기록에 남습니다.",
+  "trace_source": "앱에서 내려받은 실행 기록에서 반복 진행 이벤트와 로컬 실행 ID를 제외했습니다. 시각은 UTC입니다.",
+  "events": [
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T05:24:17.361+00:00",
+      "input_sha256": "8d115005993f7309d092b1794b5e416885ab4ecf06dc26fd4d36735fe621d1a7",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "start"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T05:26:51.993+00:00",
+      "called": "2026-12-21T05:24:28.607+00:00",
+      "ok": true,
+      "result": "e8c7ae8c1f38059f190c9a7c3b430652bc3f14e407facb10e21c168f02240805",
+      "role": "master",
+      "stage": "master",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T05:26:51.993+00:00",
+      "called": "2026-12-21T05:24:30.186+00:00",
+      "ok": true,
+      "result": "5072841a94dae3797e9cc3114806e3dbc83dbed81de5599424e59a1093c1dd0c",
+      "role": "master",
+      "stage": "master",
+      "tool": "set_ontology"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T05:26:51.993+00:00",
+      "called": "2026-12-21T05:24:31.719+00:00",
+      "ok": true,
+      "result": "2c6ae15b7535bd4a8582ff0f9f494568fc1c74cb28a95b12eadd1773f041f5e2",
+      "role": "master",
+      "stage": "master",
+      "tool": "write_todos"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "3543쪽",
+        "3551쪽"
+      ],
+      "at": "2026-12-21T05:26:51.994+00:00",
+      "result": "0a26bf7cdf2131fcdc5f932c150634eddc1eded4b2e0297b9305ee3b6363d2af",
+      "tool": "verify_reader",
+      "work": "W2934842096"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4953쪽",
+        "4954쪽"
+      ],
+      "at": "2026-12-21T05:26:51.995+00:00",
+      "result": "940e9b63c3feb48b9c5c2396221c3c96369f1a87f164b636001abcb06e6e70a9",
+      "tool": "verify_reader",
+      "work": "W2885396331"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "8쪽"
+      ],
+      "at": "2026-12-21T05:26:51.995+00:00",
+      "result": "c90bdc830e4777d6d718310c935618d8d5ca56c10d9e734db4f4f4e2f7896597",
+      "tool": "verify_reader",
+      "work": "W1514535095"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "4쪽"
+      ],
+      "at": "2026-12-21T05:26:51.995+00:00",
+      "result": "654d8bde2e54796e74c88644f7354862090227463dd60f7400e2f65b30a731fa",
+      "tool": "verify_reader",
+      "work": "W2517259736"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "8쪽"
+      ],
+      "at": "2026-12-21T05:26:51.996+00:00",
+      "result": "f39564653697173d9407756fe34fcac53f7bff143f7532cc1dd1664d7d298e7e",
+      "tool": "verify_reader",
+      "work": "W2253795368"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "2쪽"
+      ],
+      "at": "2026-12-21T05:26:51.996+00:00",
+      "result": "e7525e25f51772f12991e08cdc9520f570f013754fb9ccb51c33e37d607dd194",
+      "tool": "verify_reader",
+      "work": "W2551396370"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "2쪽"
+      ],
+      "at": "2026-12-21T05:26:51.997+00:00",
+      "result": "9bdc870a10f1753a5df6ebb463c639f6c57487d4b5d4c19cdae56f281fce4dca",
+      "tool": "verify_reader",
+      "work": "W2586050494"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "11쪽",
+        "19쪽"
+      ],
+      "at": "2026-12-21T05:26:51.997+00:00",
+      "result": "4f688854572d604ff25b41d64b27285aa53d5d78039621e905ffb80bd7cc4aa1",
+      "tool": "verify_reader",
+      "work": "W2968210605"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "23쪽",
+        "24쪽",
+        "25쪽"
+      ],
+      "at": "2026-12-21T05:26:51.997+00:00",
+      "result": "bd82718e722e37dcd83ad27e7be3c69d5305f348bdfb06827b9aaaf299a79f13",
+      "tool": "verify_reader",
+      "work": "W2941531368"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "2쪽",
+        "16쪽",
+        "16쪽"
+      ],
+      "at": "2026-12-21T05:26:51.998+00:00",
+      "result": "08261db9d40a1d5f0b0dc3d2bc18e0e107477a05905e11892b2d88131e0ab006",
+      "tool": "verify_reader",
+      "work": "W3212604410"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "3쪽"
+      ],
+      "at": "2026-12-21T05:26:51.998+00:00",
+      "result": "d2cc99d34eaee2f158cb7fbc65ca4cbcd86a4b9c66d4b8c623c679ff9f539d4f",
+      "tool": "verify_reader",
+      "work": "W2987761193"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4쪽",
+        "8쪽"
+      ],
+      "at": "2026-12-21T05:26:51.998+00:00",
+      "result": "069989c6b4fc6fa404237b2be9fd7e460c0a3d0e358c8da49dd1f93fc7301d34",
+      "tool": "verify_reader",
+      "work": "W3037620288"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4190쪽",
+        "4194쪽"
+      ],
+      "at": "2026-12-21T05:26:51.999+00:00",
+      "result": "3ca0adc611f81ff9e0ed14147d1cf301c6bffe4491c3940f935a4bdfd928f3a0",
+      "tool": "verify_reader",
+      "work": "W3022265721"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1780쪽",
+        "1786쪽"
+      ],
+      "at": "2026-12-21T05:26:51.999+00:00",
+      "result": "afb6e9df13b7c10d46e48e07203cf0279505d5aa73ab6fdcf87c0c064d956231",
+      "tool": "verify_reader",
+      "work": "W3030406438"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "129쪽",
+        "136쪽"
+      ],
+      "at": "2026-12-21T05:26:51.999+00:00",
+      "result": "3eb0e89469a3466eeb4396f591aa47e1ad99b0768f525a1083bb9284589fc90b",
+      "tool": "verify_reader",
+      "work": "W3157182824"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "3890쪽",
+        "3890쪽"
+      ],
+      "at": "2026-12-21T05:26:52.000+00:00",
+      "result": "ec9a41dc9c6d052bb095524116490f5fbf760d556060ae6ff9a3b9a37ef585ac",
+      "tool": "verify_reader",
+      "work": "W4285175926"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "4207쪽",
+        "4210쪽"
+      ],
+      "at": "2026-12-21T05:26:52.000+00:00",
+      "result": "a29038cd74061e975db91168e01467fda9a46e8eb53082d64da3a50752e7960f",
+      "tool": "verify_reader",
+      "work": "W3021385998"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.000+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "b9e7d0a06b8312bf9f72fd18018ff3ed00d6e246b1b7b8cca626d780b7582282",
+      "source": "W2934842096",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.001+00:00",
+      "guard": null,
+      "kind": "contrasts",
+      "reason": "",
+      "result": "02300fda77344bfb0b6f1de5e30fa742a6a48e6cb41377ff54f2dee444f14553",
+      "source": "W2934842096",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.001+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "89597550c5795ac38ef1cb991f7b63ab3d9cb408113e0b5028b52cff89d0703b",
+      "source": "W2934842096",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.002+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "40ef6dbf35bd94d6c5db9348e67c38e916cfccc7825529cad7b85354fe16337c",
+      "source": "W2934842096",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.002+00:00",
+      "guard": null,
+      "kind": "contrasts",
+      "reason": "",
+      "result": "c461ee48b8afc22df53961ee26a75467eec415cadfd4510eff1907beaf8d597f",
+      "source": "W2934842096",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.003+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "669de93f73759eb4aab066c429a20c4b384773d11660c876501f8cb434f6a801",
+      "source": "W2934842096",
+      "target": "W2586050494"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.003+00:00",
+      "guard": "unassessed",
+      "kind": "refutes",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "e2931d34263dc0fa1fed0be30bf28d0983ea22723f2efcb7cdb58d5b35f0abaf",
+      "source": "W2968210605",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.003+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "74d4a33d1470f5ab08a823da1f3c6ef9a346ef1537dd46828bbbd9f2f64ad45f",
+      "source": "W2941531368",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.004+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "f9462affff899b8addfa21e3a557d88739c228c12c023929516a6e84e64b50f2",
+      "source": "W3212604410",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.004+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "69f4f16e61e7df4cc9f80beac585b4c5acca687a6ae2fc3c2347453ed962d50b",
+      "source": "W2987761193",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.005+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "dafc7ea7f4412d18b97eb38ff74f62cdec095838976986cd9921e4742774fe60",
+      "source": "W3037620288",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.005+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "5dc3e52576a548312d7d58ec6e4bb6c7dab98f4fbdfff5ca49e50ebbe041796f",
+      "source": "W3022265721",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.005+00:00",
+      "guard": "pass",
+      "kind": "supports",
+      "reason": "둘 다 어텐션 가중치가 예측에 대한 의미 있는 설명을 제공하지 못한다는 같은 결론을 지지하며, 하나는 이를 철학적으로 해석하고 다른 하나는 실험적으로 확인해 방향도 일치합니다.",
+      "result": "45d627ac9c02382af5740eb659dc07db3f6dad319de3a7e86a8d9ba781f75a5a",
+      "source": "W3030406438",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.006+00:00",
+      "guard": "hold",
+      "kind": "unresolved",
+      "reason": "지지를 제안한 쪽의 근거가 부족합니다. 주어진 문장은 attention이 설명가능성을 보장하지 않는다는 선행연구를 언급한 뒤, SHA-RNN의 attention 패턴을 조사해 볼 가치가 있다고 말한다. 요약은 이 내용을 그대로 반영한다.",
+      "result": "a28f93c714f6a95bfa5c9d33605c37c7a4979553160cf0d25a501bdf409aab8a",
+      "source": "W3157182824",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.006+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "071f507db00bd60c49d1042a9bbbea070f25922670dc36c257aa7c6d965b29e0",
+      "source": "W4285175926",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.006+00:00",
+      "guard": "pass",
+      "kind": "supports",
+      "reason": "둘 다 주의 가중치가 예측을 충실히 설명하지 못할 수 있다는 동일한 주장에 대해, 한쪽은 유사한 은닉표현이라는 조건을, 다른 쪽은 여러 NLP 과제의 실험 결과를 제시한다. 주장의 방향도 모두 부정적 결론으로 일치하며, 서로의 저자·방법을 혼동한 흔적도 없다.",
+      "result": "15ba515cd5f79b2a12500b57608b7c27378593b2a68bfd97afef636a344ad931",
+      "source": "W3021385998",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.007+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "dc9d8b0166c86f5267e623ef4aed13e976ad60f9215dc1f54026229e061f8a63",
+      "source": "W2987761193",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.007+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "56f0e90f36bb87fdfe51f3264fd288c3d04575cb138f748a4a0172449f4c6cf2",
+      "source": "W2517259736",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.008+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "ae6de382757177f47e19e942a1567ee04c4d4f7804a526e95b3a139640d00222",
+      "source": "W2253795368",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.008+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "e5e457345a70ec83b82511e41f928e6b2ac544511a3ad6f0c47cd83ff41657af",
+      "source": "W2586050494",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.008+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "8842110d7fe0d03cfda6aa9641aca53589059fdc4a03385c850addd31586350c",
+      "source": "W2968210605",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.009+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "d25fd210ecd488e1c07da75f61ba350d03aa2c967c0af58be1c11029fa495cf8",
+      "source": "W3212604410",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.009+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "d2ff9ffedb1435828fd4801b2fd515b4635ef7a051a78ea73d607f326c6439e2",
+      "source": "W2987761193",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.009+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "a00f94c5b1e263ade740f510857053dda6af32c59a5e32a06ada1fcc85f6fd4c",
+      "source": "W3022265721",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.010+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "73f39e7c7bc385ca3d67a3804c1f049c632478508c971d6d8cfdf7a725ca013a",
+      "source": "W4285175926",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.010+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "f0be7fd63d1775a12487c7dff8960b23042113cd63fdc7ed96d8e819d0971aa8",
+      "source": "W2517259736",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.010+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "4cd3a3cef029c4ebe826dc67ed9da107e1f0f983dcd2d33e754df4715897ad5c",
+      "source": "W2941531368",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.011+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "e51a2a226f3d053cd665631cb6e2ad2bb12e1460d971a3d52de221a7e90133ab",
+      "source": "W4285175926",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.011+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "41ccf8566e62766f2b8b9455a0487d9ab6bff2d908eaf8bc4b6e50e3a47c7981",
+      "source": "W3021385998",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.011+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "8de38ec3baa2ca7c74b58e016fffcf4f9243132c34a96c51d0669501975bb3a2",
+      "source": "W3212604410",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.012+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "a86459e29d8132775a90ae9cabdb1b591d6f53300dd37063a84d7778017df63c",
+      "source": "W3212604410",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.012+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "4908b810710ace5661f2f4dd3eead05a0ad4e7e1c9d863e79d4f6052b2931b98",
+      "source": "W3037620288",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.013+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "17c3cadcaa2bc29f7fd45e4bc6f02c99c5741f9925ec51039cd22b09b4bdb27e",
+      "source": "W3022265721",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.013+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "bab3e837ac81c8273e44bb66b31a86574c5fa1cfb49d6bed5e97d54fe3619ad3",
+      "source": "W4285175926",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.014+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "22e636609a35d28e22030adb700715a71682bf45bc7175a96a8ac8a344cd75a9",
+      "source": "W3021385998",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.014+00:00",
+      "guard": null,
+      "kind": "qualifies",
+      "reason": "",
+      "result": "f22e394c0f7aead03e2ed1c69a1d1a95a6d8107ef166d96b06a8406510679027",
+      "source": "W3212604410",
+      "target": "W2941531368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.014+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "6deec661902da4465b3de08a4b894d35ec3bf23e24bb08df2eab55c6a7fafc23",
+      "source": "W4285175926",
+      "target": "W2941531368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.015+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "75e1e8f5073d96516ade87e027f6614be0a015917af9a0c976448af789f0886e",
+      "source": "W2941531368",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.015+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "852230abec97344d0061588c77735d09a617519668e156aebd26aa02dba3fc2b",
+      "source": "W3212604410",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.015+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "14c3a56c70e14e5d2cd1dfe63a384cfc77e98df3ab1abc8488383c5c8587fd82",
+      "source": "W3037620288",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.016+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "97498df4253b2cc2a21dccab869817d5ab26a05c0d649ae2ad9dbdcf6796c53d",
+      "source": "W4285175926",
+      "target": "W3022265721"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.016+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "117457a7658a58aea04c72ababff2cc9bd678985023bea8bb39d2a1d9c3c0865",
+      "source": "W4285175926",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.016+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "12937c79f630766e81b663e7ba4c59049370a291463dff674e7e047429291af3",
+      "source": "W4285175926",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.017+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "6cb08a00f098466bccdd774c024d2a07621d4f38bea838b7c21fad40dbbf1c32",
+      "source": "W3212604410",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.017+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "01b960d28265ebd51bec41535d6cb3b72d350dd006293a360f9ba9b2650dd0d3",
+      "source": "W2885396331",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.017+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "e505b5056be7a27455146990731670f2b19a906c37dc87236588c843be02843f",
+      "source": "W2885396331",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.018+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "45163f537f63e607aadd386ce42bdfc9bcb6568cf69b1ab7a4ae94ec12f5577b",
+      "source": "W3021385998",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.018+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "29854c6cee60dd1441f5eacb04c905d104df4d3767673ee10c464bacd4f987c0",
+      "source": "W3212604410",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.018+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "529f67badba8dd6270c9bc4e0135ee2204bdb39c4db750c5b5234d09dcf7d4c0",
+      "source": "W2586050494",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.019+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "e5726e79ff485a67c77a825d5a4993e7c16b84456c91477bdfa65a4e00aba424",
+      "source": "W2987761193",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.019+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "821a9386ab3a5323b90cf2186baf56e5649a388edb16955d46dc0b100f86e85a",
+      "source": "W3022265721",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.020+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "ccacd57171059eec42b7630a08510182e3ebd67ef797c06ec350aa73786b09a1",
+      "source": "W2253795368",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.020+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "f1a69faff1177610c6d337e5912298e210b1993336182be31b7cbf9d4333e8b5",
+      "source": "W2987761193",
+      "target": "W2586050494"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.020+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "db634c46121b55f585e55d2ed79efe48bbd11f8d9b61aec61bab03126605666c",
+      "source": "W3030406438",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.021+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "a4e95fe02fa300331131afda591d91c9884554acc97fa70bc596b94b44109b99",
+      "source": "W2941531368",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.021+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c408eaad5f7572816c1d8cc929bdcd4138188f5a037f15a7e4b18c673f35253e",
+      "source": "W2941531368",
+      "target": "W3037620288"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.021+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "2991ed3a3a9409f0deca54c7fba7845963e8c13c19d8b993e4491e3b0b5d7e8c",
+      "source": "W2941531368",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.022+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "f2b2867f45f7103a02fe5311c7e90f80b8a526205fc7441069630e2640383e1e",
+      "source": "W3212604410",
+      "target": "W2987761193"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.023+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "405308a542f067e4b3aba1620e5b67c07f1f9c1f3f53dd1564d657dcdeea7410",
+      "source": "W3037620288",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.023+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "b541b05152bafecebcdf2ef037fd1bfd01ecbcea7408db9edbdfa7b72a463d93",
+      "source": "W3022265721",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.023+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "7bd917cefaeca4108d77ddd23b41d9752b1db51490b4364a1d463b2553e2a3ea",
+      "source": "W3030406438",
+      "target": "W3021385998"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.024+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "b68b182fb0bdefc102778514c441c54f29eee857490338a978d4cb47b767504d",
+      "source": "W3157182824",
+      "target": "W2987761193"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.024+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "ae8a08f8e5db41137f3811821a89ee91cdda2cf3e85b4b8c3bb029f01bd1ce7d",
+      "source": "W2941531368",
+      "target": "W3157182824"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.024+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "ec13f7f4fe65142ef414de4bf33d459c829316339d6ab501ae43ce82e8d36dd8",
+      "source": "W4285175926",
+      "target": "W3212604410"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.025+00:00",
+      "guard": "unassessed",
+      "kind": "complements",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "87d3ef62141ac200021266215ccaafac0c559160c3d90aab00f95962c7e50588",
+      "source": "W4285175926",
+      "target": "W3037620288"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:26:52.025+00:00",
+      "guard": null,
+      "kind": "contrasts",
+      "reason": "",
+      "result": "5b986f6add2abc7a3e76360b527bd51f69d7315ba98656ebff53e52c7564a649",
+      "source": "W3021385998",
+      "target": "W2885396331"
+    },
+    {
+      "action": "published",
+      "at": "2026-12-21T05:26:52.030+00:00",
+      "new_readings": 17,
+      "papers": 18,
+      "study": "e1485a09a7287e7281819287cee1b8c3200400b1cc18d917e758fbb859175cf7"
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T05:34:23.919+00:00",
+      "input_sha256": "5803f9e0f0884d6740a06d79ac8ce7996ca54b8a520bfe482767268be7386e1c",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "chat"
+    },
+    {
+      "action": "chat_plan",
+      "at": "2026-12-21T05:34:40.540+00:00",
+      "modes": [
+        "citing"
+      ],
+      "operations": [
+        "research"
+      ],
+      "tools": [
+        "workspace_intent",
+        "write_todos",
+        "browse_history",
+        "preview_studies",
+        "inspect_papers",
+        "commit_steps",
+        "write_todos",
+        "workspace_coverage",
+        "workspace_coverage",
+        "workspace_permission"
+      ]
+    },
+    {
+      "action": "scope_checked",
+      "at": "2026-12-21T05:34:40.669+00:00",
+      "input_sha256": "5803f9e0f0884d6740a06d79ac8ce7996ca54b8a520bfe482767268be7386e1c",
+      "limit_usd": 5,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "purpose": "citing"
+    },
+    {
+      "action": "dispatch",
+      "at": "2026-12-21T05:34:51.445+00:00",
+      "found": 30,
+      "intent": "discover",
+      "selected": [
+        "W7242504572",
+        "W7247812058",
+        "W7248879189"
+      ],
+      "tools": [
+        "write_todos",
+        "scan_recent",
+        "prioritize",
+        "write_todos"
+      ]
+    },
+    {
+      "action": "candidate",
+      "at": "2026-12-21T05:34:57.813+00:00",
+      "decision": "admit",
+      "pdf_sha256": "93debf62f01910bafcac628e1791561621d296a1d57c5a189f88b97874b1496f",
+      "work": "W7242504572"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "called": "2026-12-21T05:35:09.537+00:00",
+      "ok": true,
+      "result": "f55383156810c0e73a76cc04bba6a3a9f1a7616ce2eadfdd5a91ae8e8de99d5b",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "called": "2026-12-21T05:35:11.267+00:00",
+      "ok": true,
+      "result": "c4ebded7f1df5eff8c569517635edc3511ed10ce87955671b5f60883b835bd7d",
+      "role": "master",
+      "stage": "selection",
+      "tool": "plan_branch"
+    },
+    {
+      "action": "agent_tool",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "called": "2026-12-21T05:35:12.658+00:00",
+      "ok": true,
+      "result": "f17c9e33459568b795bbacedae80e19584228b37caf533c991ce214d8e9391e3",
+      "role": "master",
+      "stage": "selection",
+      "tool": "write_todos"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "제공 PDF 1쪽",
+        "제공 PDF 8쪽"
+      ],
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "result": "a5577756caac4204173ff685829e304973faef6ea658edcef6f8f989e8de9dfc",
+      "tool": "verify_reader",
+      "work": "W7242504572"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "1쪽",
+        "5쪽"
+      ],
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "result": "937bd4b5445921e9ba34e145b89bc971e003178b14723da722f1704388d8a259",
+      "tool": "verify_reader",
+      "work": "W4415966298"
+    },
+    {
+      "action": "verified_read",
+      "anchors": [
+        "2쪽",
+        "5쪽"
+      ],
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "result": "e8f37b0ff25c5a05b030f97b043cf43677291cae1ba61ac922872d33d1aa2518",
+      "tool": "verify_reader",
+      "work": "W2934463783"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "4dddc787681737b839f61c8576e1ffc23ef877e01b0128b63854d5741c54ea79",
+      "source": "W7242504572",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "guard": null,
+      "kind": "reports",
+      "reason": "",
+      "result": "8beb931f70debf79f1ef9b29bb8bbb5629f213a0e0a27b560eacfd3e96e68b96",
+      "source": "W7242504572",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "b916ff451284e340276bf411e617ee8db4a95805aec19479c9c8d3d4ee98934a",
+      "source": "W7242504572",
+      "target": "W4415966298"
+    },
+    {
+      "accepted": true,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.385+00:00",
+      "guard": "unassessed",
+      "kind": "reports",
+      "reason": "자동 대조 대상 지표가 없어 독립 검토 판정을 유지합니다.",
+      "result": "534ebe85dd8a425feadf26f929e0d5482af2fd4e9acb7a46e8275f7e375a2bbf",
+      "source": "W7242504572",
+      "target": "W2934463783"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.400+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "a73a43d08a005d3af1ac62228a486ad904da1984ec1438c21fcc3e305305e05d",
+      "source": "W4415966298",
+      "target": "W2968210605"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.400+00:00",
+      "guard": "hold",
+      "kind": "unresolved",
+      "reason": "두 논문을 대조한 결과 지지로 볼 수 없습니다. 왼쪽은 VLM의 시각 attention과 정답성의 괴리를, 오른쪽은 NLP에서 attention의 설명력 부재를 다뤄 서로 다른 구성개념이다. 다만 둘 다 attention을 예측의 의미 있는 설명으로 보기 어렵다는 같은 방향의 결론을 지지하므로 방향성은 같다. 지지를 제안",
+      "result": "c55a49c0cbb0296442546488d23b493e25cef0f40f97524d376cd9c85f1277f9",
+      "source": "W4415966298",
+      "target": "W2934842096"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.400+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "09f5dfafd48a24a160f3f59cf416aa8b6415a7a93652590616c58e07b300f39d",
+      "source": "W2934842096",
+      "target": "W2934463783"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.401+00:00",
+      "guard": null,
+      "kind": "refutes",
+      "reason": "",
+      "result": "ed911f7faa399184a5abf3b9d5407534ed94510cc2276af0c406e8df0f7bf6fc",
+      "source": "W3021385998",
+      "target": "W2934463783"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.401+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "b8cb04087cdbc300cab94fa14a4c2d96da19b13666109cafe6edd80bef309aab",
+      "source": "W3022265721",
+      "target": "W2934463783"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0925a4dcf068be08672d0cf61bec78526b11000d8ca336272d975e8a1c8e8c54",
+      "source": "W2934463783",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "refutes",
+      "reason": "",
+      "result": "241b08a78e678e32089c4f8f270fb0ef48df90f3ffca0862fd79ff3314dcb1e7",
+      "source": "W4415966298",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0798c993b3cbdc2c98def027634d62da3eecce88586519e9b803ff9e123fef1a",
+      "source": "W3157182824",
+      "target": "W2934463783"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "764cb184d6561a9fea383acbd3ef9aaec1d788d77f2959de037a8f7f213efb33",
+      "source": "W4415966298",
+      "target": "W4285175926"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "c37b21c509d3df47957f47cddcc4ce722884e3d008bfacea2b6aa24c7a7c769d",
+      "source": "W4285175926",
+      "target": "W2934463783"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "901ffb13c0d409b17d452344ba9a979ce5a02dd25d7c70bdd2e56a4189631076",
+      "source": "W7242504572",
+      "target": "W3030406438"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "0f27ee000d1051e533068df79a49c7b81de6de4d93ae64a0bd017bc92d878615",
+      "source": "W7242504572",
+      "target": "W3037620288"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.402+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "7c04c4abc9fbf625081c82ad4289e7227b4b06967493d021d5d7d43cc58dbb13",
+      "source": "W7242504572",
+      "target": "W2885396331"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "complements",
+      "reason": "",
+      "result": "23179b19ac9d7dd3b9442f8b8af0f90ec455884557a3a1b234fba290fb93fca7",
+      "source": "W7242504572",
+      "target": "W1514535095"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "bd17391a21563e7046da9df269089f1b762df44ad8637ce082599d354eac6ef6",
+      "source": "W7242504572",
+      "target": "W2517259736"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "1b09b710620e87529af22bd3c811d03fdb36fa8a0b8414aab42d409c3734d4c6",
+      "source": "W7242504572",
+      "target": "W2253795368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "1ef70c6f37edb92223f203d4b4dce4e060c4049602b45f4b51d5bcf52526eb57",
+      "source": "W7242504572",
+      "target": "W2551396370"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "3a7f60152f4e6a5f3b66d6d5cc7c5f6e08f417c8e8d8c3bf4e95ad501a847664",
+      "source": "W7242504572",
+      "target": "W2586050494"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "qualifies",
+      "reason": "",
+      "result": "daced42d4934b925f3695c6257a1de817b1399fd0bca3dabcefe567ca3cacbaf",
+      "source": "W7242504572",
+      "target": "W2941531368"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "75411b07a39e2f7c926162f25dbd02ea7d891a6c973dbeefb4c7807fe22fa0ab",
+      "source": "W7242504572",
+      "target": "W3212604410"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "supports",
+      "reason": "",
+      "result": "4a27bf6b44705f3a43e49598d72aba7280b401946619d77e9a801fa2addf09c7",
+      "source": "W7242504572",
+      "target": "W2987761193"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "contrasts",
+      "reason": "",
+      "result": "07c83c7bfda3699abe2eb18b26a45afce4fd057140ec9d362cf65c09550a4499",
+      "source": "W7242504572",
+      "target": "W3022265721"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "e43fc14660862e98754a01e8c923b94daa6eaa910b8b27328b57203ce522e9e1",
+      "source": "W7242504572",
+      "target": "W3157182824"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "edb9be7fdc7ec29a976de7440705d29d9fa6c7494ad1d0934678addefa914709",
+      "source": "W7242504572",
+      "target": "W4285175926"
+    },
+    {
+      "accepted": false,
+      "action": "comparison",
+      "at": "2026-12-21T05:36:44.405+00:00",
+      "guard": null,
+      "kind": "unresolved",
+      "reason": "",
+      "result": "1c0593e63c8522678ecb3d84f16c737754eeb1ea8765f43c889f21df3d905a81",
+      "source": "W7242504572",
+      "target": "W3021385998"
+    },
+    {
+      "action": "published",
+      "at": "2026-12-21T05:36:44.418+00:00",
+      "new_readings": 3,
+      "papers": 28,
+      "study": "9b48c6cc56be6f2e7362db319733075dbc1c72cbd5dfba71f2d8399dc0bc867f"
+    },
+    {
+      "action": "reuse",
+      "at": "2026-12-21T05:37:52.360+00:00",
+      "input_sha256": "8d115005993f7309d092b1794b5e416885ab4ecf06dc26fd4d36735fe621d1a7"
+    }
+  ],
+  "video_sha256": "28b0ed65c9167b19ca56f32ae62b4cd80efc7b431fed8899ccdb14b4d4c03b8a"
+}

@@ -181,3 +181,142 @@ class Workspace(unittest.TestCase):
             plan=self.invoke(drive)
         self.assertTrue(search.call_args.kwargs["citing"])
         self.assertEqual(plan["steps"],[dict(op="lookup",scope="citing",hits=[])])
+
+    def run_turn(self,message,goal,proposals,*,state=None,display=None,route="delegate",reference="seed",
+                 permission=None,reviews=(),other_record=False,single=False):
+        """Script model outputs, not user phrase matching. Exercise the actual tool boundaries."""
+        actions=list(proposals)
+        reviews=iter(reviews)
+        inspected=[]
+        def worker(model,role,prompt,payload,schema):
+            inspected.append((role,payload))
+            if role=="workspace_intent":
+                self.assertEqual(payload["latest"],message)
+                self.assertIn(goal,schema["properties"]["evidence"]["enum"])
+                return dict(route=route,evidence=goal,reference=reference,other_record=other_record,
+                            single_evidence_action=single),{}
+            if role=="workspace_coverage":
+                self.assertEqual(payload["request"],message)
+                self.assertNotIn("evidence_goal",payload)
+                return dict(correction=next(reviews)),{}
+            self.assertEqual(role,"workspace_permission")
+            self.assertEqual(payload["latest"],message)
+            self.assertNotIn("evidence_goal",payload)
+            self.assertIsNotNone(permission)
+            return permission,{}
+        def drive(model,s,role,context,methods,permissions,**kwargs):
+            self.assertEqual(permissions(s,role),{"write_todos"})
+            s["plans"].append([{}])
+            tools={f.__name__:f for f in methods}
+            if single:
+                self.assertEqual(json.loads(context["steps_json"]),[workspace.EVIDENCE_ACTIONS[goal]])
+                self.assertEqual(permissions(s,role),{"commit_steps"})
+            elif goal!="none":
+                self.assertEqual(context["evidence_goal"]["action"],workspace.EVIDENCE_ACTIONS[goal])
+                if not other_record:
+                    self.assertNotIn("browse_history",permissions(s,role))
+            if other_record:
+                tools["browse_history"]("")
+                tools["preview_studies"](["S1"])
+            while actions:
+                self.assertIn("commit_steps",permissions(s,role))
+                value=tools["commit_steps"](json.dumps(actions.pop(0)),"요청 실행")
+                if actions:
+                    self.assertIn("error",value)
+                    self.assertFalse(s["results"])
+                else:
+                    self.assertTrue(value.get("validated"),value)
+            self.assertEqual(permissions(s,role),{"write_todos"})
+        def preview(refs,edition):
+            return dict(fixture(),run="past")
+        history=lambda:[dict(run="past",title="Synthetic A",seed="W1",notes=1,papers=2,
+                             at="2026",editions=1,catalog=[["W1","Synthetic A"]])]
+        with patch.object(workspace,"graph",drive),patch.object(workspace.wiki_provider,"structured",worker):
+            result=workspace.plan(None,state or fixture(),dict(question=message,display=display or {}),
+                                  history,preview,lambda:None,{})
+        return result,inspected
+
+    def test_required_evidence_action_overrides_panel_and_incomplete_display_shortcuts(self):
+        for route in ("delegate","map","history","seed_evidence"):
+            with self.subTest(route=route):
+                plan,calls=self.run_turn(
+                    "이번 연구를 인용한 후속작을 외부에서 찾아 검토한 원문을 기존 위키에 반영해 줘.",
+                    "add_citing",[[dict(op="panel",name="profile")],[dict(op="research",mode="discover")],
+                                  [dict(op="research",mode="citing")]],route=route,permission=dict(authorization="citing"))
+                self.assertEqual(plan["steps"],[dict(op="research",mode="citing",run="example")])
+                self.assertEqual(plan["runs"],[])
+                self.assertEqual([k for k,_ in calls],["workspace_intent","workspace_permission"])
+
+    def test_compound_request_cannot_drop_research_or_use_the_wrong_selected_paper(self):
+        tree=dict(op="map",layout="tree")
+        plan,calls=self.run_turn(
+            "Find relevant public studies on the selected paper, add them here, then switch to a tree.",
+            "add_related",[[tree],[dict(op="research",mode="discover"),tree],
+                           [dict(op="research",mode="discover",id="W2"),tree]],reference="selection",
+            display={"selected":"W2"},permission=dict(authorization="discover"),reviews=[""])
+        self.assertEqual(plan["steps"],[dict(op="research",mode="discover",run="example",id="W2"),tree])
+        self.assertEqual(calls[0][1]["ui"]["selected"],"W2")
+        self.assertTrue(calls[-1][1]["selected_target"])
+        self.assertEqual(calls[-1][1]["public_target"],"Study B")
+
+    def test_independent_coverage_catches_profile_even_when_first_classifier_misses_request(self):
+        plan,calls=self.run_turn(
+            "Search online for citing studies and integrate their full texts into this research.",
+            "none",[[dict(op="panel",name="profile")],[dict(op="research",mode="citing")]],
+            reviews=["This needs a citing expansion, not preferences."],permission=dict(authorization="citing"))
+        self.assertEqual([k for k,_ in calls],["workspace_intent","workspace_coverage","workspace_permission"])
+        self.assertEqual(plan["steps"][0]["mode"],"citing")
+        self.assertTrue(calls[-1][1]["current_edition"])
+
+    def test_negated_or_quoted_addition_is_not_permission(self):
+        for message in ("'인용 논문을 검색하고 위키에 넣어 줘'가 무슨 뜻인가요?",
+                        "새 논문을 검색하거나 내 기록에 반영하지 마세요."):
+            result,_=self.run_turn(message,"add_citing",[[dict(op="research",mode="citing")]],
+                                   permission=dict(authorization="deny"))
+            self.assertEqual(result["steps"][0]["op"],"ask")
+            self.assertFalse(result["runs"])
+
+    def test_lookup_only_cannot_be_upgraded_to_writing(self):
+        with patch("nexus_resume.wiki_master.recent",return_value=[]) as recent:
+            result,_=self.run_turn("피인용 목록만 외부에서 확인해 줘. 저장은 하지 마.","list_citing",
+                                   [[dict(op="research",mode="citing")],[dict(op="lookup",scope="citing")]],
+                                   permission=dict(allow=True))
+            self.assertEqual(result["steps"],[dict(op="lookup",scope="citing",hits=[])])
+            self.assertTrue(recent.call_args.kwargs["citing"])
+
+    def test_unnecessary_detours_require_independent_coverage_and_permission(self):
+        with patch("nexus_resume.wiki_master.recent",return_value=[]) as recent:
+            result,calls=self.run_turn("Find recent citing works, list only.","list_citing",
+                        [[dict(op="ask",text="어느 문헌인가요?")]],single=True,reviews=[""],permission=dict(allow=True))
+            self.assertEqual(result["steps"],[dict(op="lookup",scope="citing",hits=[])])
+            self.assertEqual([r for r,_ in calls],["workspace_intent","workspace_coverage","workspace_permission"])
+            recent.assert_called_once()
+        result,_=self.run_turn("Do not add any publications.","add_related",
+                   [[dict(op="panel",name="profile")]],single=True,reviews=[""],permission=dict(authorization="deny"))
+        self.assertEqual(result["steps"][0]["op"],"ask")
+        plan,calls=self.run_turn("Only if the sample is large enough.","add_citing",
+                   [[dict(op="ask",text="기준은?")]]*2,single=True,reviews=["missing threshold"]*2)
+        self.assertEqual(plan["steps"][0]["op"],"ask")
+        self.assertNotIn("workspace_permission",[r for r,_ in calls])
+
+    def test_read_only_display_and_retry_exhaustion_cannot_issue_write(self):
+        for state in (dict(fixture(),run=None),dict(fixture(),studies=[dict(title="one"),dict(title="two")])):
+            plan,calls=self.run_turn("관련 문헌을 찾아서 추가해 줘.","add_related",
+                                     [[dict(op="research",mode="discover")]]*3,state=state)
+            self.assertEqual(plan["steps"][0]["op"],"ask")
+            self.assertFalse(plan["runs"])
+            self.assertEqual(len(calls),1)
+
+    def test_other_record_can_be_selected_but_must_be_previewed_and_checked(self):
+        result,calls=self.run_turn("저장한 Synthetic A의 미독 원문을 이어서 읽어 줘.","read_unread",
+                                   [[dict(op="research",mode="continue")]],other_record=True,
+                                   permission=dict(allow=True),reviews=[""])
+        self.assertEqual(result["runs"],["past"])
+        self.assertEqual(result["steps"][0]["run"],"past")
+        self.assertFalse(calls[-1][1]["current_edition"])
+
+    def test_legitimate_preference_panel_needs_no_research_approval(self):
+        action=dict(op="panel",name="profile")
+        plan,calls=self.run_turn("저장한 연구 기준을 볼래.","none",[[action]],reviews=[""])
+        self.assertEqual(plan["steps"],[action])
+        self.assertEqual([k for k,_ in calls],["workspace_intent","workspace_coverage"])
