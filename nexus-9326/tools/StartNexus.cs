@@ -107,6 +107,7 @@ internal sealed class LocalServer : IDisposable
 
 internal sealed class StudioWindow : Form
 {
+    private readonly Panel surface = new Panel();
     private readonly LocalServer server;
     private readonly EventWaitHandle reopen;
     private readonly Label state = new Label(), detail = new Label(), address = new Label();
@@ -125,40 +126,51 @@ internal sealed class StudioWindow : Form
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
-        MaximizeBox = false; ShowIcon = false; DoubleBuffered = true;
+        MaximizeBox = false; ShowIcon = false;
         BackColor = Color.FromArgb(15,19,31); ForeColor = Color.White;
         ClientSize = new Size(450,260);
+        // Give the entire client area an opaque child surface, even between controls.
+        surface.Dock = DockStyle.Fill;
+        surface.BackColor = BackColor;
+        Controls.Add(surface);
+        var logo = new PictureBox();
+        logo.BackColor = BackColor;
+        logo.SetBounds(22,20,42,42);
+        logo.Paint += PaintLogo;
+        surface.Controls.Add(logo);
         var title = new Label();
-        AddLabel(title, "N E X U S     /     논문 연구실", 72,26,11,true,mint);
+        AddLabel(title, "N E X U S     /     논문 지도", 72,26,11,true,mint);
         AddLabel(state, "연구실을 준비하고 있습니다", 26,75,15,true,ForeColor);
         AddLabel(detail, "로컬 서버를 시작한 후 브라우저가 열립니다.",26,112,10,false,Color.FromArgb(194,205,225));
         AddLabel(address,"",26,145,10,false,mint);
+        address.Visible = false;
         progress.SetBounds(26,156,398,5);
         progress.Style = ProgressBarStyle.Marquee;
-        progress.MarqueeAnimationSpeed = 25; Controls.Add(progress);
+        progress.MarqueeAnimationSpeed = 25; surface.Controls.Add(progress);
         open.SetBounds(26,190,398,44);
         open.Font = new Font("Malgun Gothic",10,FontStyle.Bold);
         open.FlatStyle = FlatStyle.Flat; open.FlatAppearance.BorderSize = 0;
         open.BackColor = mint; open.ForeColor = BackColor;
         open.Text = "연결 중"; open.Enabled = false; open.Cursor = Cursors.Hand;
         open.Click += delegate { if (failed) Close(); else OpenBrowser(); };
-        Controls.Add(open); AcceptButton = open;
+        surface.Controls.Add(open); AcceptButton = open;
         tick.Interval = 250;
         tick.Tick += CheckServer;
-        Shown += delegate { tick.Start(); };
+        Shown += delegate { surface.Refresh(); tick.Start(); };
         FormClosed += delegate { tick.Dispose(); };
     }
 
-    protected override void OnPaint(PaintEventArgs e)
+    private void PaintLogo(object sender, PaintEventArgs e)
     {
-        base.OnPaint(e);
+        var size = ((Control)sender).ClientSize;
         var g = e.Graphics;
+        g.Clear(BackColor);
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        g.ScaleTransform(ClientSize.Width / 450f,ClientSize.Height / 260f);
+        g.ScaleTransform(size.Width / 42f,size.Height / 42f);
         using (var pen = new Pen(mint,1.7f))
         using (var brush = new SolidBrush(mint))
         {
-            var nodes = new[]{new Point(29,32),new Point(49,26),new Point(56,46),new Point(38,54)};
+            var nodes = new[]{new Point(7,12),new Point(27,6),new Point(34,26),new Point(16,34)};
             g.DrawPolygon(pen,nodes); g.DrawLine(pen,nodes[0],nodes[2]);
             foreach (var p in nodes) g.FillEllipse(brush,p.X-3,p.Y-3,6,6);
         }
@@ -168,7 +180,7 @@ internal sealed class StudioWindow : Form
     {
         c.SetBounds(x,y,424-x,34); c.Text = text;
         c.Font = new Font("Malgun Gothic",size,bold ? FontStyle.Bold : FontStyle.Regular);
-        c.ForeColor = color; Controls.Add(c);
+        c.ForeColor = color; c.BackColor = BackColor; surface.Controls.Add(c);
     }
 
     private void CheckServer(object sender,EventArgs args)
@@ -184,14 +196,16 @@ internal sealed class StudioWindow : Form
             failed = true; connected = false; tick.Stop();
             state.Text = "연구실에 연결할 수 없습니다";
             detail.Text = "모든 파일을 쓰기 가능한 폴더에 풀고 다시 실행하세요.";
-            address.Text = ""; progress.Visible = false; open.Text = "닫기"; open.Enabled = true;
+            address.Visible = false; progress.Visible = false; open.Text = "닫기"; open.Enabled = true;
         }
         else if (!connected && server.Ready && server.Address != null)
         {
             connected = true; progress.Visible = false; open.Enabled = true;
-            state.Text = "논문 연구실이 열렸습니다";
-            detail.Text = "연구 중에는 이 창을 열어 두세요. 최소화해도 됩니다.";
-            address.Text = server.Address; open.Text = "브라우저에서 다시 열기";
+            state.Text = "논문 연구실 실행 중";
+            detail.Text = "이 창을 닫으면 연구가 종료됩니다. 최소화해 두세요.";
+            address.Text = "이 컴퓨터의 주소   " + server.Address;
+            address.Visible = true; open.Text = "브라우저에서 다시 열기";
+            surface.Refresh();
             OpenBrowser();
         }
     }
