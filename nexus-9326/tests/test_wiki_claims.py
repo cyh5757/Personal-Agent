@@ -18,6 +18,16 @@ def pair(left,right,claim,*,source_claim=None,target_claim=None):
 
 
 class ClaimChecks(unittest.TestCase):
+    def test_support_requires_the_same_reported_direction_in_both_sources(self):
+        for left,right,claim in (
+            ("Training time increased.", "Training time decreased.", "학습 시간이 줄었다."),
+            ("BLEU is used as evaluation metric.", "BLEU increased by 3.", "번역 성능이 향상됐다."),
+            ("Latency is measured.", "Latency fell.", "추론 지연이 줄었다.")):
+            row,docs=pair(left,right,claim)
+            self.assertEqual(wiki_claims.check(row,docs)["outcome"],"hold")
+        row,docs=pair("Training time was reduced.", "Training time decreased.", "학습 시간이 줄었다.")
+        self.assertEqual(wiki_claims.check(row,docs)["outcome"],"pass")
+
     def test_parallel_data_and_better_translation_do_not_measure_training_time(self):
         row,docs=pair("BLEU improved on a parallel corpus.",
                       "BLEU improved and training time decreased with parallelization.",
