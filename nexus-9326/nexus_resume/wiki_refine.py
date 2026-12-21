@@ -50,5 +50,5 @@ def refine(model,topic,previous,a,b,docs):
                     source_point=p["left"] if p["left"]<100 else 0,target_point=p["right"],
                     expanded_points=_expand(p,request,docs,a,b),proposal=p,rationale=p["rationale"],
                     organizer=organizer,referee=referee,decision=decision,review=reason,accepted=accepted)
-    key=["wider1",provider_id(model),refs,digest(previous)]
+    key=["wider1",provider_id(model),refs,digest(previous),digest([CONTEXT,SKEPTIC])]
     return memorized(key,run,lambda r:verify_comparison(topic,r,a,b,previous["basis"],docs))

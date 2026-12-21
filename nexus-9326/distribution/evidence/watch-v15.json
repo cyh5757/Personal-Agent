@@ -1,0 +1,418 @@
+{
+  "source": "합성 공개 색인 변경 재생 · 외부 호출 없음",
+  "first": {
+    "root": "W1",
+    "enabled": true,
+    "checked": "2026-12-21T00:56:44.791+00:00",
+    "error": "",
+    "baseline": true,
+    "items": [],
+    "busy": false,
+    "events": [
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "enable",
+        "reason": "공개 서지 변경 확인 허용",
+        "root": "W1",
+        "count": 2
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "baseline",
+        "reason": "새 제안 없음",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 0,
+        "receipt": "c938311693bcf4c8b77bca6abf0706d7fc3147943131c7501d1d8d07da2196b9",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      }
+    ],
+    "active": "W1"
+  },
+  "second": {
+    "root": "W1",
+    "enabled": true,
+    "checked": "2026-12-21T00:56:44.791+00:00",
+    "error": "",
+    "baseline": true,
+    "items": [
+      {
+        "work": "W3",
+        "title": "Translation quality",
+        "url": "https://openalex.org/W3",
+        "kind": "citation",
+        "state": "review",
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "reason": "기준 논문을 인용한 새 서지입니다. 원문과 논증은 검토 전입니다.",
+        "proof": {
+          "field": "referenced_works",
+          "contains": "W1"
+        },
+        "id": "fdd5c39ca825a30ee7742bf7"
+      },
+      {
+        "work": "W2",
+        "title": "공개 대기 문헌",
+        "url": "https://openalex.org/W2",
+        "kind": "open",
+        "state": "review",
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "reason": "공개 접근으로 변경됐습니다. 원문 확보 가능성을 확인하세요.",
+        "proof": {
+          "field": "open_access.is_oa",
+          "before": false,
+          "after": true
+        },
+        "id": "67d0c23a674659a284a6eecb"
+      }
+    ],
+    "busy": false,
+    "events": [
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "enable",
+        "reason": "공개 서지 변경 확인 허용",
+        "root": "W1",
+        "count": 2
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "baseline",
+        "reason": "새 제안 없음",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 0,
+        "receipt": "c938311693bcf4c8b77bca6abf0706d7fc3147943131c7501d1d8d07da2196b9",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "review",
+        "reason": "공개 접근으로 변경됐습니다. 원문 확보 가능성을 확인하세요.",
+        "work": "W2",
+        "kind": "open",
+        "id": "67d0c23a674659a284a6eecb",
+        "proof": {
+          "field": "open_access.is_oa",
+          "before": false,
+          "after": true
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "review",
+        "reason": "기준 논문을 인용한 새 서지입니다. 원문과 논증은 검토 전입니다.",
+        "work": "W3",
+        "kind": "citation",
+        "id": "fdd5c39ca825a30ee7742bf7",
+        "proof": {
+          "field": "referenced_works",
+          "contains": "W1"
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "poll",
+        "reason": "변화 2건 검토 제안",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 2,
+        "receipt": "43c88d7c7ceda343bee9050b4761bb74591a698779cf7e06ef7cb4805cf35d37",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": [
+          [
+            "W4",
+            "관심 주제 불일치"
+          ]
+        ]
+      }
+    ],
+    "active": "W1"
+  },
+  "repeated": {
+    "root": "W1",
+    "enabled": true,
+    "checked": "2026-12-21T00:56:44.807+00:00",
+    "error": "",
+    "baseline": true,
+    "items": [],
+    "busy": false,
+    "events": [
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "enable",
+        "reason": "공개 서지 변경 확인 허용",
+        "root": "W1",
+        "count": 2
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "baseline",
+        "reason": "새 제안 없음",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 0,
+        "receipt": "c938311693bcf4c8b77bca6abf0706d7fc3147943131c7501d1d8d07da2196b9",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "review",
+        "reason": "공개 접근으로 변경됐습니다. 원문 확보 가능성을 확인하세요.",
+        "work": "W2",
+        "kind": "open",
+        "id": "67d0c23a674659a284a6eecb",
+        "proof": {
+          "field": "open_access.is_oa",
+          "before": false,
+          "after": true
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "review",
+        "reason": "기준 논문을 인용한 새 서지입니다. 원문과 논증은 검토 전입니다.",
+        "work": "W3",
+        "kind": "citation",
+        "id": "fdd5c39ca825a30ee7742bf7",
+        "proof": {
+          "field": "referenced_works",
+          "contains": "W1"
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "poll",
+        "reason": "변화 2건 검토 제안",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 2,
+        "receipt": "43c88d7c7ceda343bee9050b4761bb74591a698779cf7e06ef7cb4805cf35d37",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": [
+          [
+            "W4",
+            "관심 주제 불일치"
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-21T00:56:44.803+00:00",
+        "action": "reject",
+        "reason": "검토 거절",
+        "id": "fdd5c39ca825a30ee7742bf7",
+        "work": "W3",
+        "kind": "citation"
+      },
+      {
+        "at": "2026-12-21T00:56:44.805+00:00",
+        "action": "resolve",
+        "reason": "검토 완료",
+        "id": "67d0c23a674659a284a6eecb",
+        "work": "W2",
+        "kind": "open"
+      },
+      {
+        "at": "2026-12-21T00:56:44.807+00:00",
+        "action": "poll",
+        "reason": "새 제안 없음",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 2,
+        "receipt": "43c88d7c7ceda343bee9050b4761bb74591a698779cf7e06ef7cb4805cf35d37",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      }
+    ],
+    "active": "W1"
+  },
+  "final": {
+    "root": "W1",
+    "enabled": true,
+    "checked": "2026-12-21T00:56:44.809+00:00",
+    "error": "",
+    "baseline": true,
+    "items": [
+      {
+        "work": "W5",
+        "title": "Correction to: 기준 논문",
+        "url": "https://openalex.org/W5",
+        "kind": "correction",
+        "state": "review",
+        "at": "2026-12-21T00:56:44.809+00:00",
+        "reason": "기준 논문 제목과 인용이 일치하는 정정 공지 후보입니다. 수정 범위는 원문 확인이 필요합니다.",
+        "proof": {
+          "field": "referenced_works",
+          "contains": "W1",
+          "matched_title": "기준 논문"
+        },
+        "id": "5ab41f86b7d6250ee1b38eab"
+      },
+      {
+        "work": "W1",
+        "title": "기준 논문",
+        "url": "https://openalex.org/W1",
+        "kind": "retraction",
+        "state": "review",
+        "at": "2026-12-21T00:56:44.809+00:00",
+        "reason": "철회 표시가 확인됐습니다. 기존 근거를 다시 검토하세요.",
+        "proof": {
+          "field": "is_retracted",
+          "before": false,
+          "after": true
+        },
+        "id": "a1ac379d6a21872cc8f68825"
+      }
+    ],
+    "busy": false,
+    "events": [
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "enable",
+        "reason": "공개 서지 변경 확인 허용",
+        "root": "W1",
+        "count": 2
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "baseline",
+        "reason": "새 제안 없음",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 0,
+        "receipt": "c938311693bcf4c8b77bca6abf0706d7fc3147943131c7501d1d8d07da2196b9",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "review",
+        "reason": "공개 접근으로 변경됐습니다. 원문 확보 가능성을 확인하세요.",
+        "work": "W2",
+        "kind": "open",
+        "id": "67d0c23a674659a284a6eecb",
+        "proof": {
+          "field": "open_access.is_oa",
+          "before": false,
+          "after": true
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "review",
+        "reason": "기준 논문을 인용한 새 서지입니다. 원문과 논증은 검토 전입니다.",
+        "work": "W3",
+        "kind": "citation",
+        "id": "fdd5c39ca825a30ee7742bf7",
+        "proof": {
+          "field": "referenced_works",
+          "contains": "W1"
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.791+00:00",
+        "action": "poll",
+        "reason": "변화 2건 검토 제안",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 2,
+        "receipt": "43c88d7c7ceda343bee9050b4761bb74591a698779cf7e06ef7cb4805cf35d37",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": [
+          [
+            "W4",
+            "관심 주제 불일치"
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-21T00:56:44.803+00:00",
+        "action": "reject",
+        "reason": "검토 거절",
+        "id": "fdd5c39ca825a30ee7742bf7",
+        "work": "W3",
+        "kind": "citation"
+      },
+      {
+        "at": "2026-12-21T00:56:44.805+00:00",
+        "action": "resolve",
+        "reason": "검토 완료",
+        "id": "67d0c23a674659a284a6eecb",
+        "work": "W2",
+        "kind": "open"
+      },
+      {
+        "at": "2026-12-21T00:56:44.807+00:00",
+        "action": "poll",
+        "reason": "새 제안 없음",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 2,
+        "receipt": "43c88d7c7ceda343bee9050b4761bb74591a698779cf7e06ef7cb4805cf35d37",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      },
+      {
+        "at": "2026-12-21T00:56:44.809+00:00",
+        "action": "review",
+        "reason": "철회 표시가 확인됐습니다. 기존 근거를 다시 검토하세요.",
+        "work": "W1",
+        "kind": "retraction",
+        "id": "a1ac379d6a21872cc8f68825",
+        "proof": {
+          "field": "is_retracted",
+          "before": false,
+          "after": true
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.809+00:00",
+        "action": "review",
+        "reason": "기준 논문 제목과 인용이 일치하는 정정 공지 후보입니다. 수정 범위는 원문 확인이 필요합니다.",
+        "work": "W5",
+        "kind": "correction",
+        "id": "5ab41f86b7d6250ee1b38eab",
+        "proof": {
+          "field": "referenced_works",
+          "contains": "W1",
+          "matched_title": "기준 논문"
+        }
+      },
+      {
+        "at": "2026-12-21T00:56:44.809+00:00",
+        "action": "poll",
+        "reason": "변화 2건 검토 제안",
+        "tool": "OpenAlex",
+        "target": "W1",
+        "checked": 2,
+        "sampled": 3,
+        "receipt": "737cc95aba36f229aabb35c4315e8f65517e8039c09b5aba8732e1b46ba04eff",
+        "goal": "번역 품질",
+        "direct": false,
+        "held": []
+      }
+    ],
+    "active": "W1"
+  }
+}

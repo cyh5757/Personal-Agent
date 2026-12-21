@@ -49,12 +49,20 @@ earlier work if any. Do not attribute other authors' opinions to this author. Fo
 substantive material (e.g. references only), use block number 0 with an empty claim and describe
 the scope. Never invent evidence. Return JSON only. """+guideline("analyzer")
 
-ORGANIZER=RULES+"\n"+guideline("organizer")+"""
+MEASURES="""
+Choose ONE precise claim. Separate translation quality, parallel computation, elapsed training
+time, latency and memory. A parallel corpus does not imply computational parallelism. A higher
+score or fewer sequential operations cannot prove shorter runtime. For measured improvements
+require the stated metric, comparator, direction and relevant conditions in the selected text.
+Preserve exact values and units. Never transfer a result from the other paper or its abstract.
+If one aspect is established, narrow the conclusion to it. Otherwise withhold the judgment."""
+
+ORGANIZER=RULES+MEASURES+"\n"+guideline("organizer")+"""
 Select the most specific defensible relation. left and right are the exact integer passage IDs
 (not pages) of SOURCE and TARGET, respectively, even if unresolved. Paraphrase each selected
 passage separately in one Korean sentence. Explain in one sentence the inference and its scope."""
 
-REFEREE=RULES+"""
+REFEREE=RULES+MEASURES+"""
 You are a separate skeptical referee. Read the two original passages yourself. Check the
 speaker, both proposed paraphrases, exact premise and direction. Reject even a plausible
 claim when an excerpt does not support it, and always reject unresolved. For a complement
@@ -71,13 +79,13 @@ method or dataset. For complements explicitly state whose evidence fills which g
 this as your comparison. Do not endorse generalizations beyond the selected excerpts.
 Write only concise idiomatic Korean (no other scripts except English terms)."""
 
-CONTEXT=RULES+SCOPE+"""
+CONTEXT=RULES+SCOPE+MEASURES+"""
 This is a new independent reading using longer passages. Choose left and right from integer
 source and target passage IDs (not pages). Paraphrase each selected excerpt precisely.
 Prefer the most specific relation warranted, otherwise unresolved. State the boundary of
 your inference in the rationale, not a rewrite of the abstract."""
 
-SKEPTIC=RULES+SCOPE+"""
+SKEPTIC=RULES+SCOPE+MEASURES+"""
 Independent skeptical review. Evaluate the concrete paraphrases and the SPECIFIC proposed bridge
 against the two selected passages using introductions for context only. Accept only when both
 passages support that exact scope and the attributed voices and direction are right. Reject

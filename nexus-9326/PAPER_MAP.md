@@ -1,6 +1,10 @@
 # NEXUS Paper Map
 
-[Windows x64 실행본 다운로드 · v14](releases/meto_NEXUS_Paper_Map_9326_v14.zip) · [10쪽 사용 안내](distribution/guide.pdf) · [출처와 라이선스](THIRD_PARTY_NOTICES.md) · [공개 위키 목차](demo/wiki/_index.md)
+[Windows x64 실행본 · v15 검증판](releases/meto_NEXUS_Paper_Map_9326_v15.zip) · [10쪽 사용 안내](distribution/guide.pdf) · [v15 실행 기록](distribution/evidence/v15.md) · [실행 방법](distribution/QUICKSTART.md)
+
+**대회 제출본은 [v14](releases/meto_NEXUS_Paper_Map_9326_v14.zip)입니다.** [v14 OpenAI 실행 기록](distribution/evidence/live-v14.md)과 v15 검증을 구분했습니다. v15는 저장 원문 재검토와 OpenAlex 조회, 목표 변경과 거절을 검증했습니다. 새 OpenAI 조사는 API 잔액 소진으로 중지돼 재제출을 보류했습니다.
+
+[출처와 라이선스](THIRD_PARTY_NOTICES.md) · [공개 위키 목차](demo/wiki/_index.md)
 
 압축을 모두 풀고 **Start NEXUS.exe**를 실행합니다. 처음에는 **예시 위키**와 실행 기록을 키 없이 열어볼 수 있습니다. ZIP에 포함된 `START.html`에서는 실행 안내, 발표 영상과 연구 사례를 볼 수 있습니다.
 
@@ -43,6 +47,16 @@ python -m nexus_resume.wiki --verify demo
 ```
 
 화면 상태와 명령 목록은 [wiki_workspace.py](nexus_resume/wiki_workspace.py), 실행과 중단 처리는 [wiki_web.py](nexus_resume/wiki_web.py), 시각화는 [wiki_live.html](nexus_resume/wiki_live.html)에 있습니다.
+
+## v15 검증판
+
+ZIP의 `START.html → v15 검증 사례 열기`에서 키 없이 같은 PDF에 대한 제안과 보류, 거절, 표 V 대조, 공개 색인 변화를 확인합니다. 새 연구나 연구 채팅은 본인의 OpenAI 키와 전송 승인이 필요합니다. Google Drive의 공개 링크나 데스크톱 OAuth 연결로 파일 한 편을 첨부할 수 있습니다. 로그인과 파일 전송은 모의 시험까지 진행했습니다.
+
+- [지표 재검토](nexus_resume/wiki_claims.py)와 [목표 판단](nexus_resume/wiki_radar.py)은 저장한 구절과 보고서의 한계를 확인합니다.
+- [공개 색인 감지](nexus_resume/wiki_watch.py)는 동의한 한 연구만 조회합니다. [합성 입력으로 검증한 변경](distribution/evidence/watch-v15.json)과 [실제 OpenAlex 조회](distribution/evidence/field-v15.json)를 구분했습니다.
+- [실행 기록](nexus_resume/wiki_trail.py)과 [Drive 첨부](nexus_resume/wiki_drive.py)를 추가했습니다. Google Cloud의 데스크톱 앱 설정은 각 사용자가 관리합니다.
+
+`meto_NEXUS_Paper_Map_9326_v15.zip`은 49,444,799바이트입니다. SHA-256 `d2cb8294ce1b49858e16b7127c1c649c16351d78a044b8705f9fc592fc91a21e`
 
 ## v14 제출 파일 확인
 

@@ -21,6 +21,9 @@ distribution/REVIEW.html text eol=lf
 distribution/evidence/live-v14.json text eol=crlf
 distribution/evidence/live-v14.md text eol=lf
 distribution/*.pdf binary
+distribution/CHECK.html text eol=lf
+distribution/evidence/*-v15.json text eol=lf
+distribution/evidence/v15.md text eol=lf
 REBUILD.md text eol=crlf
 THIRD_PARTY_NOTICES.md text eol=crlf
 tools/StartNexus.cs text eol=crlf

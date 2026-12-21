@@ -1,0 +1,18 @@
+{
+  "source": "W4386857706",
+  "target": "W2626778328",
+  "prior": "지지",
+  "current": "판단 유보",
+  "extra_review": "원문 표 별도 확인 · 자동 판정에는 원래 선택 대목만 사용",
+  "url": "https://arxiv.org/pdf/2212.05830#page=8",
+  "pdf_sha256": "1a640f5585a5fc45ea271e76766b67e69d9b6cc4f2ba0a0c3bd7e6002b4b0bf1",
+  "page_sha256": "1680c401679d051d6a3a0da7b8295f1dd6190d88666c6f6aadb913306aec98a8",
+  "table": "V",
+  "task": "En-De TED",
+  "seconds_per_epoch": {
+    "Transformer (sent)": 460,
+    "P-Transformer (sent)": 473,
+    "P-Transformer (doc)": 647
+  },
+  "boundary": "문장과 문서의 단위가 다릅니다. 이 표로 순환 구조를 제거한 인과 효과 또는 총 학습 시간 단축을 입증할 수 없습니다."
+}

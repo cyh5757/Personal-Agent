@@ -1,0 +1,336 @@
+{
+  "version": 15,
+  "source": "공개 연구 판본 두 건을 별도 v15 설치본에서 열어 확인했습니다. 35편 판본은 지표 재검토와 공개 조회, 19편 판본은 개인화 및 거절에 사용했습니다.",
+  "verification": "저장 원문 8편을 대조한 35편 위키 무결성 검사 통과",
+  "history": [
+    {
+      "at": "2026-12-21T00:50:47.586+00:00",
+      "job": "7ae64ca594a84286",
+      "action": "recheck",
+      "run": "web-0ce036fa07b9abed43576223",
+      "tool": "audit_prior",
+      "result": "468882713f8d76a89b2a118f52f422f2c959ee2be010773b1d685b6263c0d4f7",
+      "reviewed": 5,
+      "held": 5
+    },
+    {
+      "at": "2026-12-21T00:50:51.401+00:00",
+      "job": "bbdb89f5cd2e5e70",
+      "action": "watch_enable",
+      "root": "W2626778328"
+    },
+    {
+      "at": "2026-12-21T00:50:56.681+00:00",
+      "job": "a53fae03bb79e59c",
+      "action": "watch_check",
+      "root": "W2626778328"
+    },
+    {
+      "at": "2026-12-21T00:51:03.749+00:00",
+      "job": "b9cd5c51ba64ad65",
+      "action": "watch_disable",
+      "root": "W2626778328"
+    },
+    {
+      "at": "2026-12-21T00:52:43.456+00:00",
+      "job": "60d910222c1d9e8c",
+      "action": "reject",
+      "run": "web-5cab2e6d1788f3def0033411",
+      "work": "W3066373881"
+    }
+  ],
+  "openalex": [
+    {
+      "at": "2026-12-21T00:50:51.401+00:00",
+      "action": "enable",
+      "reason": "공개 서지 변경 확인 허용",
+      "root": "W2626778328",
+      "count": 20
+    },
+    {
+      "at": "2026-12-21T00:50:53.024+00:00",
+      "action": "baseline",
+      "reason": "새 제안 없음",
+      "tool": "OpenAlex",
+      "target": "W2626778328",
+      "checked": 20,
+      "sampled": 15,
+      "receipt": "61f316f618445e2d2b60343cc9efbb3d4621757dd3a7e370c1b939d6e17cd328",
+      "goal": "",
+      "direct": false,
+      "held": []
+    },
+    {
+      "at": "2026-12-21T00:50:57.595+00:00",
+      "action": "poll",
+      "reason": "새 제안 없음",
+      "tool": "OpenAlex",
+      "target": "W2626778328",
+      "checked": 20,
+      "sampled": 15,
+      "receipt": "61f316f618445e2d2b60343cc9efbb3d4621757dd3a7e370c1b939d6e17cd328",
+      "goal": "",
+      "direct": false,
+      "held": []
+    },
+    {
+      "at": "2026-12-21T00:51:03.747+00:00",
+      "action": "disable",
+      "reason": "조회 중단",
+      "root": "W2626778328"
+    }
+  ],
+  "profile": [
+    {
+      "at": "2026-12-21T00:52:38.853+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "후속 연구로서 번역 성능 향상은 보여주지만, 순환 제거와 병렬성의 근거 자체가 아니라 깊이 확장 가능성을 다룬다.",
+      "metric": "",
+      "goal": "",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:38.951+00:00",
+      "action": "profile",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:38.951+00:00",
+      "action": "assess",
+      "previous": "review",
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인",
+      "metric": "번역 성능",
+      "goal": "번역 성능",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:40.077+00:00",
+      "action": "profile",
+      "goal": "훈련 과정의 병렬 처리 효율",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:40.078+00:00",
+      "action": "assess",
+      "previous": "review",
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "hold",
+      "reason": "적용 한계에 해당합니다. 학습 병렬성 자체의 실험 근거는 없음",
+      "metric": "학습 병렬성",
+      "goal": "훈련 과정의 병렬 처리 효율",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:41.221+00:00",
+      "action": "profile",
+      "goal": "번역 품질",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:41.222+00:00",
+      "action": "assess",
+      "previous": "hold",
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "review",
+      "reason": "깊은 Transformer가 번역 성능을 얼마나 더 올렸는지 확인",
+      "metric": "번역 성능",
+      "goal": "번역 품질",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:43.455+00:00",
+      "action": "reject",
+      "root": "W2626778328",
+      "work": "W3066373881"
+    },
+    {
+      "at": "2026-12-21T00:52:43.457+00:00",
+      "action": "assess",
+      "previous": null,
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "reject",
+      "reason": "사용자가 편입을 거절했습니다.",
+      "metric": "번역 성능",
+      "goal": "번역 품질",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:44.554+00:00",
+      "action": "profile",
+      "goal": "",
+      "direct": false
+    },
+    {
+      "at": "2026-12-21T00:52:44.555+00:00",
+      "action": "assess",
+      "previous": "reject",
+      "root": "W2626778328",
+      "work": "W3066373881",
+      "title": "Very Deep Transformers for Neural Machine Translation",
+      "pdf": "b22322f85183751b5fc1521c6212c0bdde87a5a043ccfc1976b11dc15e32927d",
+      "state": "reject",
+      "reason": "사용자가 편입을 거절했습니다.",
+      "metric": "",
+      "goal": "",
+      "direct": false
+    }
+  ],
+  "profile_inputs": [
+    "번역 성능",
+    "훈련 과정의 병렬 처리 효율",
+    "번역 품질",
+    "번역 품질",
+    "거절",
+    "기준 초기화"
+  ],
+  "openai": {
+    "success": false,
+    "http": 429,
+    "code": "credit_balance_exhausted",
+    "phase": "classify",
+    "diagnosis": "실제 연결 진단. 새 연구는 발행하지 않았습니다.",
+    "attempts": [
+      {
+        "at": "2026-12-21T00:43:26.197+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "scope_checked",
+        "purpose": "start",
+        "parent": null,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "limit_usd": 2,
+        "input_sha256": "88641fa637cde3e0a2514f88e166bf12224e299f4ac5724d10ddf6798f1024ec"
+      },
+      {
+        "at": "2026-12-21T00:43:26.197+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "stage",
+        "phase": "upload",
+        "label": "arXiv 원문 요청"
+      },
+      {
+        "at": "2026-12-21T00:43:27.582+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "stage",
+        "phase": "upload",
+        "label": "원문 표와 그림 확인"
+      },
+      {
+        "at": "2026-12-21T00:43:35.630+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "stage",
+        "phase": "resolve",
+        "label": "기준 논문 확인"
+      },
+      {
+        "at": "2026-12-21T00:43:40.682+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "stage",
+        "phase": "resolve",
+        "label": "기준 논문 확인"
+      },
+      {
+        "at": "2026-12-21T00:43:40.686+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "stage",
+        "phase": "classify",
+        "label": "연구 범주 설계"
+      },
+      {
+        "at": "2026-12-21T00:43:43.194+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "stage",
+        "phase": "classify",
+        "label": "연구 중지"
+      },
+      {
+        "at": "2026-12-21T00:43:43.194+00:00",
+        "job": "ce605161d997c7a1",
+        "action": "error",
+        "phase": "classify",
+        "run": null,
+        "label": "연구 중지"
+      },
+      {
+        "at": "2026-12-21T00:44:35.695+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "scope_checked",
+        "purpose": "start",
+        "parent": null,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "limit_usd": 2,
+        "input_sha256": "88641fa637cde3e0a2514f88e166bf12224e299f4ac5724d10ddf6798f1024ec"
+      },
+      {
+        "at": "2026-12-21T00:44:35.695+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "stage",
+        "phase": "upload",
+        "label": "arXiv 원문 요청"
+      },
+      {
+        "at": "2026-12-21T00:44:36.438+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "stage",
+        "phase": "upload",
+        "label": "원문 표와 그림 확인"
+      },
+      {
+        "at": "2026-12-21T00:44:38.257+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "stage",
+        "phase": "resolve",
+        "label": "기준 논문 확인"
+      },
+      {
+        "at": "2026-12-21T00:44:44.915+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "stage",
+        "phase": "resolve",
+        "label": "기준 논문 확인"
+      },
+      {
+        "at": "2026-12-21T00:44:44.917+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "stage",
+        "phase": "classify",
+        "label": "연구 범주 설계"
+      },
+      {
+        "at": "2026-12-21T00:44:46.472+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "stage",
+        "phase": "classify",
+        "label": "연구 중지"
+      },
+      {
+        "at": "2026-12-21T00:44:46.472+00:00",
+        "job": "8ad0383f7f193357",
+        "action": "error",
+        "phase": "classify",
+        "run": null,
+        "label": "연구 중지"
+      }
+    ]
+  }
+}

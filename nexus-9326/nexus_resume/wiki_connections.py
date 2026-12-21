@@ -149,7 +149,8 @@ def _expand(proposal,request,docs,a,b):
 def compare(model,topic,a,b,docs,basis):
     cited=basis=="직접 인용"
     refs=evidence(topic,a,b,docs,cited)
-    key=["link2",provider_id(model),refs,basis,a["sha256"],b["sha256"]]
+    from .wiki_roles import ORGANIZER,REFEREE
+    key=["link2",provider_id(model),refs,basis,a["sha256"],b["sha256"],digest([ORGANIZER,REFEREE])]
     def create():
         p,organizer=_proposal(model,refs)
         request=_review_input(refs,p)

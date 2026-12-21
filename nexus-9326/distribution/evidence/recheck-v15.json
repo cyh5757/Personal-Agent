@@ -1,0 +1,306 @@
+{
+  "study_sha256": "091f6445e71cfb0099d8595953c232af349fe127c116f2525be8206eb1587470",
+  "reviewed": 5,
+  "held": 5,
+  "results": [
+    {
+      "source": "W2898627924",
+      "target": "W2626778328",
+      "kind": "complements",
+      "pages": {
+        "source": "1쪽",
+        "target": "제공 PDF 6쪽"
+      },
+      "claim_check": {
+        "outcome": "hold",
+        "reason": "지표별 대조에서 판단을 유보했습니다. 번역 성능 · 앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다. / 학습 시간 · 앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다.",
+        "checks": [
+          {
+            "metric": "quality",
+            "label": "번역 성능",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다."
+          },
+          {
+            "metric": "parallelism",
+            "label": "병렬성",
+            "state": "pass",
+            "reason": "선택한 원문에서 해당 지표를 확인했습니다."
+          },
+          {
+            "metric": "training_time",
+            "label": "학습 시간",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다."
+          }
+        ],
+        "proof_sha256": "190179343d9e488ce3e2f3c4bb38af788885c57f8a5ab33f1ef7f3403e7111a9",
+        "observed": {
+          "source": {
+            "page": 1,
+            "span_sha256": "f1e49d02a4f2c44205c03bd1ccfc8824e1084c3468d699f3d17a6e784179aad9",
+            "metrics": [
+              "parallelism"
+            ],
+            "numbers": [],
+            "directions": {
+              "parallelism": []
+            },
+            "absent": []
+          },
+          "target": {
+            "page": 6,
+            "span_sha256": "1ecfb05c3eb30bed307b118b01e123ab1915830f44b4462b05fb06a9c2aa7c67",
+            "metrics": [
+              "parallelism"
+            ],
+            "numbers": [],
+            "directions": {
+              "parallelism": []
+            },
+            "absent": []
+          }
+        }
+      }
+    },
+    {
+      "source": "W4386857706",
+      "target": "W2626778328",
+      "kind": "supports",
+      "pages": {
+        "source": "제공 PDF 2쪽",
+        "target": "제공 PDF 6쪽"
+      },
+      "claim_check": {
+        "outcome": "hold",
+        "reason": "지표별 대조에서 판단을 유보했습니다. 번역 성능 · 앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다. / 병렬성 · 앞 논문의 기존 대조에서 검증되지 않은 항목입니다. · 앞 논문의 선택 대목에 지표 근거가 없습니다. / 학습 시간 · 앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다.",
+        "checks": [
+          {
+            "metric": "quality",
+            "label": "번역 성능",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다."
+          },
+          {
+            "metric": "parallelism",
+            "label": "병렬성",
+            "state": "hold",
+            "reason": "앞 논문의 기존 대조에서 검증되지 않은 항목입니다. · 앞 논문의 선택 대목에 지표 근거가 없습니다."
+          },
+          {
+            "metric": "training_time",
+            "label": "학습 시간",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 선택 대목에 지표 근거가 없습니다."
+          }
+        ],
+        "proof_sha256": "bdebe7bac988c43414c0c9a45fb0a51f9aab6c80df3c15c31f6982a12c24b529",
+        "observed": {
+          "source": {
+            "page": 2,
+            "span_sha256": "d3c314de4308c50d9a82cba7514e66cc195b261ee4c18e0fbc15b2d2cda0b55f",
+            "metrics": [
+              "accuracy"
+            ],
+            "numbers": [
+              "0.5 %",
+              "62.2 %"
+            ],
+            "directions": {
+              "accuracy": []
+            },
+            "absent": []
+          },
+          "target": {
+            "page": 6,
+            "span_sha256": "27f181006ff1481d0ee38a2b1b6a98db84d9a280262fd8be92c056d6271a647e",
+            "metrics": [
+              "parallelism"
+            ],
+            "numbers": [],
+            "directions": {
+              "parallelism": []
+            },
+            "absent": []
+          }
+        }
+      }
+    },
+    {
+      "source": "W4386857706",
+      "target": "W4285121328",
+      "kind": "complements",
+      "pages": {
+        "source": "제공 PDF 11쪽",
+        "target": "3537쪽"
+      },
+      "claim_check": {
+        "outcome": "hold",
+        "reason": "지표별 대조에서 판단을 유보했습니다. 병렬성 · 뒤 논문의 선택 대목에 지표 근거가 없습니다.",
+        "checks": [
+          {
+            "metric": "quality",
+            "label": "번역 성능",
+            "state": "pass",
+            "reason": "선택한 원문에서 해당 지표를 확인했습니다."
+          },
+          {
+            "metric": "parallelism",
+            "label": "병렬성",
+            "state": "hold",
+            "reason": "뒤 논문의 선택 대목에 지표 근거가 없습니다."
+          }
+        ],
+        "proof_sha256": "dd43a8d580e125b95bc00877576caadb7633f5428ca3358546f57ce53ff0e2ed",
+        "observed": {
+          "source": {
+            "page": 11,
+            "span_sha256": "e6238645480482d840012531700aeb8bb4e30664cabed46a1555e7b7ea06afea",
+            "metrics": [
+              "memory"
+            ],
+            "numbers": [],
+            "directions": {
+              "memory": []
+            },
+            "absent": []
+          },
+          "target": {
+            "page": 3537,
+            "span_sha256": "420bbf482feeaea1355c4c1ce0ce7d6e57bb1ab7f735d97c9029e6129f5534f8",
+            "metrics": [
+              "quality"
+            ],
+            "numbers": [],
+            "directions": {
+              "quality": []
+            },
+            "absent": []
+          }
+        }
+      }
+    },
+    {
+      "source": "W4285121328",
+      "target": "W2626778328",
+      "kind": "supports",
+      "pages": {
+        "source": "3537쪽",
+        "target": "제공 PDF 1쪽"
+      },
+      "claim_check": {
+        "outcome": "hold",
+        "reason": "지표별 대조에서 판단을 유보했습니다. 병렬성 · 앞 논문의 선택 대목에 지표 근거가 없습니다. / 학습 시간 · 앞 논문의 선택 대목에 지표 근거가 없습니다.",
+        "checks": [
+          {
+            "metric": "quality",
+            "label": "번역 성능",
+            "state": "pass",
+            "reason": "선택한 원문에서 해당 지표를 확인했습니다."
+          },
+          {
+            "metric": "parallelism",
+            "label": "병렬성",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다."
+          },
+          {
+            "metric": "training_time",
+            "label": "학습 시간",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다."
+          }
+        ],
+        "proof_sha256": "1151fd3d1c183e23119a67f264b246fa0ac5acc7c4f05eb1cafb7957bf5ea2d9",
+        "observed": {
+          "source": {
+            "page": 3537,
+            "span_sha256": "b2f3b46588751b581e1378d3e8c404757ed3bf1eae58f4198e4a28b216a4f395",
+            "metrics": [
+              "quality"
+            ],
+            "numbers": [],
+            "directions": {
+              "quality": []
+            },
+            "absent": []
+          },
+          "target": {
+            "page": 1,
+            "span_sha256": "b9bcafc1c489a8975e430b2abf386634b51b2cb3334ae006db3d5beaa5ecb461",
+            "metrics": [
+              "parallelism",
+              "quality",
+              "training_time"
+            ],
+            "numbers": [
+              "2 bleu",
+              "28.4 bleu",
+              "41.8 bleu"
+            ],
+            "directions": {
+              "parallelism": [],
+              "quality": [],
+              "training_time": [
+                "less"
+              ]
+            },
+            "absent": []
+          }
+        }
+      }
+    },
+    {
+      "source": "W4386857706",
+      "target": "W2949335953",
+      "kind": "supports",
+      "pages": {
+        "source": "제공 PDF 2쪽",
+        "target": "2쪽"
+      },
+      "claim_check": {
+        "outcome": "hold",
+        "reason": "지표별 대조에서 판단을 유보했습니다. 번역 성능 · 앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 증감 방향이 다르거나 불명확합니다.",
+        "checks": [
+          {
+            "metric": "quality",
+            "label": "번역 성능",
+            "state": "hold",
+            "reason": "앞 논문의 선택 대목에 지표 근거가 없습니다. · 뒤 논문의 증감 방향이 다르거나 불명확합니다."
+          }
+        ],
+        "proof_sha256": "a0e4b865d9e3204a16b730da6b1134a23ca9306e8253094c13d902967ac4e9a7",
+        "observed": {
+          "source": {
+            "page": 2,
+            "span_sha256": "85ec7d708f90c00490327122f588ca11f088b4751a928e7fc89d74596b8e1532",
+            "metrics": [
+              "accuracy"
+            ],
+            "numbers": [],
+            "directions": {
+              "accuracy": []
+            },
+            "absent": []
+          },
+          "target": {
+            "page": 2,
+            "span_sha256": "e3f9e8504dcceaf0f44c89fb4a23788597883e595f71b40d8df200dfc9655b6a",
+            "metrics": [
+              "quality"
+            ],
+            "numbers": [
+              "5.0 bleu"
+            ],
+            "directions": {
+              "quality": [
+                "less"
+              ]
+            },
+            "absent": []
+          }
+        }
+      }
+    }
+  ]
+}
